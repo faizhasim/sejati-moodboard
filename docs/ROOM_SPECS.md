@@ -230,16 +230,16 @@ Sources: `inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf` pp.3, 4, 6, 7, 8, 9, 11, 14 (G
 | --- | --- | --- | --- | --- | --- | --- |
 | `furn_PLACEHOLDER_WC_JuniorBath` | `junior-master-bath` | Wall-hung WC | 380 × 600 × 420 | [1220, 6200, 420] | 0° | Deviated |
 | `furn_PLACEHOLDER_Shower_JuniorBath` | `junior-master-bath` | Glass shower enclosure | 800 × 900 × 2000 | [610, 6040, 1000] | 0° | Deviated |
-| `furn_PLACEHOLDER_Bed_JuniorMaster` | `junior-master-bedroom` | Queen bed | 1800 × 2000 × 600 | [2550, 3130, 300] | 0° | Deviated |
-| `furn_PLACEHOLDER_StudyTable_Junior` | `junior-master-bedroom` | Study table | 600 × 1200 × 750 | [5350, 900, 375] | 0° | Confirmed |
-| `furn_PLACEHOLDER_StudyChair_Junior` | `junior-master-bedroom` | Study chair | 500 × 500 × 850 | [4795, 900, 425] | 90° | Confirmed |
+| `furn_PLACEHOLDER_Bed_JuniorMaster` | `junior-master-bedroom` | Single bed (against south wall) | 900 × 1900 × 600 | [3186, 1150, 300] | 0° | Corrected |
+| `furn_PLACEHOLDER_StudyTable_Junior` | `junior-master-bedroom` | Study table | 1600 × 500 × 750 | [4850, 455, 375] | 0° | Corrected |
+| `furn_PLACEHOLDER_StudyChair_Junior` | `junior-master-bedroom` | Study chair | 500 × 500 × 850 | [4900, 960, 425] | 180° | Corrected |
 | `furn_PLACEHOLDER_Fridge_Laundry` | `family-hall` | Refrigerator (family area) | 800 × 700 × 1800 | [6230, 3720, 900] | 0° | Confirmed |
 | `furn_PLACEHOLDER_Washer` | `family-hall` | Washing machine (stacked) | 560 × 650 × 850 | [8245, 580, 425] | 0° | Confirmed |
 | `furn_PLACEHOLDER_Dryer` | `family-hall` | Dryer (stacked above washer) | 560 × 650 × 850 | [8245, 580, 1275] | 0° | Confirmed |
-| `furn_PLACEHOLDER_BunkBed` | `bedroom-2` | Bunk bed | 2000 × 900 × 1800 | [10400, 6050, 900] | 0° | Confirmed |
+| `furn_PLACEHOLDER_BunkBed` | `bedroom-2` | Bunk bed | 2000 × 900 × 1800 | [10900, 6055, 900] | 0° | Corrected |
 | `furn_PLACEHOLDER_StudyTable_02` | `bedroom-2` | Loose study table | 700 × 900 × 750 | [13375, 5900, 375] | 0° | Confirmed |
 | `furn_PLACEHOLDER_StudyChair_02` | `bedroom-2` | Study chair | 500 × 500 × 850 | [12770, 5900, 425] | 90° | Confirmed |
-| `furn_PLACEHOLDER_Bed_Bedroom3` | `bedroom-3` | Single bed | 1000 × 2000 × 600 | [10900, 1300, 300] | 0° | Confirmed |
+| `furn_PLACEHOLDER_Bed_Bedroom3` | `bedroom-3` | Single bed | 900 × 1900 × 600 | [10885, 1150, 300] | 0° | Corrected |
 | `furn_PLACEHOLDER_StudyTable_03` | `bedroom-3` | Loose study table | 700 × 1200 × 750 | [13375, 900, 375] | 0° | Confirmed |
 | `furn_PLACEHOLDER_StudyChair_03` | `bedroom-3` | Study chair | 500 × 500 × 850 | [12770, 900, 425] | 90° | Confirmed |
 | `furn_PLACEHOLDER_WC_Bath2` | `bath-2` | Wall-hung WC | 600 × 380 × 420 | [13380, 4750, 420] | 0° | Confirmed |
@@ -429,12 +429,12 @@ Every room rectangle, height, opening, millwork centre, placeholder centre, and 
 | `balcony` | West exterior balcony 0..1630 × 0..3905; no ceiling, no north parapet (bath south wall Y=3905 is north edge); accessed by junior master bedroom slider. |
 | `junior-master-bath` | West column 0..1630 × 3905..6705; door on E wall X=1630 at Y4300..5050 from WIW; high W window Y5500..6200; south-wall vanity + mirror cabinet; shower NW, WC NE; flat FCH 2850. AC condenser platform omitted. |
 | `wiw-junior` | 1630..3550 × 4182..6705; open full-width to junior master bedroom along Y=4182 X1630..3475 (no wall; 60 mm ceiling-step header); L racks north + east; LED strips; flat FCH 2850. |
-| `junior-master-bedroom` | 1630..5730 × 0..4182; slider to balcony on W wall Y250..2050; entry door on E wall X5730 Y3100..4000; bed, study table + chair; 250 cove bulkhead FCH 2750. |
+| `junior-master-bedroom` | 1630..5730 × 0..4182; slider to balcony on W wall Y250..2050; entry door on E wall X5730 Y3100..4000; single bed along south wall at X≈2736..3636, study table + chair along south wall east of bed; 250 cove bulkhead FCH 2750. |
 | `family-hall` | 5730..8630 × 0..4182; laundry counter + upper cabinet over stacked washer/dryer at south wall; fridge at NW; open landing to stairwell along Y=4182 X5890..8630 (no wall/threshold); flat FCH 2850. |
 | `stairwell` | 3550..8630 × 4182..6705; stairs skipped — flat floor, FCH 2850 ceiling, slab and two downlights only; open to family hall along Y=4182 X5890..8555. |
-| `bedroom-2` | L-shape main 8630..12280 × 3455..6705 plus alcove 12280..13930 × 5105..6705; door on W wall X8630 Y3500..4300; west wardrobe, bunk bed, study table + chair; E window Y5600..6400 to AC ledge NE; 250 cove FCH 2750. |
+| `bedroom-2` | L-shape main 8630..12280 × 3455..6705 plus alcove 12280..13930 × 5105..6705; door on W wall X8630 Y3500..4300; west wardrobe, bunk bed against north wall at X≈9900..11900, study table + chair in east alcove; E window Y5600..6400 to AC ledge NE; 250 cove FCH 2750. |
 | `bath-2` | 12280..13930 × 3455..5105 (1650 wide; clear X12355..13730); door W X12280 Y4350..5050; high E window Y4200..4900; south-wall vanity + mirror, WC, shower; flat FCH 2850. |
-| `bedroom-3` | L-shape main 8630..12280 × 0..3455 plus alcove 12280..13930 × 0..1805; door W X8630 Y2600..3400; west wardrobe, single bed, study table + chair; E window Y250..1050 to AC ledge SE; 250 cove FCH 2750. |
+| `bedroom-3` | L-shape main 8630..12280 × 0..3455 plus alcove 12280..13930 × 0..1805; door W X8630 Y2600..3400; west wardrobe, single bed against south wall at X≈10435..11335, study table + chair in east alcove; E window Y250..1050 to AC ledge SE; 250 cove FCH 2750. |
 | `bath-3` | 12280..13930 × 1805..3455 (1650 wide; clear X12355..13730); door W X12280 Y2000..2750; high E window Y2150..2850; south-wall vanity + mirror, WC, shower; flat FCH 2850. |
 | `ac-ledge-ne` | Exterior AC ledge north-east 13930..14760 × 5105..6705; louvered screens, no ceiling. |
 | `ac-ledge-se` | Exterior AC ledge south-east 13930..14760 × 0..1805; louvered screens, no ceiling. |
