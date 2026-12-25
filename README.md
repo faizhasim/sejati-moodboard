@@ -25,24 +25,27 @@ sejati-moodboard/
 ├── exports/
 │   ├── previews/            # Rendered previews: exports/previews/<floor>-<room>.png
 │   └── blender/             # Scene GLBs for Blender: exports/blender/<floor>-<room>.glb
-├── mise.toml                # Pinned toolchain and tasks
+├── mise.toml                # mise toolchain (latest) and tasks
+├── renovate.json            # Renovate config extending config:best-practices
 ├── .mcp.json                # Sculta MCP server configuration
 ├── .gitattributes           # Git LFS rules for inputs/** and exports/**
 ├── .gitignore               # Ignored temp renders and caches
 └── README.md
 ```
 
-## Pinned toolchain
+## Toolchain
 
 | Tool | Version | Source / notes |
 | --- | --- | --- |
-| `git-lfs` | `3.8.1` | Per-repo LFS hooks via `git lfs install`; remote must support Git LFS. |
-| `sculta` | `0.5.1` | Native binary via mise GitHub backend: `github:wrong-nebula/sculta`. Provides `sculta` and `sculta-mcp`. |
+| `git-lfs` | `latest` | Managed by mise; per-repo LFS hooks via `git lfs install --local`; remote must support Git LFS. |
+| `sculta` | `latest` | Native binary via mise GitHub backend: `github:wrong-nebula/sculta`. Provides `sculta` and `sculta-mcp`. |
 | Node.js | Not required | Native Sculta is the default path; no Node dependency for the scaffold. |
 
 Official Sculta source: <https://github.com/wrong-nebula/sculta>
 
-**Host note (this workstation):** git-lfs `3.8.1` is already installed at host level through Nix (`/Users/faizhasim/.nix-profile/bin/git-lfs`), and its global filter config uses absolute Nix store paths. Running global `git lfs install` warns and exits 2 because of those paths; do not force-reset the global config. Use per-repo `git lfs install --local` (performed by `mise run setup`), which writes local filter settings for this repository. On other hosts, run `git lfs install` (or `git lfs install --local`).
+`mise.toml` tracks `latest` for its tools. `renovate.json` extends Renovate's `config:best-practices` preset (recommended config plus digest pinning, config migration, abandonment checks, npm release-age protection, and weekly lockfile maintenance), so pinned dependencies added later stay managed.
+
+**Nix host note:** If git-lfs comes from Nix and the global Git config uses absolute Nix store filter paths, global `git lfs install` warns and exits 2; do not force-reset the global config. Use per-repo `git lfs install --local` (performed by `mise run setup`), which writes local filter settings for this repository. On other hosts, run `git lfs install` (or `git lfs install --local`).
 
 ## Quickstart
 
@@ -50,7 +53,7 @@ For this checkout:
 
 ```bash
 mise trust
-mise install        # installs native sculta 0.5.1, sculta-mcp, and git-lfs 3.8.1
+mise install        # installs native sculta, sculta-mcp, and git-lfs
 mise run setup      # git lfs install --local + full check (or run the two steps below)
 # git lfs install --local && mise run check
 ```
@@ -104,24 +107,24 @@ sculta draw --out exports/previews/<floor>-<room>.svg models/<floor>/<room>/<fil
 
 **`--scene` export behavior:** with `--scene`, all named parts of the scene are exported into the GLB; without it, only the last-modified part is exported. Always use `--scene` for room exports destined for Blender.
 
-Before modeling a new room, run `sculta spec --topic scene` and `sculta spec --topic stdlib` (or `mise run sculta:spec` for the base spec) to confirm the available primitives and scene semantics for v0.5.1.
+Before modeling a new room, run `sculta spec --topic scene` and `sculta spec --topic stdlib` (or `mise run sculta:spec` for the base spec) to confirm the available primitives and scene semantics for the installed Sculta release.
 
 ## MCP configuration
 
-`.mcp.json` launches `sculta-mcp` through mise with the repo root pinned:
+`.mcp.json` launches `sculta-mcp` through mise from the project root:
 
 ```text
-mise -q -C /Users/faizhasim/dev/github/faizhasim/sejati-moodboard exec -- sculta-mcp --root /Users/faizhasim/dev/github/faizhasim/sejati-moodboard
+mise -q exec -- sculta-mcp
 ```
+
+`mise.toml` sets `SCULTA_MCP_ROOT = "{{ config_root }}"`, confining Sculta file access to the repository root without any machine-specific path. MCP clients should launch `.mcp.json` with the repository as the working directory; if a client cannot do that, invoke `mise -C <repo> exec -- sculta-mcp` or set `SCULTA_MCP_ROOT` explicitly.
 
 It exposes four stdio tools: `eval`, `inspect`, `tx`, `export`. After changing `.mcp.json`, restart the MCP client so the new server process is picked up.
 
-If the repo moves, update both absolute paths (the `-C` argument and `--root`) in `.mcp.json`.
-
-**Alternate (non-default):** harnesses that do not launch mise may use the npm package:
+**Alternate (non-default):** harnesses that do not launch mise may use the npm package from the repository root:
 
 ```bash
-npx -y -p sculta-3d@0.5.1 sculta-mcp --root /Users/faizhasim/dev/github/faizhasim/sejati-moodboard
+npx -y -p sculta-3d sculta-mcp --root "$PWD"
 ```
 
 Native Sculta via mise is the default; use npx only where mise cannot be launched.
