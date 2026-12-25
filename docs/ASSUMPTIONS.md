@@ -112,6 +112,8 @@ Notes: for model clear-height calculations use the room's `fch_mm` from `specs/l
 | OQ-017 | L3: confirm extent/level/parapet of L3 AC-ledges (NE 12280..13930 × 5105..6705; SE 12280..13930 × 0..2255; east strip 13930..14835 × 0..6705). | L3 exterior edges and slatted screen | As frozen rects, open zones, louvered screens | Designer via Main | Open |
 | OQ-018 | L1: confirm service block (TNB/Refuse) roof enclosure and door locations (modeled two 800 × 2100 metal doors on Y=5505 at X 300..1100 and 1700..2500). | L1 service-block, car-porch | Roofed masonry enclosure with two service doors | Designer via Main | Open |
 | OQ-020 | L2: confirm junior-master-bedroom access door — assumed on X=5730 wall at Y 3100..4000 (900 × 2100) from family hall; not shown as opening in M1.1 extraction. | L2 junior-master-bedroom / family-hall wall | Door on E wall X=5730, Y 3100..4000 | Designer via Main | Open |
+| OQ-021 | L1 bath-1: clear interior 2205 × 910 mm cannot fit a 900 × 1000 shower plus 900 vanity + 380 WC at spec positions; shower trimmed to 880 × 850 and vanity/mirror moved east (405 mm clear depth in front of door). Confirm sanitary layout. | L1 bath-1 shower/WC/vanity and door clearance | Shower 880 × 850 west, vanity east, WC NE corner | Designer via Main | Open |
+| OQ-022 | L3 master WIW: full 3650 rack on north wall cannot clear Rack_W in 2248 mm interior without sitting in front of north window X 11300..11700; confirm rack layout/window conflict. | L3 wiw-master north wall and window | Rack_N shifted east to `[9890, 6225]`, full spec dims, window partly behind rack | Designer via Main | Open |
 | OQ-019 | All: confirm wall thicknesses (exterior 200 / interior 150 assumed) and structural column/beam locations not shown on furniture plans. | All room clear dimensions and wall geometry | GA-005 values | Designer / structural | Open |
 
 Rules: one question per row; name the affected room/model in the "why" column; never silently guess — add an `Assumed` row above and link the default here.
@@ -125,3 +127,19 @@ Rules: one question per row; name the affected room/model in the "why" column; n
 | 2026-12-25 | GA-002–GA-005, GA-008–GA-016, ID-008–ID-015, CD-001–CD-015 | Working blockout values established for ceiling drops, wall thicknesses, unassigned coverage strips, opening/millwork/placeholder/light positions; designer review requested via OQ-001–OQ-019 | SpecsAnalyst (M1.1) | pp.3–14 moodboard plans/photos; frozen task conventions | L1, L2, L3 |
 
 When a question is resolved: update its status, move the confirmed value into `docs/ROOM_SPECS.md` and the relevant `specs/l*.json`, and record the decision here. Do not delete resolved rows.
+
+## M1.3 blockout placement adjustments (post-spec)
+
+Specs placed millwork/furniture against zone lines; shell walls sit 200 mm inward for exterior walls and 150 mm centred on interior boundaries. Blockout parts were shifted minimally to clear walls, door/opening thresholds, ceilings/bulkheads and each other. All strict checks pass with **0 `PART_INTERSECTION`**; every millwork, placeholder and light-anchor ID from `specs/l*.json` exists in the models. Dimensions/orientations are unchanged except the trimmed items below. Representative deviations (per-item shift values were reported by the blockout pass):
+
+| ID | Spec value | As-built | Reason / status |
+| --- | --- | --- | --- |
+| `furn_PLACEHOLDER_Shower_Bath1` | 900 × 1000 × 2000 | 880 × 850 × 2000 at `[14730, 4550, 1000]` | Bath-1 clear interior is 2205 × 910 mm; fits west end clear of door opening X 15300..16050 |
+| `arch_L1_Bath1_Vanity`, `arch_L1_Bath1_MirrorCabinet`, `LIGHT_ANCHOR_Bath1_MirrorLED_01` | centre X 14800 | centre X 15645 | Frees west end for shower; 25 mm to shower, 5 mm to WC; vanity spans door opening in plan with 405 mm clear depth (cramped, see OQ-021) |
+| `arch_L2_WIWJunior_Rack_E` | 550 × 1850 × 2400 | 550 × **1698** × 2400 at `[5380, 5106, 1200]` | 2248 mm WIW clear depth minus Rack_N 550 leaves 1698 for east run; butts Rack_N, leaves 950 opening clear |
+| `arch_L2_Laundry_TallCabinet`, `furn_PLACEHOLDER_Washer`, `furn_PLACEHOLDER_Dryer` | cabinet `[8215, 350]`; washer/dryer `[8215, 350]` | cabinet `[8130, 1160]`; washer/dryer stacked `[8130, 1840]` (z 0..850, 850..1700) | Counter (1950) + cabinet (830) exceeds 2750 interior width; cabinet pulled 810 mm north and appliances stand in front of it, no overlap |
+| `arch_L3_WIW_Master_Rack_N` | `[9375, 6430, 1200]` | `[9890, 6225, 1200]` | Clears north wall face and butts Rack_W; rack now stands in front of WIW north window X 11300..11700 (see OQ-022) |
+| `arch_L3_Master_TV_Partition`, `furn_PLACEHOLDER_Bed_King`, master study set | spec centres | shifted 80–235 mm off walls/partition; chairs clear of table | Shell wall faces and door/aisle clearance |
+| Other millwork / placeholders | spec centres | shifted 5–845 mm into rooms, 5–50 mm gaps | Wall/threshold/other-object clearance; all dimensions kept |
+
+Advisory lint warnings only (`EXTREME_ASPECT`/`THIN_WALL` on 12–40 mm glass railings, bulkhead bands, floor/ceiling panels and thin LED/cove markers); no blocking warnings and no non-watertight/manifold defects.

@@ -140,3 +140,108 @@ open_L1_Bath1_Door = box(750, 150, 25) | mat("stair_timber", color=(0.52,0.39,0.
 open_L1_Bath1_Window_E = box(24, 580, 880) | mat("glass", color=(0.65,0.80,0.90), alpha=0.3, roughness=0.05) | move(16590, 4700, 1950)
 open_L1_TNB_Door = box(800, 200, 25) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(700, 5605, 12.5)
 open_L1_Refuse_Door = box(800, 200, 25) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(2100, 5605, 12.5)
+
+# =====================================================================
+# M1.3 BLOCKOUT — MILLWORK
+# Centers adjusted from specs to clear shell walls and each other (dims/rot preserved).
+# =====================================================================
+# Shoe cabinet: spec x=6365 overlapped west wall face x=6340 -> shifted +205 to x=6570 (5mm wall gap; 20mm clear of entry door jamb y=4200)
+arch_L1_Shoe_Cabinet = box(450, 1230, 2400) | mat("millwork_cabinetry_oak", color=(0.58,0.45,0.31), roughness=0.55) | move(6570, 3565, 1200)
+# TV cabinet: spec y=225 overlapped south wall face y=200 -> shifted +205 to y=430 (5mm wall gap)
+arch_L1_TV_Cabinet = box(3000, 450, 2400) | mat("millwork_cabinetry_oak", color=(0.58,0.45,0.31), roughness=0.55) | move(8500, 430, 1200)
+# Entry partition: spec x=7100 overlapped shoe cabinet -> shifted +150 to x=7250 (5mm gap)
+arch_L1_Entry_Partition = box(900, 100, 2400) | mat("millwork_partition_wood", color=(0.30,0.24,0.19), roughness=0.55) | move(7250, 4150, 1200)
+# South counter: spec x=14670/y=325 overlapped east/south walls -> shifted x -205, y +205 to (14465,530) (5mm wall gaps, ends at east face x=16485)
+arch_L1_Kitchen_Counter_South = box(4040, 650, 900) | mat("millwork_stone_counter", color=(0.72,0.71,0.68), roughness=0.4) | move(14465, 530, 450)
+# East counter: spec x=16365/y=1400 overlapped east wall and south counter -> shifted x -205, y +260 to (16160,1660) (5mm east wall gap, 5mm clear of south run)
+arch_L1_Kitchen_Counter_East = box(650, 1600, 900) | mat("millwork_stone_counter", color=(0.72,0.71,0.68), roughness=0.4) | move(16160, 1660, 450)
+# Island: shifted +300 east to x=13400 so bar stools clear dining chairs east of table; y unchanged; pendants remain at spec x=13100 (over west/breakfast side)
+arch_L1_Kitchen_Island = box(810, 1250, 900) | mat("millwork_stone_counter", color=(0.72,0.71,0.68), roughness=0.4) | move(13400, 1560, 450)
+# Tall unit: spec y=3755 overlapped north kitchen wall face y=3970 -> shifted -85 to y=3670 (5mm wall gap)
+arch_L1_Kitchen_TallUnit = box(800, 590, 2400) | mat("millwork_painted_greige", color=(0.80,0.78,0.74), roughness=0.55) | move(14650, 3670, 1200)
+# Bath vanity: moved east to x=15645 (x 15195..16095, 25mm clear of trimmed shower, 5mm clear of WC); y=4775 (5mm off north wall face 5030)
+arch_L1_Bath1_Vanity = box(900, 500, 850) | mat("millwork_vanity", color=(0.75,0.72,0.66), roughness=0.5) | move(15645, 4775, 425)
+# Bath mirror cabinet: moved east with vanity to x=15645 (x 15195..16095), y=4950 (5mm off north wall face 5030; 25mm clear of shower in X); z unchanged
+arch_L1_Bath1_MirrorCabinet = box(900, 150, 800) | mat("millwork_mirror", color=(0.55,0.60,0.64), metallic=0.3, roughness=0.15) | move(15645, 4950, 1650)
+
+# =====================================================================
+# M1.3 BLOCKOUT — FURNITURE PLACEHOLDER BOUNDING VOLUMES
+# =====================================================================
+# L-sofa: shifted y +500 (1750->2250) so it clears coffee table/TV front; x unchanged
+furn_PLACEHOLDER_Sofa_LShape = box(2800, 1800, 750) | mat("placeholder_sofa_fabric", color=(0.48,0.47,0.45), roughness=0.9) | move(8400, 2250, 375)
+# TV: spec y=130 was inside south wall + inside 450-deep TV cabinet -> moved in front of cabinet to y=700 (5mm gap to cabinet face y=655)
+furn_PLACEHOLDER_TV = box(1400, 80, 800) | mat("placeholder_dark_glass", color=(0.08,0.09,0.10), roughness=0.2) | move(8500, 700, 1250)
+# Coffee table: spec y=600 overlapped TV cabinet -> shifted +445 to y=1045 (5mm clear of TV face and sofa face)
+furn_PLACEHOLDER_CoffeeTable = box(1100, 600, 400) | mat("placeholder_wood_table", color=(0.52,0.39,0.26), roughness=0.55) | move(8600, 1045, 200)
+# Dining table: spec x=11400 overlapped floor threshold open_L1_Living_Kitchen_Opening (x10965..11115) -> shifted +225 east to x=11625 (10mm clear of threshold)
+furn_PLACEHOLDER_DiningTable = box(1000, 1800, 750) | mat("placeholder_wood_table", color=(0.52,0.39,0.26), roughness=0.55) | move(11625, 1700, 375)
+# Dining chairs: pulled outward to 5mm clear of table / threshold / bar stools (same sides, rot preserved)
+furn_PLACEHOLDER_DiningChair_01 = box(450, 450, 900, rot=(0,0,90)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(10735, 1200, 450)
+furn_PLACEHOLDER_DiningChair_02 = box(450, 450, 900, rot=(0,0,90)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(10735, 2200, 450)
+furn_PLACEHOLDER_DiningChair_03 = box(450, 450, 900, rot=(0,0,270)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(12355, 1200, 450)
+furn_PLACEHOLDER_DiningChair_04 = box(450, 450, 900, rot=(0,0,270)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(12355, 2200, 450)
+furn_PLACEHOLDER_DiningChair_05 = box(450, 450, 900, rot=(0,0,180)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(11625, 570, 450)
+furn_PLACEHOLDER_DiningChair_06 = box(450, 450, 900, rot=(0,0,0)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(11625, 2830, 450)
+# Bar stools: shifted +300 east with island (x=12780), 25mm clear of island west face x=12995 and 10mm clear of dining chairs; rot 90 preserved
+furn_PLACEHOLDER_BarStool_01 = box(380, 380, 700, rot=(0,0,90)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(12780, 1300, 350)
+furn_PLACEHOLDER_BarStool_02 = box(380, 380, 700, rot=(0,0,90)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(12780, 1850, 350)
+# Fridge: spec y=3755 overlapped kitchen north wall face y=3970 -> shifted -85 to y=3670 (5mm wall gap, 75mm clear of tall unit)
+furn_PLACEHOLDER_Fridge = box(850, 590, 1800) | mat("placeholder_appliance_metal", color=(0.45,0.46,0.47), metallic=0.4, roughness=0.4) | move(13750, 3670, 900)
+# Bedroom sofa bed: spec y=6210 overlapped north wall face y=6505 and x=14150 crossed main floor edge x=14135 -> shifted to (13130,6050) (5mm wall gap)
+furn_PLACEHOLDER_SofaBed = box(2000, 900, 850) | mat("placeholder_bed_linen", color=(0.82,0.80,0.75), roughness=0.9) | move(13130, 6050, 425)
+# Bedroom armchairs and side table: re-arranged to clear each other, sofa and bedroom door swing zone (x11250..12150 x 900 deep); rot preserved
+furn_PLACEHOLDER_Armchair_01 = box(750, 750, 750, rot=(0,0,-20)) | mat("placeholder_sofa_fabric", color=(0.48,0.47,0.45), roughness=0.9) | move(11644, 5520, 375)
+furn_PLACEHOLDER_Armchair_02 = box(750, 750, 750, rot=(0,0,15)) | mat("placeholder_sofa_fabric", color=(0.48,0.47,0.45), roughness=0.9) | move(12660, 5136, 375)
+furn_PLACEHOLDER_SideTable_Bedroom1 = box(450, 450, 500) | mat("placeholder_wood_table", color=(0.52,0.39,0.26), roughness=0.55) | move(11900, 6275, 250)
+# Bath WC: spec y=4780 overlapped north wall and sat in doorway path -> moved east of door to (16290,4700), z=420 wall-hung (210mm floor clearance)
+furn_PLACEHOLDER_WC_Bath1 = box(380, 650, 420) | mat("placeholder_sanitary_white", color=(0.92,0.92,0.90), roughness=0.15) | move(16290, 4700, 420)
+# Bath shower placeholder: trimmed from spec 900x1000 to 880(X)x850(Y)x2000(Z) to fit 2205x910 net room; center (14730,4550,1000) -> X 14290..15170 (5mm off west wall 14285, 130mm west of door opening x15300), Y 4125..4975 (5mm off south wall 4120, 55mm off north wall 5030); clears vanity by 25mm
+furn_PLACEHOLDER_Shower_Bath1 = box(880, 850, 2000) | mat("placeholder_dark_glass", color=(0.08,0.09,0.10), roughness=0.2) | move(14730, 4550, 1000)
+
+# =====================================================================
+# M1.3 BLOCKOUT — LIGHT ANCHORS (emissive markers; all exported)
+# =====================================================================
+# Living downlights: FCH 3000, disc center z=2986 (top 2996, 4mm below ceiling)
+LIGHT_ANCHOR_Living_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(7300, 1300, 2986)
+LIGHT_ANCHOR_Living_Downlight_02 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(7300, 3200, 2986)
+LIGHT_ANCHOR_Living_Downlight_03 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8600, 1300, 2986)
+LIGHT_ANCHOR_Living_Downlight_04 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8600, 3200, 2986)
+LIGHT_ANCHOR_Living_Downlight_05 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(9900, 1300, 2986)
+LIGHT_ANCHOR_Living_Downlight_06 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(9900, 3200, 2986)
+# Cove at TV wall: spec y=150 inside wall/bulkhead -> y=250 below south bulkhead (bottom z=2900); strip top at 2895, z center 2889
+LIGHT_ANCHOR_Living_Cove_01 = box(1200, 20, 12) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8500, 250, 2889)
+# Track bar: 800x25x20, center z=2985 (top 2995, 5mm below ceiling 3000)
+LIGHT_ANCHOR_Living_Track_01 = box(800, 25, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8600, 2600, 2985)
+# Dining downlights: spec z=3000 but x=11200 lies under kitchen ceiling 3100 -> raised to z=3086 (4mm below ceiling)
+LIGHT_ANCHOR_Dining_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(11200, 1200, 3086)
+LIGHT_ANCHOR_Dining_Downlight_02 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(11200, 2200, 3086)
+# Entry downlight: spec x=6600 was under west perimeter bulkhead (to x=6640) -> shifted +85 to x=6685 (5mm clear)
+LIGHT_ANCHOR_Entry_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(6685, 4600, 2986)
+# Utility downlight: FCH 3100
+LIGHT_ANCHOR_Utility_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(7070, 6105, 3086)
+# Stair bulkhead downlights: spec y=5850 collided with upper flight treads / outside ceiling; moved into north bulkhead zone y=5675; z center 2885 (top 2895, 5mm below bulkhead bottom 2900)
+LIGHT_ANCHOR_Stairs_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8700, 5675, 2885)
+LIGHT_ANCHOR_Stairs_Downlight_02 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(9900, 5675, 2885)
+# Kitchen downlights: FCH 3100
+LIGHT_ANCHOR_Kitchen_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(12200, 1000, 3086)
+LIGHT_ANCHOR_Kitchen_Downlight_02 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(12200, 3000, 3086)
+LIGHT_ANCHOR_Kitchen_Downlight_03 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(14200, 1200, 3086)
+LIGHT_ANCHOR_Kitchen_Downlight_04 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(14200, 2700, 3086)
+# Kitchen pendants: shade sphere r50 at spec note drop z~2400 + rod r6 to ceiling (top 3095, 5mm gap); single watertight part
+LIGHT_ANCHOR_Kitchen_Pendant_01 = sphere(50) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | add(cyl(6, 670) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4), at=(0, 0, 360)) | move(13100, 1150, 2400)
+LIGHT_ANCHOR_Kitchen_Pendant_02 = sphere(50) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | add(cyl(6, 670) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4), at=(0, 0, 360)) | move(13100, 1560, 2400)
+LIGHT_ANCHOR_Kitchen_Pendant_03 = sphere(50) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | add(cyl(6, 670) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4), at=(0, 0, 360)) | move(13100, 1970, 2400)
+# Counter strips: z center 911 (bottom 905, 5mm above 900 counter top)
+LIGHT_ANCHOR_Kitchen_Strip_01 = box(800, 20, 12) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(14200, 320, 911)
+LIGHT_ANCHOR_Kitchen_Strip_02 = box(800, 20, 12, rot=(0,0,90)) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(16340, 1400, 911)
+# Bedroom downlights: FCH 3100
+LIGHT_ANCHOR_Bedroom1_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(11800, 4500, 3086)
+LIGHT_ANCHOR_Bedroom1_Downlight_02 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(13000, 4800, 3086)
+LIGHT_ANCHOR_Bedroom1_Downlight_03 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(13150, 6100, 3086)
+LIGHT_ANCHOR_Bedroom1_Downlight_04 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(15200, 5950, 3086)
+# Bath downlights + exhaust (ceiling 3100)
+LIGHT_ANCHOR_Bath1_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(14800, 4550, 3086)
+LIGHT_ANCHOR_Bath1_Downlight_02 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(16000, 4550, 3086)
+LIGHT_ANCHOR_Bath1_Exhaust_01 = box(150, 150, 10) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(15750, 4575, 3090)
+# Mirror LED: moved east with mirror cabinet to x=15645; on wall face y=5013 (2mm off wall face 5030) above mirror top z=2050, center z=2095
+LIGHT_ANCHOR_Bath1_MirrorLED_01 = box(80, 30, 80) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(15645, 5013, 2095)
