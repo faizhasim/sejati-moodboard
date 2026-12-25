@@ -165,6 +165,12 @@
       "source": "PDF p.4 plan (first floor)", "status": "Assumed"
     },
     {
+      "id": "open_L2_JuniorBed_Door", "kind": "door", "room": "junior-master-bedroom", "wall": "E",
+      "span_mm": { "along_wall_start": 3100, "along_wall_end": 4000 }, "width_mm": 900, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Bedroom entry door on X=5730 wall from family hall (added in M1.2 shell pass; missing from M1.1 extraction)",
+      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+    },
+    {
       "id": "open_L2_FamilyHall_Stair_Opening", "kind": "opening", "room": "family-hall", "wall": "N",
       "span_mm": { "along_wall_start": 6530, "along_wall_end": 8430 }, "width_mm": 1900, "height_mm": 2750, "sill_mm": 0, "head_mm": 2750,
       "note": "Open landing toward stairwell on Y=4182 boundary; no door",
