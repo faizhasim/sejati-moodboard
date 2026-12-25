@@ -32,7 +32,7 @@ Naming rules: `snake_case` IDs; `arch_*` permanent architecture (floors, walls, 
 | --- | --- | --- | --- | --- |
 | Floors | 3 modelled levels: L1 Ground, L2 First, L3 Second | — | L1/L2/L3 floor scenes; L3 roof/ceiling-height datum +9700 | Confirmed |
 | Rooms per floor | L1: 8 / L2: 12 / L3: 11 | count | Sum 31 room programmes after R2; L2 `stairwell`, L3 `void` and L3 AC ledges added from drawings | Confirmed |
-| Object counts | L1: 12 openings, 9 millwork, 19 placeholders, 31 anchors (135 parts); L2: 12, 12, 18, 34 (147 parts); L3: 6, 5, 10, 21 (103 parts) | count | Specs and GLB `sculta inspect`; totals: 30 openings, 26 millwork, 47 placeholders, 86 anchors, 385 parts | Confirmed |
+| Object counts | L1: 12 openings, 9 millwork, 19 placeholders, 31 anchors (135 parts); L2: 12, 12, 18, 34 (147 parts); L3: 6, 5, 10, 21 (101 parts) | count | Specs and GLB `sculta inspect`; totals: 30 openings, 26 millwork, 47 placeholders, 86 anchors, 383 parts | Confirmed |
 | FFL elevations | L1 0; L2 +3400; L3 +6550; Ceiling Height +9700 | mm | Elevation references `inputs/ceiling-height-reference-front.png` and `-rear.png` | Confirmed |
 | Floor-to-floor height | L1→L2 3400; L2→L3 3150; L3→Ceiling Height 3150 | mm | Elevation references | Confirmed |
 | Assumed slab / roof thickness | 150 | mm | `GA-002`; structural clear = F2F − 150 | Assumed |
@@ -491,7 +491,7 @@ Canonical object IDs extracted in R2:
 | --- | --- | --- | --- | --- | --- | --- |
 | L1 | 8 | 12 | 9 | 19 | 31 | 135 |
 | L2 | 12 | 12 | 12 | 18 | 34 | 147 |
-| L3 | 11 | 6 | 5 | 10 | 21 | 103 |
+| L3 | 11 | 6 | 5 | 10 | 21 | 101 |
 
 ### R2 object IDs
 

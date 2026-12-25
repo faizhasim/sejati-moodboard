@@ -157,7 +157,7 @@ When a question is resolved: update its status, move the confirmed value into `d
 
 ## R2 as-built deviations & blockout notes
 
-R2 models were rebuilt from the corrected specs. Strict eval passes for all three floors (L1 135 parts, L2 147 parts, L3 103 parts; 0 failures, 0 `PART_INTERSECTION`, watertight `WT=ok`, `NM=0`). Every opening, millwork, placeholder and light-anchor ID from `specs/l*.json` exists in the matching model/GLB. Specs record the final as-built dimensions and centres; there are no remaining hidden M1.3 shifts. Items explicitly trimmed/adjusted to fit corrected rooms:
+R2 models were rebuilt from the corrected specs. Strict eval passes for all three floors (L1 135 parts, L2 147 parts, L3 101 parts; 0 failures, 0 `PART_INTERSECTION`, watertight `WT=ok`, `NM=0`). Every opening, millwork, placeholder and light-anchor ID from `specs/l*.json` exists in the matching model/GLB. Specs record the final as-built dimensions and centres; there are no remaining hidden M1.3 shifts. Items explicitly trimmed/adjusted to fit corrected rooms:
 
 | ID / item | R2 spec / as-built value | Reason / status |
 | --- | --- | --- |

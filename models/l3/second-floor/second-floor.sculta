@@ -110,8 +110,6 @@ arch_L3_Void_Rail_Glass_West = box(20, 1190, 1050) | mat("glass", color=(0.65,0.
 arch_L3_Void_Rail_Top_West = box(50, 1175, 50) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(1630, 3317.5, 1075)
 arch_L3_Void_Rail_Glass_East = box(20, 1190, 1050) | mat("glass", color=(0.65,0.80,0.90), alpha=0.3, roughness=0.05) | move(3550, 3310, 525)
 arch_L3_Void_Rail_Top_East = box(50, 1175, 50) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(3550, 3317.5, 1075)
-arch_L3_ACLedgeWest_Rail_Glass_North = box(1555, 20, 1050) | mat("glass", color=(0.65,0.80,0.90), alpha=0.3, roughness=0.05) | move(827.5, 3905, 525)
-arch_L3_ACLedgeWest_Rail_Top_North = box(1555, 50, 50) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(827.5, 3905, 1075)
 
 # ---------------- AC ledge louver screens (1200 high, 60 thick) ----------------
 arch_L3_ACLedge_Louver_South = box(2355, 60, 1200) | mat("louver", color=(0.28,0.29,0.30), roughness=0.6) | move(13657.5, 30, 600)
