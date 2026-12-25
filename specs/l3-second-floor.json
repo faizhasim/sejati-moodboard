@@ -2,6 +2,7 @@
   "floor": "l3",
   "name": "second-floor",
   "level": "Second Floor",
+  "revision": "R2 corrected against designer drawings 2026-12-26",
   "units": "mm",
   "axes": "Z-up; X east; Y north; local origin at plan SW outer corner on FFL",
   "world_z_mm": 6550,
@@ -21,59 +22,77 @@
   },
   "rooms": [
     {
-      "id": "rc-flat-roof", "name": "RC Flat Roof (with Parapet)", "zone": "exterior", "shape": "L",
+      "id": "rc-flat-roof", "name": "RC Flat Roof (with Parapet)", "zone": "exterior", "shape": "rect",
       "rect_mm": { "x0": 0, "x1": 3550, "y0": 3905, "y1": 6705 },
-      "extra_rects_mm": [{ "x0": 0, "x1": 1630, "y0": 2705, "y1": 3905 }],
       "plaster_drop_mm": 0, "fch_mm": null,
       "wall_finish": "Exterior waterproof render / paint; RC parapet wall with metal coping",
-      "floor_finish": "Screeded / waterproofed RC flat roof",
-      "ceiling_note": "Open roof; no ceiling; extra rect X 0..1630, Y 2705..3905 is assumed west of void (unassigned in frozen room list, see ASSUMPTIONS ID-015)",
-      "source": "PDF p.5 plan (second floor), frozen plan data", "status": "Assumed"
+      "floor_finish": "Screeded / waterproofed RC flat roof deck at FFL (top z=0; 150 thick slab below)",
+      "ceiling_note": "Open flat roof deck at FFL level; no ceiling; perimeter parapet 200x500 at z 0..500; former west/AC-ledge extra rect removed (now ac-ledge-west)",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     },
     {
       "id": "balcony", "name": "Balcony", "zone": "exterior", "shape": "rect",
       "rect_mm": { "x0": 0, "x1": 4600, "y0": 0, "y1": 2705 },
       "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; glass balustrade or railing with timber top rail",
-      "floor_finish": "Exterior deck / porcelain tile, anti-slip",
-      "ceiling_note": "Open exterior balcony; no ceiling",
-      "source": "PDF p.5 plan (second floor), frozen plan data", "status": "Confirmed"
+      "wall_finish": "Exterior plaster / paint; glass balustrade with dark metal top rail",
+      "floor_finish": "Exterior concrete deck, anti-slip",
+      "ceiling_note": "Open exterior balcony; no ceiling; rails on west X0 (extended to Y3905 along AC ledge west), south Y0 and north Y2705",
+      "source": "PDF p.5 plan (second floor)", "status": "Corrected"
     },
     {
       "id": "void", "name": "Double-Height Void", "zone": "void", "shape": "rect",
-      "rect_mm": { "x0": 1630, "x1": 4600, "y0": 2705, "y1": 3905 },
+      "rect_mm": { "x0": 1630, "x1": 3550, "y0": 2705, "y1": 3905 },
       "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Skim coat plaster on void upstand / balustrade face; guard balustrade to stair landing",
+      "wall_finish": "Skim coat plaster on void upstand / balustrade face; glass guard balustrade",
       "floor_finish": "No floor slab (open void to double-height space below)",
-      "ceiling_note": "No ceiling at this level over void; guard/balustrade required on all exposed edges",
-      "source": "PDF p.5 plan (second floor), frozen plan data", "status": "Assumed"
+      "ceiling_note": "No ceiling at this level over void; void width 1920; glass rails on west X1630, east X3550 and south Y2705 edges; RC parapet at Y3905",
+      "source": "PDF p.5 plan (second floor), corrected 1920 void chain", "status": "Corrected"
+    },
+    {
+      "id": "ac-ledge-west", "name": "AC Ledge (West)", "zone": "exterior", "shape": "rect",
+      "rect_mm": { "x0": 0, "x1": 1630, "y0": 2705, "y1": 3905 },
+      "plaster_drop_mm": 0, "fch_mm": null,
+      "wall_finish": "Exterior plaster / paint; concrete upstand / glass guard rail",
+      "floor_finish": "Exterior concrete ledge",
+      "ceiling_note": "Open exterior ledge west of void; no ceiling; glass rail on west X0 and north Y3905, void rail on east X1630, balcony rail on south Y2705",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
+    },
+    {
+      "id": "ac-ledge-central", "name": "AC Ledge (Central)", "zone": "exterior", "shape": "rect",
+      "rect_mm": { "x0": 3550, "x1": 4600, "y0": 2705, "y1": 3905 },
+      "plaster_drop_mm": 0, "fch_mm": null,
+      "wall_finish": "Exterior plaster / paint; bounded east by master bedroom west wall X4600",
+      "floor_finish": "Exterior concrete ledge",
+      "ceiling_note": "Open exterior AC ledge 1050x1200 east of void and south of stair zone; concrete ledge floor extends to wall face Y4107; no ceiling",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     },
     {
       "id": "stairs", "name": "Stairwell (Second to First)", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 3550, "x1": 7430, "y0": 3905, "y1": 6705 },
-      "plaster_drop_mm": 250, "fch_mm": 2750,
-      "wall_finish": "Skim coat plaster, warm off-white; timber handrail with black metal balustrade",
-      "floor_finish": "Timber treads / stone stair finish (assumed)",
-      "ceiling_note": "Bulkhead over stair flight with recessed downlights; flight goes DN to First Floor",
-      "source": "PDF p.5 plan (second floor), frozen plan data", "status": "Assumed"
+      "rect_mm": { "x0": 3550, "x1": 7430, "y0": 4182, "y1": 6705 },
+      "plaster_drop_mm": 150, "fch_mm": 2850,
+      "wall_finish": "Skim coat plaster, warm off-white",
+      "floor_finish": "Timber-look floor zone (stairs skipped per user order; no flight, treads, landings or handrails modelled)",
+      "ceiling_note": "Flat plaster ceiling at FCH 2850 with perimeter bulkheads and recessed downlights; stair flight, treads, landing and handrails removed",
+      "source": "PDF p.5 plan (second floor), user order to skip stairs", "status": "Corrected"
     },
     {
-      "id": "wiw-master", "name": "Walk-in Wardrobe (Master)", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 7430, "x1": 12280, "y0": 3905, "y1": 6705 },
+      "id": "wiw-master", "name": "Walk-in Wardrobe (Master)", "zone": "interior", "shape": "L",
+      "rect_mm": { "x0": 7430, "x1": 12280, "y0": 4182, "y1": 6705 },
+      "extra_rects_mm": [{ "x0": 12280, "x1": 13930, "y0": 5105, "y1": 6705 }],
       "plaster_drop_mm": 150, "fch_mm": 2850,
       "wall_finish": "Skim coat plaster, warm off-white; fluted glass door cabinets, open shelving",
       "floor_finish": "Engineered timber-look plank, warm oak",
-      "ceiling_note": "Flat plaster ceiling with recessed downlights and warm LED strips along racks (p12)",
-      "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Assumed"
+      "ceiling_note": "L-shaped flat plaster ceiling at FCH 2850 including east wing (former NE AC ledge); recessed downlights and warm LED strips along racks; opens to master bedroom at X10696..12280 on Y4182 with 2400 header",
+      "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe, corrected drawing dimensions", "status": "Corrected"
     },
     {
       "id": "master-bedroom", "name": "Master Bedroom", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 4600, "x1": 12280, "y0": 0, "y1": 3905 },
+      "rect_mm": { "x0": 4600, "x1": 12280, "y0": 0, "y1": 4182 },
       "plaster_drop_mm": 250, "fch_mm": 2750,
       "wall_finish": "Skim coat plaster, warm off-white; dark wood TV/feature partition with cove lighting (p11)",
       "floor_finish": "Engineered timber-look plank, warm oak",
-      "ceiling_note": "Flat plaster with perimeter cove / curtain pelmet at balcony wall, TV partition cove, black track spotlights and recessed downlights (p14)",
-      "source": "PDF p.5 plan (second floor), p11 partition, p14 plaster ceiling", "status": "Assumed"
+      "ceiling_note": "Flat plaster ceiling at FCH 2750 (cove/bulkhead 250 drop) with perimeter cove, TV partition cove, black track spotlights and recessed downlights; north boundary Y4182; east wall X12280..12480 solid (no door)",
+      "source": "PDF p.5 plan (second floor), p11 partition, p14 plaster ceiling", "status": "Corrected"
     },
     {
       "id": "master-bath", "name": "Master Bathroom", "zone": "interior", "shape": "rect",
@@ -81,149 +100,142 @@
       "plaster_drop_mm": 150, "fch_mm": 2850,
       "wall_finish": "Large-format warm beige/greige porcelain wall tile",
       "floor_finish": "Anti-slip porcelain tile, warm greige",
-      "ceiling_note": "Flat moisture-resistant plaster ceiling with downlights and ceiling exhaust",
-      "source": "PDF p.5 plan (second floor), p9 bathroom intent", "status": "Assumed"
-    },
-    {
-      "id": "ac-ledge-ne", "name": "AC Ledge (North-East)", "zone": "exterior", "shape": "rect",
-      "rect_mm": { "x0": 12280, "x1": 13930, "y0": 5105, "y1": 6705 },
-      "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; louvered screen",
-      "floor_finish": "Exterior concrete ledge with drain",
-      "ceiling_note": "Open exterior AC ledge; no ceiling",
-      "source": "PDF p.5 plan (second floor), frozen plan data", "status": "Confirmed"
+      "ceiling_note": "Flat moisture-resistant plaster ceiling at FCH 2850 with downlights and ceiling exhaust; entered from WIW through north wall Y5105 door X12330..13130; west wall X12280..12480 solid; east wall X13930 has window",
+      "source": "PDF p.5 plan (second floor), p9 bathroom intent, corrected drawing dimensions", "status": "Corrected"
     },
     {
       "id": "ac-ledge-se", "name": "AC Ledge (South-East)", "zone": "exterior", "shape": "rect",
       "rect_mm": { "x0": 12280, "x1": 13930, "y0": 0, "y1": 2255 },
       "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; louvered screen",
-      "floor_finish": "Exterior concrete ledge with drain",
-      "ceiling_note": "Open exterior AC ledge; no ceiling",
-      "source": "PDF p.5 plan (second floor), frozen plan data", "status": "Confirmed"
+      "wall_finish": "Exterior plaster / paint; louvered screen at south edge",
+      "floor_finish": "Exterior concrete ledge with drain (continuous with east strip south of master bath)",
+      "ceiling_note": "Open exterior AC ledge; no ceiling; no east wall below bath south wall Y2255",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     },
     {
       "id": "ac-ledge-east", "name": "AC Ledge (East Strip)", "zone": "exterior", "shape": "rect",
       "rect_mm": { "x0": 13930, "x1": 14835, "y0": 0, "y1": 6705 },
       "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; louvered screen (timber/steel slat screen assumed per plan decking lines)",
-      "floor_finish": "Exterior ledge / slatted deck with drain",
-      "ceiling_note": "Open exterior AC ledge strip; no ceiling; 905 mm strip is included in 14835 overall extents (top printed chain omits it, ID-006)",
-      "source": "PDF p.5 plan (second floor), frozen plan data", "status": "Assumed"
+      "wall_finish": "Exterior plaster / paint; louvered screen along east and north outer edges",
+      "floor_finish": "Exterior concrete ledge strip with drain",
+      "ceiling_note": "Open exterior AC ledge strip 905 wide; no ceiling; north louver wraps east strip only X13930..14775",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     }
   ],
   "openings": [
     {
       "id": "open_L3_MasterBed_Slider_Balcony", "kind": "slider", "room": "master-bedroom", "wall": "W",
       "span_mm": { "along_wall_start": 250, "along_wall_end": 2450 }, "width_mm": 2200, "height_mm": 2400, "sill_mm": 0, "head_mm": 2400,
-      "note": "Large sliding glass door to balcony on X=4600 wall; black slim frame (assumed)",
-      "source": "PDF p.5 plan (second floor)", "status": "Assumed"
+      "note": "Large sliding glass door to balcony on X=4600 wall; black slim frame",
+      "source": "PDF p.5 plan (second floor)", "status": "Corrected"
     },
     {
       "id": "open_L3_MasterBed_Door", "kind": "door", "room": "master-bedroom", "wall": "N",
-      "span_mm": { "along_wall_start": 6500, "along_wall_end": 7400 }, "width_mm": 900, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Master bedroom entry door from stair landing on Y=3905 wall; opens into bedroom",
-      "source": "PDF p.5 plan (second floor)", "status": "Assumed"
+      "span_mm": { "along_wall_start": 6120, "along_wall_end": 7010 }, "width_mm": 890, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Master bedroom entry door from stair landing on Y=4182 wall; opens into bedroom",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     },
     {
-      "id": "open_L3_WIWMaster_Slider", "kind": "slider", "room": "wiw-master", "wall": "S",
-      "span_mm": { "along_wall_start": 11150, "along_wall_end": 12250 }, "width_mm": 1100, "height_mm": 2400, "sill_mm": 0, "head_mm": 2400,
-      "note": "Opening from master bedroom into walk-in wardrobe at east end of Y=3905 wall; fluted glass sliding doors (p12, assumed)",
-      "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Assumed"
+      "id": "open_L3_WIWMaster_Opening", "kind": "opening", "room": "wiw-master", "wall": "S",
+      "span_mm": { "along_wall_start": 10696, "along_wall_end": 12280 }, "width_mm": 1584, "height_mm": 2400, "sill_mm": 0, "head_mm": 2400,
+      "note": "Open doorway from master bedroom into walk-in wardrobe at east end of Y=4182 boundary, X10696..12280; header above z2400..3000; no wall below 2400",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     },
     {
-      "id": "open_L3_WIWMaster_Window_N", "kind": "window", "room": "wiw-master", "wall": "N",
-      "span_mm": { "along_wall_start": 11300, "along_wall_end": 12100 }, "width_mm": 800, "height_mm": 1200, "sill_mm": 1500, "head_mm": 2700,
-      "note": "High-level window on Y=6705 wall for WIW ventilation/daylight (assumed per plan opening mark)",
-      "source": "PDF p.5 plan (second floor)", "status": "Assumed"
+      "id": "open_L3_WIWMaster_Window_E", "kind": "window", "room": "wiw-master", "wall": "E",
+      "span_mm": { "along_wall_start": 5500, "along_wall_end": 6300 }, "width_mm": 800, "height_mm": 1200, "sill_mm": 1500, "head_mm": 2700,
+      "note": "Window on east wall X13930 of WIW east wing; rack_N ends 75 mm short of inner east wall face",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     },
     {
-      "id": "open_L3_MasterBath_Door", "kind": "door", "room": "master-bath", "wall": "W",
-      "span_mm": { "along_wall_start": 4300, "along_wall_end": 5050 }, "width_mm": 750, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Door from master bedroom on X=12280 wall near north end; swings into bath",
-      "source": "PDF p.5 plan (second floor)", "status": "Assumed"
+      "id": "open_L3_MasterBath_Door", "kind": "door", "room": "master-bath", "wall": "N",
+      "span_mm": { "along_wall_start": 12330, "along_wall_end": 13130 }, "width_mm": 800, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Door from WIW into master bath through north wall Y=5105; swings into bath; west of vanity",
+      "source": "PDF p.5 plan (second floor), corrected drawing dimensions", "status": "Corrected"
     },
     {
       "id": "open_L3_MasterBath_Window_E", "kind": "window", "room": "master-bath", "wall": "E",
       "span_mm": { "along_wall_start": 3650, "along_wall_end": 4250 }, "width_mm": 600, "height_mm": 1200, "sill_mm": 1500, "head_mm": 2700,
       "note": "Obscured-glass high-level window on X=13930 wall to east AC ledge strip",
-      "source": "PDF p.5 plan (second floor)", "status": "Assumed"
+      "source": "PDF p.5 plan (second floor)", "status": "Corrected"
     }
   ],
   "millwork": [
     {
       "id": "arch_L3_WIW_Master_Rack_N", "room": "wiw-master", "item": "WIW wardrobe racks along north wall",
-      "dims_mm": { "w": 3650, "d": 550, "h": 2400 }, "center_mm": [9375, 6430, 1200], "rot_z_deg": 0,
-      "note": "X 7550..11200, Y 6155..6705; open shelving + hanging with warm LED; fluted glass cabinet fronts optional (p12)",
-      "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Assumed"
+      "dims_mm": { "w": 5600, "d": 550, "h": 2400 }, "center_mm": [10855, 6230, 1200], "rot_z_deg": 0,
+      "note": "X8055..13655, Y5955..6505; extends across east wing and ends 75 mm short of inner east wall face X13730 (shortened from 5800 to clear 200 mm east wall and E window); open shelving + hanging with warm LED",
+      "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Corrected"
     },
     {
       "id": "arch_L3_WIW_Master_Rack_W", "room": "wiw-master", "item": "WIW wardrobe racks along west wall",
-      "dims_mm": { "w": 550, "d": 2100, "h": 2400 }, "center_mm": [7705, 5100, 1200], "rot_z_deg": 0,
-      "note": "X 7430..7980, Y 4050..6150; open shelving + hanging with warm LED",
-      "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 1688, "h": 2400 }, "center_mm": [7780, 5106, 1200], "rot_z_deg": 0,
+      "note": "X7505..8055, Y4262..5950; 5 mm off south wall face Y4257 and 5 mm gap to north rack at Y5955",
+      "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Corrected"
     },
     {
       "id": "arch_L3_Master_TV_Partition", "room": "master-bedroom", "item": "Dark wood TV / feature partition with cove lighting",
-      "dims_mm": { "w": 2000, "d": 200, "h": 2400 }, "center_mm": [9800, 3805, 1200], "rot_z_deg": 0,
-      "note": "Against north wall Y=3905, X 8800..10800; cove at top (p11); TV mounted on south face",
-      "source": "PDF p.11 partition", "status": "Assumed"
+      "dims_mm": { "w": 2000, "d": 200, "h": 2400 }, "center_mm": [9800, 3980, 1200], "rot_z_deg": 0,
+      "note": "X8800..10800, Y3880..4080; 27 mm south of inner north wall face Y4107; cove at top (p11); TV mounted on south face Y3880",
+      "source": "PDF p.11 partition", "status": "Corrected"
     },
     {
       "id": "arch_L3_MasterBath_Vanity", "room": "master-bath", "item": "Wall-hung vanity + vessel basin",
-      "dims_mm": { "w": 1200, "d": 550, "h": 850 }, "center_mm": [13290, 4830, 425], "rot_z_deg": 0,
-      "note": "Against north wall Y=5105, X 12690..13890; mirror cabinet above",
-      "source": "PDF p.5 plan (second floor), p9 bathroom intent", "status": "Assumed"
+      "dims_mm": { "w": 580, "d": 500, "h": 850 }, "center_mm": [13430, 4775, 425], "rot_z_deg": 0,
+      "note": "X13140..13720, Y4525..5025; against north wall, 10 mm east of door jamb X13130, 10 mm off east wall face X13730, 5 mm off north wall face Y5030; width reduced from 650 to 580 to fit 600 mm clear segment",
+      "source": "PDF p.5 plan (second floor), p9 bathroom intent", "status": "Corrected"
     },
     {
       "id": "arch_L3_MasterBath_MirrorCabinet", "room": "master-bath", "item": "Mirror cabinet with open shelves",
-      "dims_mm": { "w": 1200, "d": 150, "h": 850 }, "center_mm": [13290, 5030, 1650], "rot_z_deg": 0,
-      "note": "Wall-mounted on north wall above vanity, warm LED",
-      "source": "PDF p.5 plan (second floor), p9 bathroom intent", "status": "Assumed"
+      "dims_mm": { "w": 580, "d": 150, "h": 850 }, "center_mm": [13430, 4950, 1650], "rot_z_deg": 0,
+      "note": "X13140..13720, Y4875..5025, z1225..2075; wall-mounted 5 mm off north wall face Y5030 above vanity, warm LED; width matches vanity",
+      "source": "PDF p.5 plan (second floor), p9 bathroom intent", "status": "Corrected"
     }
   ],
   "placeholders": [
-    { "id": "furn_PLACEHOLDER_Ottoman", "room": "wiw-master", "item": "Central ottoman", "dims_mm": { "w": 900, "d": 900, "h": 450 }, "center_mm": [9600, 5000, 225], "rot_z_deg": 0, "source": "PDF p.12 walk-in wardrobe", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Bed_King", "room": "master-bedroom", "item": "King bed with headboard (against south wall)", "dims_mm": { "w": 1800, "d": 2000, "h": 600 }, "center_mm": [8600, 1000, 300], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_BedsideTable_01", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [7450, 350, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_BedsideTable_02", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [9750, 350, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyTable_Master", "room": "master-bedroom", "item": "Long loose study table", "dims_mm": { "w": 1100, "d": 600, "h": 750 }, "center_mm": [11600, 350, 375], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyChair_Master_01", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [11300, 800, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyChair_Master_02", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [11900, 800, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_TV_Master", "room": "master-bedroom", "item": "Television on feature partition", "dims_mm": { "w": 1400, "d": 80, "h": 800 }, "center_mm": [9800, 3660, 1250], "rot_z_deg": 0, "source": "PDF p.11 partition", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_WC_MasterBath", "room": "master-bath", "item": "Wall-hung WC", "dims_mm": { "w": 600, "d": 380, "h": 420 }, "center_mm": [13630, 3850, 420], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Shower_MasterBath", "room": "master-bath", "item": "Glass shower enclosure", "dims_mm": { "w": 730, "d": 800, "h": 2000 }, "center_mm": [13565, 2655, 1000], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Assumed" }
+    { "id": "furn_PLACEHOLDER_Ottoman", "room": "wiw-master", "item": "Central ottoman", "dims_mm": { "w": 900, "d": 900, "h": 450 }, "center_mm": [10000, 5100, 225], "rot_z_deg": 0, "source": "PDF p.12 walk-in wardrobe", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_Bed_King", "room": "master-bedroom", "item": "King bed with headboard (against south wall)", "dims_mm": { "w": 1800, "d": 2000, "h": 600 }, "center_mm": [8600, 1205, 300], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_BedsideTable_01", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [7450, 430, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_BedsideTable_02", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [9750, 430, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_StudyTable_Master", "room": "master-bedroom", "item": "Long loose study table", "dims_mm": { "w": 1100, "d": 600, "h": 750 }, "center_mm": [11600, 505, 375], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_StudyChair_Master_01", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [11300, 1035, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_StudyChair_Master_02", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [11900, 1035, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_TV_Master", "room": "master-bedroom", "item": "Television on feature partition", "dims_mm": { "w": 1400, "d": 80, "h": 800 }, "center_mm": [9800, 3820, 1250], "rot_z_deg": 0, "source": "PDF p.11 partition", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_WC_MasterBath", "room": "master-bath", "item": "Wall-hung WC", "dims_mm": { "w": 600, "d": 380, "h": 420 }, "center_mm": [13420, 3950, 420], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_Shower_MasterBath", "room": "master-bath", "item": "Glass shower enclosure", "dims_mm": { "w": 900, "d": 800, "h": 2000 }, "center_mm": [13150, 2760, 1000], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" }
   ],
   "light_anchors": [
-    { "id": "LIGHT_ANCHOR_Stairs_Downlight_01", "room": "stairs", "type": "downlight", "position_mm": [4500, 5300, 2750], "z_ref": "FCH", "note": "Downlight in stair bulkhead", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Stairs_Downlight_02", "room": "stairs", "type": "downlight", "position_mm": [6200, 5300, 2750], "z_ref": "FCH", "note": "Downlight in stair bulkhead", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_01", "room": "wiw-master", "type": "downlight", "position_mm": [9000, 5100, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_02", "room": "wiw-master", "type": "downlight", "position_mm": [10100, 5100, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_03", "room": "wiw-master", "type": "downlight", "position_mm": [11000, 4600, 2850], "z_ref": "FCH", "note": "Recessed downlight near entry", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_04", "room": "wiw-master", "type": "downlight", "position_mm": [8700, 4500, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWMaster_Strip_01", "room": "wiw-master", "type": "led_strip", "position_mm": [9375, 6250, 2300], "z_ref": "millwork", "note": "Warm LED strip along north wardrobe rack (p12)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWMaster_Strip_02", "room": "wiw-master", "type": "led_strip", "position_mm": [7705, 5100, 2300], "z_ref": "millwork", "note": "Warm LED strip along west wardrobe rack (p12)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_01", "room": "master-bedroom", "type": "downlight", "position_mm": [5300, 1300, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_02", "room": "master-bedroom", "type": "downlight", "position_mm": [5300, 3200, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_03", "room": "master-bedroom", "type": "downlight", "position_mm": [7300, 2400, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_04", "room": "master-bedroom", "type": "downlight", "position_mm": [10200, 2400, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_05", "room": "master-bedroom", "type": "downlight", "position_mm": [11200, 1300, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_06", "room": "master-bedroom", "type": "downlight", "position_mm": [11200, 3100, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Cove_01", "room": "master-bedroom", "type": "linear_cove", "position_mm": [8440, 150, 2750], "z_ref": "FCH", "note": "Perimeter cove / curtain pelmet at balcony wall (p14)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Cove_02", "room": "master-bedroom", "type": "linear_cove", "position_mm": [9800, 3700, 2750], "z_ref": "FCH", "note": "Cove at TV partition (p11)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Track_01", "room": "master-bedroom", "type": "track", "position_mm": [8500, 2500, 2750], "z_ref": "FCH", "note": "Black track with spotlights, running E-W (p14)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBath_Downlight_01", "room": "master-bath", "type": "downlight", "position_mm": [12900, 3300, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBath_Downlight_02", "room": "master-bath", "type": "downlight", "position_mm": [13100, 4650, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBath_Exhaust_01", "room": "master-bath", "type": "exhaust", "position_mm": [12950, 3700, 2850], "z_ref": "FCH", "note": "Ceiling exhaust", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_MasterBath_MirrorLED_01", "room": "master-bath", "type": "wall_light", "position_mm": [13290, 5030, 2050], "z_ref": "wall", "note": "Mirror cabinet warm LED", "status": "Assumed" }
+    { "id": "LIGHT_ANCHOR_Stairs_Downlight_01", "room": "stairs", "type": "downlight", "position_mm": [4500, 5300, 2836], "z_ref": "FCH", "note": "Downlight in stair ceiling (FCH 2850)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_Stairs_Downlight_02", "room": "stairs", "type": "downlight", "position_mm": [6200, 5300, 2836], "z_ref": "FCH", "note": "Downlight in stair ceiling (FCH 2850)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_01", "room": "wiw-master", "type": "downlight", "position_mm": [9000, 5000, 2836], "z_ref": "FCH", "note": "Recessed downlight in WIW main", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_02", "room": "wiw-master", "type": "downlight", "position_mm": [10400, 5000, 2836], "z_ref": "FCH", "note": "Recessed downlight in WIW main", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_03", "room": "wiw-master", "type": "downlight", "position_mm": [13000, 5500, 2836], "z_ref": "FCH", "note": "Recessed downlight in WIW east wing (former NE AC ledge)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_WIWMaster_Downlight_04", "room": "wiw-master", "type": "downlight", "position_mm": [8700, 4600, 2836], "z_ref": "FCH", "note": "Recessed downlight in WIW main west side", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_WIWMaster_Strip_01", "room": "wiw-master", "type": "led_strip", "position_mm": [10855, 5940, 2300], "z_ref": "millwork", "note": "Warm LED strip 5 mm in front of Rack_N south face Y5955 (p12)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_WIWMaster_Strip_02", "room": "wiw-master", "type": "led_strip", "position_mm": [8070, 5100, 2300], "z_ref": "millwork", "note": "Warm LED strip 5 mm in front of Rack_W east face X8055 (p12)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_01", "room": "master-bedroom", "type": "downlight", "position_mm": [5300, 1300, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_02", "room": "master-bedroom", "type": "downlight", "position_mm": [5300, 3200, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_03", "room": "master-bedroom", "type": "downlight", "position_mm": [7300, 2400, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_04", "room": "master-bedroom", "type": "downlight", "position_mm": [10200, 2400, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_05", "room": "master-bedroom", "type": "downlight", "position_mm": [11200, 1300, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Downlight_06", "room": "master-bedroom", "type": "downlight", "position_mm": [11200, 3100, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Cove_01", "room": "master-bedroom", "type": "linear_cove", "position_mm": [8440, 215, 2635], "z_ref": "bulkhead", "note": "Perimeter cove / curtain pelmet at south wall, under south bulkhead (p14)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Cove_02", "room": "master-bedroom", "type": "linear_cove", "position_mm": [9800, 3980, 2635], "z_ref": "bulkhead", "note": "Cove in 250 mm gap above TV partition, below north bulkhead (p11)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Track_01", "room": "master-bedroom", "type": "track", "position_mm": [8500, 2500, 2736], "z_ref": "FCH", "note": "Black track with spotlights, running E-W (p14)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBath_Downlight_01", "room": "master-bath", "type": "downlight", "position_mm": [12900, 3300, 2836], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBath_Downlight_02", "room": "master-bath", "type": "downlight", "position_mm": [13100, 4650, 2836], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBath_Exhaust_01", "room": "master-bath", "type": "exhaust", "position_mm": [12950, 3700, 2841], "z_ref": "FCH", "note": "Ceiling exhaust", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBath_MirrorLED_01", "room": "master-bath", "type": "wall_light", "position_mm": [13430, 4855, 2050], "z_ref": "wall", "note": "Mirror cabinet warm LED 5 mm in front of mirror south face Y4875", "status": "Corrected" }
   ],
   "closure_checks": [
     { "check": "X top chain sums to extents", "values": [3550, 3880, 4850, 1650, 905], "sum": 14835, "expected": 14835, "deviation_mm": 0, "status": "Confirmed" },
-    { "check": "X bottom chain sums to extents", "values": [1630, 2970, 7680, 2555], "sum": 14835, "expected": 14835, "deviation_mm": 0, "status": "Confirmed" },
-    { "check": "Y left chain sums to extents", "values": [2800, 1200, 2705], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "X bottom chain sums to extents", "values": [1630, 1920, 1050, 7680, 2555], "sum": 14835, "expected": 14835, "deviation_mm": 0, "status": "Corrected" },
+    { "check": "Y left chain sums to extents", "values": [2800, 1200, 2705], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Corrected" },
     { "check": "Y right chain sums to extents", "values": [1600, 2850, 2255], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Confirmed" },
-    { "check": "Top printed overall 13930 vs bottom 14835 (east AC strip 905)", "values": [13930, 905, 14835], "sum": 14835, "expected": 14835, "deviation_mm": 0, "note": "905 mm east AC-ledge strip omitted from printed top overall; adopted 14835 overall extents (ID-006)", "status": "Assumed" },
-    { "check": "Room coverage X 0..14835, Y 0..6705", "values": [0, 1630, 2705, 3905], "sum": null, "expected": null, "note": "Region X 0..1630, Y 2705..3905 unassigned in frozen room list; included as extra rect on rc-flat-roof (ID-015)", "status": "Assumed" }
+    { "check": "Master bedroom north boundary Y4182 / stair depth", "values": [2523, 4182], "sum": 6705, "expected": 6705, "deviation_mm": 0, "note": "Y=4182 derived drawing wall line; stair zone 4182..6705 depth 2523; RC roof south edge Y3905", "status": "Corrected" },
+    { "check": "WIW L-shape includes former NE AC ledge", "values": [7430, 4850, 1650], "sum": 13930, "expected": 13930, "deviation_mm": 0, "note": "WIW main X7430..12280 plus extra rect X12280..13930,Y5105..6705; ac-ledge-ne room deleted", "status": "Corrected" },
+    { "check": "Top printed overall 13930 vs bottom 14835 (east AC strip 905)", "values": [13930, 905], "sum": 14835, "expected": 14835, "deviation_mm": 0, "note": "905 mm east AC-ledge strip omitted from printed top overall; adopted 14835 overall extents (ID-006)", "status": "Assumed" },
+    { "check": "Room coverage X 0..14835, Y 0..6705", "values": [0, 1630, 1920, 1050, 3550, 4600, 7430, 12280, 13930, 14835], "sum": null, "expected": null, "note": "11 rooms cover extents: added ac-ledge-west and ac-ledge-central zones; void width 1920; WIW includes east wing; no ac-ledge-ne; stairs skipped with no flight geometry", "status": "Corrected" }
   ],
   "sources": [
     { "file": "inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf", "pages": [5, 11, 12, 14], "note": "Second floor furniture layout plan + moodboard p11 partition, p12 walk-in wardrobe, p14 plaster ceiling" },

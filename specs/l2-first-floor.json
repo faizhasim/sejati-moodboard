@@ -1,4 +1,5 @@
 {
+  "revision": "R2 corrected against designer drawings 2026-12-26",
   "floor": "l2",
   "name": "first-floor",
   "level": "First Floor",
@@ -11,6 +12,7 @@
     "upper_ffl_mm": 6550,
     "floor_to_floor_mm": 3150,
     "assumed_slab_thickness_mm": 150,
+    "wall_height_mm": 3000,
     "structural_clear_height_mm": 3000,
     "plaster_drop_typical_mm": 150,
     "plaster_drop_cove_bulkhead_mm": 250,
@@ -23,83 +25,74 @@
       "id": "balcony", "name": "Balcony", "zone": "exterior", "shape": "rect",
       "rect_mm": { "x0": 0, "x1": 1630, "y0": 0, "y1": 3905 },
       "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; glass or metal balustrade with timber top rail",
-      "floor_finish": "Exterior deck / porcelain tile, anti-slip",
-      "ceiling_note": "Open exterior balcony; no ceiling",
-      "source": "PDF p.4 plan (first floor), frozen plan data", "status": "Confirmed"
-    },
-    {
-      "id": "ac-ledge-west", "name": "AC Ledge (West)", "zone": "exterior", "shape": "rect",
-      "rect_mm": { "x0": 0, "x1": 1630, "y0": 3905, "y1": 6705 },
-      "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; louvered screen (assumed)",
-      "floor_finish": "Exterior concrete ledge with drain",
-      "ceiling_note": "Open exterior AC ledge; no ceiling",
-      "source": "PDF p.4 plan (first floor), frozen plan data", "status": "Confirmed"
+      "wall_finish": "Exterior plaster / paint; glass balustrade with dark metal top rail on west edge X=0 and south edge Y=0 only",
+      "floor_finish": "Exterior concrete deck, anti-slip",
+      "ceiling_note": "Open exterior balcony; no ceiling, no plaster, no north parapet (bath south wall Y=3905 is the north edge). AC ledge platform marker omitted (optional per contract).",
+      "source": "PDF p.4 plan (first floor), R2 corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "junior-master-bath", "name": "Junior Master Bathroom", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 1630, "x1": 3550, "y0": 3905, "y1": 6705 },
+      "rect_mm": { "x0": 0, "x1": 1630, "y0": 3905, "y1": 6705 },
       "plaster_drop_mm": 150, "fch_mm": 2850,
       "wall_finish": "Large-format warm porcelain wall tile; skim coat above",
-      "floor_finish": "Anti-slip porcelain tile, warm greige",
-      "ceiling_note": "Flat moisture-resistant plaster ceiling with downlights and ceiling exhaust",
-      "source": "PDF p.4 plan (first floor), p.9 bathroom intent", "status": "Assumed"
+      "floor_finish": "Anti-slip porcelain tile, warm greige (floor_tile_wet)",
+      "ceiling_note": "Flat moisture-resistant plaster ceiling FCH 2850 with downlights and ceiling exhaust; no cove bulkhead",
+      "source": "PDF p.4 plan (first floor), p.9 bathroom intent; R2 west-column correction", "status": "Confirmed"
     },
     {
       "id": "wiw-junior", "name": "Walk-in Wardrobe (Junior Master)", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 3550, "x1": 5730, "y0": 4182, "y1": 6705 },
+      "rect_mm": { "x0": 1630, "x1": 3550, "y0": 4182, "y1": 6705 },
       "plaster_drop_mm": 150, "fch_mm": 2850,
       "wall_finish": "Skim coat plaster, warm off-white",
-      "floor_finish": "Engineered timber-look plank, warm oak",
-      "ceiling_note": "Flat plaster ceiling with downlight and warm LED strips at wardrobe racks (p12)",
-      "source": "PDF p.4 plan (first floor), p12 walk-in wardrobe", "status": "Assumed"
+      "floor_finish": "Engineered timber-look plank, warm oak (floor_oak)",
+      "ceiling_note": "Flat plaster ceiling FCH 2850, open full-width to junior master bedroom along Y=4182 X1630..3475 (no wall); 60mm ceiling step to bedroom FCH 2750 closed by header arch_L2_WIWJunior_Bedroom_Header",
+      "source": "PDF p.4 plan (first floor), p12 walk-in wardrobe; R2 west-column correction", "status": "Confirmed"
     },
     {
       "id": "junior-master-bedroom", "name": "Junior Master Bedroom", "zone": "interior", "shape": "rect",
       "rect_mm": { "x0": 1630, "x1": 5730, "y0": 0, "y1": 4182 },
       "plaster_drop_mm": 250, "fch_mm": 2750,
       "wall_finish": "Skim coat plaster, warm off-white; timber headboard panel (assumed)",
-      "floor_finish": "Engineered timber-look plank, warm oak",
-      "ceiling_note": "Flat plaster with perimeter cove / curtain pelmet at balcony wall, recessed downlights (p14)",
-      "source": "PDF p.4 plan (first floor), p14 plaster ceiling", "status": "Assumed"
+      "floor_finish": "Engineered timber-look plank, warm oak (floor_oak)",
+      "ceiling_note": "Flat plaster FCH 2750 with perimeter cove bulkhead (300 wide x 100 high, z 2650..2750) and recessed downlights (p14); open to WIW at Y=4182 X1630..3475",
+      "source": "PDF p.4 plan (first floor), p14 plaster ceiling; R2 west-column correction", "status": "Confirmed"
     },
     {
       "id": "family-hall", "name": "Family Hall / Laundry", "zone": "interior", "shape": "rect",
       "rect_mm": { "x0": 5730, "x1": 8630, "y0": 0, "y1": 4182 },
       "plaster_drop_mm": 150, "fch_mm": 2850,
       "wall_finish": "Skim coat plaster, warm off-white; tile splashback at laundry counter",
-      "floor_finish": "Large-format porcelain tile or timber-look plank (assumed timber-look)",
-      "ceiling_note": "Flat plaster ceiling with downlights and under-cabinet LED strip (p10 family area)",
-      "source": "PDF p.4 plan (first floor), p10 family area", "status": "Assumed"
+      "floor_finish": "Timber-look plank, warm oak (floor_oak)",
+      "ceiling_note": "Flat plaster ceiling FCH 2850 with downlights and under-cabinet LED strip (p10 family area); open landing to stairwell along Y=4182 for X5890..8555 (no wall, no threshold)",
+      "source": "PDF p.4 plan (first floor), p10 family area; R2 open-landing correction", "status": "Confirmed"
     },
     {
       "id": "stairwell", "name": "Stairwell (First to Second)", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 5730, "x1": 8630, "y0": 4182, "y1": 6705 },
-      "plaster_drop_mm": 250, "fch_mm": 2750,
-      "wall_finish": "Skim coat plaster, warm off-white; timber handrail with black metal balustrade",
-      "floor_finish": "Timber treads / stone stair finish (assumed)",
-      "ceiling_note": "Bulkhead over stair flight with recessed downlights; stair connects L2 landing to L3",
-      "source": "PDF p.4 plan (first floor), frozen plan data (stairwell 5730..8630, 4182..6705)", "status": "Assumed"
+      "rect_mm": { "x0": 3550, "x1": 8630, "y0": 4182, "y1": 6705 },
+      "plaster_drop_mm": 150, "fch_mm": 2850,
+      "wall_finish": "Skim coat plaster, warm off-white",
+      "floor_finish": "Timber-look plank, warm oak (floor_oak); flat room zone (stairs skipped by user order)",
+      "ceiling_note": "Flat plaster ceiling FCH 2850; stair flight, treads, landing and handrail intentionally not modelled; open to family hall along Y=4182 for X5890..8555",
+      "source": "PDF p.4 plan (first floor); R2 stair-zone correction (X3550..8630, Y4182..6705)", "status": "Confirmed"
     },
     {
       "id": "bedroom-2", "name": "Bedroom 2", "zone": "interior", "shape": "L",
-      "rect_mm": { "x0": 8630, "x1": 12280, "y0": 3461, "y1": 5105 },
-      "extra_rects_mm": [{ "x0": 8630, "x1": 13930, "y0": 5105, "y1": 6705 }],
+      "rect_mm": { "x0": 8630, "x1": 12280, "y0": 3455, "y1": 6705 },
+      "extra_rects_mm": [{ "x0": 12280, "x1": 13930, "y0": 5105, "y1": 6705 }],
       "plaster_drop_mm": 250, "fch_mm": 2750,
       "wall_finish": "Skim coat plaster, warm off-white; timber headboard panel at bed alcove (assumed)",
-      "floor_finish": "Engineered timber-look plank, warm oak",
-      "ceiling_note": "Flat plaster with cove / curtain pelmet at bed alcove, recessed downlights (p14)",
-      "source": "PDF p.4 plan (first floor), p14 plaster ceiling", "status": "Assumed"
+      "floor_finish": "Engineered timber-look plank, warm oak (floor_oak)",
+      "ceiling_note": "Flat plaster FCH 2750 with perimeter cove bulkhead and recessed downlights (p14); alcove X12280..13930 Y5105..6705 open to main room (no wall at X=12280 for Y5105..6705)",
+      "source": "PDF p.4 plan (first floor), p14 plaster ceiling; R2 correction", "status": "Confirmed"
     },
     {
       "id": "bath-2", "name": "Bathroom 2", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 12280, "x1": 14760, "y0": 3455, "y1": 5105 },
+      "rect_mm": { "x0": 12280, "x1": 13930, "y0": 3455, "y1": 5105 },
       "plaster_drop_mm": 150, "fch_mm": 2850,
       "wall_finish": "Large-format warm beige/greige porcelain wall tile",
-      "floor_finish": "Anti-slip porcelain tile, warm greige",
-      "ceiling_note": "Flat moisture-resistant plaster ceiling with downlights and exhaust",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "floor_finish": "Anti-slip porcelain tile, warm greige (floor_tile_wet)",
+      "ceiling_note": "Flat moisture-resistant plaster ceiling FCH 2850 with downlights and exhaust; 1650 wide (X12280..13930), AC ledge NE beyond",
+      "source": "PDF p.4 plan (first floor); R2 bath-width correction 2480 -> 1650", "status": "Confirmed"
     },
     {
       "id": "bedroom-3", "name": "Bedroom 3", "zone": "interior", "shape": "L",
@@ -107,264 +100,290 @@
       "extra_rects_mm": [{ "x0": 12280, "x1": 13930, "y0": 0, "y1": 1805 }],
       "plaster_drop_mm": 250, "fch_mm": 2750,
       "wall_finish": "Skim coat plaster, warm off-white",
-      "floor_finish": "Engineered timber-look plank, warm oak",
-      "ceiling_note": "Flat plaster with cove / curtain pelmet, recessed downlights (p14)",
-      "source": "PDF p.4 plan (first floor), p14 plaster ceiling", "status": "Assumed"
+      "floor_finish": "Engineered timber-look plank, warm oak (floor_oak)",
+      "ceiling_note": "Flat plaster FCH 2750 with perimeter cove bulkhead and recessed downlights (p14); alcove X12280..13930 Y0..1805 open to main room (no wall at X=12280 for Y0..1805)",
+      "source": "PDF p.4 plan (first floor), p14 plaster ceiling; R2 correction", "status": "Confirmed"
     },
     {
       "id": "bath-3", "name": "Bathroom 3", "zone": "interior", "shape": "rect",
-      "rect_mm": { "x0": 12280, "x1": 14760, "y0": 1805, "y1": 3455 },
+      "rect_mm": { "x0": 12280, "x1": 13930, "y0": 1805, "y1": 3455 },
       "plaster_drop_mm": 150, "fch_mm": 2850,
       "wall_finish": "Large-format warm beige/greige porcelain wall tile",
-      "floor_finish": "Anti-slip porcelain tile, warm greige",
-      "ceiling_note": "Flat moisture-resistant plaster ceiling with downlights and exhaust",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "floor_finish": "Anti-slip porcelain tile, warm greige (floor_tile_wet)",
+      "ceiling_note": "Flat moisture-resistant plaster ceiling FCH 2850 with downlights and exhaust; 1650 wide (X12280..13930), AC ledge SE beyond",
+      "source": "PDF p.4 plan (first floor); R2 bath-width correction 2480 -> 1650", "status": "Confirmed"
     },
     {
       "id": "ac-ledge-ne", "name": "AC Ledge (North-East)", "zone": "exterior", "shape": "rect",
       "rect_mm": { "x0": 13930, "x1": 14760, "y0": 5105, "y1": 6705 },
       "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; louvered screen",
-      "floor_finish": "Exterior concrete ledge with drain",
-      "ceiling_note": "Open exterior AC ledge; no ceiling",
-      "source": "PDF p.4 plan (first floor), frozen plan data", "status": "Confirmed"
+      "wall_finish": "Open ledge; ~1100 high louver screens at outer X=14740 and north edge Y=6705 only (no full-height enclosure)",
+      "floor_finish": "Exterior concrete ledge with drain (floor_concrete)",
+      "ceiling_note": "Open exterior AC ledge; no ceiling, no full-height walls",
+      "source": "PDF p.4 plan (first floor), R2 corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "ac-ledge-se", "name": "AC Ledge (South-East)", "zone": "exterior", "shape": "rect",
       "rect_mm": { "x0": 13930, "x1": 14760, "y0": 0, "y1": 1805 },
       "plaster_drop_mm": 0, "fch_mm": null,
-      "wall_finish": "Exterior plaster / paint; louvered screen",
-      "floor_finish": "Exterior concrete ledge with drain",
-      "ceiling_note": "Open exterior AC ledge; no ceiling",
-      "source": "PDF p.4 plan (first floor), frozen plan data", "status": "Confirmed"
+      "wall_finish": "Open ledge; ~1100 high louver screens at outer X=14740 and south edge Y=0 only (no full-height enclosure)",
+      "floor_finish": "Exterior concrete ledge with drain (floor_concrete)",
+      "ceiling_note": "Open exterior AC ledge; no ceiling, no full-height walls",
+      "source": "PDF p.4 plan (first floor), R2 corrected against designer drawings 2026-12-26", "status": "Confirmed"
     }
   ],
   "openings": [
     {
-      "id": "open_L2_JuniorBath_Door", "kind": "door", "room": "junior-master-bath", "wall": "S",
-      "span_mm": { "along_wall_start": 2500, "along_wall_end": 3250 }, "width_mm": 750, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Bathroom door on Y=3905 wall opening from junior master bedroom",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "id": "open_L2_JuniorBath_Door", "kind": "door", "room": "junior-master-bath", "wall": "E",
+      "span_mm": { "along_wall_start": 4300, "along_wall_end": 5050 }, "width_mm": 750, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Bathroom door on X=1630 wall (WIW -> junior master bath), cut Y4300..5050; 200 thick exterior wall",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_JuniorBath_Window_W", "kind": "window", "room": "junior-master-bath", "wall": "W",
       "span_mm": { "along_wall_start": 5500, "along_wall_end": 6200 }, "width_mm": 700, "height_mm": 1200, "sill_mm": 1500, "head_mm": 2700,
-      "note": "Obscured-glass high-level window to west AC ledge on X=1630 wall",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
-    },
-    {
-      "id": "open_L2_WIWJunior_Opening", "kind": "opening", "room": "wiw-junior", "wall": "S",
-      "span_mm": { "along_wall_start": 3650, "along_wall_end": 4600 }, "width_mm": 950, "height_mm": 2400, "sill_mm": 0, "head_mm": 2400,
-      "note": "Open doorway from junior master bedroom into WIW on Y=4182 wall; no door leaf",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "note": "High-level obscured-glass window on X=0 bath west wall, cut Y5500..6200",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_JuniorBed_Slider_Balcony", "kind": "slider", "room": "junior-master-bedroom", "wall": "W",
       "span_mm": { "along_wall_start": 250, "along_wall_end": 2050 }, "width_mm": 1800, "height_mm": 2400, "sill_mm": 0, "head_mm": 2400,
-      "note": "Sliding glass door to balcony on X=1630 wall; black slim frame",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "note": "Sliding glass door to balcony on X=1630 west facade wall, cut Y250..2050; black slim frame",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_JuniorBed_Door", "kind": "door", "room": "junior-master-bedroom", "wall": "E",
       "span_mm": { "along_wall_start": 3100, "along_wall_end": 4000 }, "width_mm": 900, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Bedroom entry door on X=5730 wall from family hall (added in M1.2 shell pass; missing from M1.1 extraction)",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
-    },
-    {
-      "id": "open_L2_FamilyHall_Stair_Opening", "kind": "opening", "room": "family-hall", "wall": "N",
-      "span_mm": { "along_wall_start": 6530, "along_wall_end": 8430 }, "width_mm": 1900, "height_mm": 2750, "sill_mm": 0, "head_mm": 2750,
-      "note": "Open landing toward stairwell on Y=4182 boundary; no door",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "note": "Bedroom entry door on X=5730 wall from family hall, cut Y3100..4000",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bedroom2_Door", "kind": "door", "room": "bedroom-2", "wall": "W",
       "span_mm": { "along_wall_start": 3500, "along_wall_end": 4300 }, "width_mm": 800, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Door from family hall / landing into Bedroom 2 on X=8630 wall",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "note": "Door from family hall / landing into Bedroom 2 on X=8630 wall, cut Y3500..4300; clear of wardrobe Y4550..6450",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bedroom2_Window_E", "kind": "window", "room": "bedroom-2", "wall": "E",
       "span_mm": { "along_wall_start": 5600, "along_wall_end": 6400 }, "width_mm": 800, "height_mm": 1500, "sill_mm": 900, "head_mm": 2400,
-      "note": "Window in alcove east wall X=13930 to AC ledge NE",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "note": "Window in alcove east wall X=13930 to AC ledge NE, cut Y5600..6400",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bedroom3_Door", "kind": "door", "room": "bedroom-3", "wall": "W",
-      "span_mm": { "along_wall_start": 2100, "along_wall_end": 3000 }, "width_mm": 900, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Door from family hall into Bedroom 3 on X=8630 wall",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "span_mm": { "along_wall_start": 2600, "along_wall_end": 3400 }, "width_mm": 800, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Door from family hall into Bedroom 3 on X=8630 wall, cut Y2600..3400; clear of wardrobe Y300..2200",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bedroom3_Window_E", "kind": "window", "room": "bedroom-3", "wall": "E",
       "span_mm": { "along_wall_start": 250, "along_wall_end": 1050 }, "width_mm": 800, "height_mm": 1500, "sill_mm": 900, "head_mm": 2400,
-      "note": "Window in alcove east wall X=13930 to AC ledge SE",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "note": "Window in alcove east wall X=13930 to AC ledge SE, cut Y250..1050",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bath2_Door", "kind": "door", "room": "bath-2", "wall": "W",
-      "span_mm": { "along_wall_start": 4300, "along_wall_end": 5100 }, "width_mm": 800, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Door from Bedroom 2 on X=12280 wall near Y 4550..5105",
-      "source": "PDF p.4 plan (first floor), frozen plan data", "status": "Assumed"
+      "span_mm": { "along_wall_start": 4350, "along_wall_end": 5050 }, "width_mm": 700, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Door from Bedroom 2 on X=12280 wall, cut Y4350..5050",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bath2_Window_E", "kind": "window", "room": "bath-2", "wall": "E",
       "span_mm": { "along_wall_start": 4200, "along_wall_end": 4900 }, "width_mm": 700, "height_mm": 1200, "sill_mm": 1500, "head_mm": 2700,
-      "note": "Obscured-glass high-level window on X=14760 wall to AC ledge",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "note": "High-level obscured-glass window on east facade X=13930 to AC ledge NE, cut Y4200..4900",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bath3_Door", "kind": "door", "room": "bath-3", "wall": "W",
-      "span_mm": { "along_wall_start": 1850, "along_wall_end": 2600 }, "width_mm": 750, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
-      "note": "Door from Bedroom 3 on X=12280 wall near Y 1805..2400",
-      "source": "PDF p.4 plan (first floor), frozen plan data", "status": "Assumed"
+      "span_mm": { "along_wall_start": 2000, "along_wall_end": 2750 }, "width_mm": 750, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Door from Bedroom 3 on X=12280 wall, cut Y2000..2750; shower/WC/vanity arranged clear of the doorway",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     },
     {
       "id": "open_L2_Bath3_Window_E", "kind": "window", "room": "bath-3", "wall": "E",
-      "span_mm": { "along_wall_start": 2100, "along_wall_end": 2800 }, "width_mm": 700, "height_mm": 1200, "sill_mm": 1500, "head_mm": 2700,
-      "note": "Obscured-glass high-level window on X=14760 wall to AC ledge",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "span_mm": { "along_wall_start": 2150, "along_wall_end": 2850 }, "width_mm": 700, "height_mm": 1200, "sill_mm": 1500, "head_mm": 2700,
+      "note": "High-level obscured-glass window on east facade X=13930 to AC ledge SE, cut Y2150..2850",
+      "source": "PDF p.4 plan (first floor), R2 corrected", "status": "Confirmed"
     }
   ],
+  "removed_ids": {
+    "rooms": ["ac-ledge-west"],
+    "openings": ["open_L2_WIWJunior_Opening", "open_L2_FamilyHall_Stair_Opening"],
+    "structural_parts": [
+      "arch_L2_Wall_Int_JuniorBath_South",
+      "arch_L2_Wall_Int_WIW_South",
+      "arch_L2_Wall_Exterior_East_AlcoveS",
+      "arch_L2_Wall_Exterior_East_AlcoveN",
+      "arch_L2_Wall_Exterior_East_Main",
+      "arch_L2_Wall_Exterior_ACSE_North",
+      "arch_L2_Wall_Exterior_ACNE_South",
+      "arch_L2_Balcony_Parapet_N",
+      "arch_L2_ACLedgeWest_Floor",
+      "arch_L2_ACLedgeWest_Louver_W",
+      "arch_L2_ACLedgeWest_Louver_N",
+      "arch_L2_Stairwell_Bulkhead_South",
+      "arch_L2_Stairwell_Bulkhead_North",
+      "arch_L2_Stairwell_Bulkhead_West",
+      "arch_L2_Stairwell_Bulkhead_East",
+      "arch_L2_Stairwell_Flight",
+      "arch_L2_Stairwell_Handrail_Rail",
+      "arch_L2_Stairwell_Handrail_PostLow",
+      "arch_L2_Stairwell_Handrail_PostHigh"
+    ],
+    "added_structural_parts": [
+      "arch_L2_Wall_Exterior_East (single X=13930 wall replacing East_AlcoveS/N + East_Main + ACSE_North + ACNE_South)",
+      "arch_L2_Wall_Exterior_BathWest",
+      "arch_L2_Wall_Exterior_BathSouth",
+      "arch_L2_WIWJunior_Bedroom_Header (60mm ceiling-step header at open WIW/bedroom boundary)"
+    ]
+  },
   "millwork": [
     {
       "id": "arch_L2_JuniorBath_Vanity", "room": "junior-master-bath", "item": "Wall-hung vanity + vessel basin",
-      "dims_mm": { "w": 550, "d": 1200, "h": 850 }, "center_mm": [3275, 5000, 425], "rot_z_deg": 0,
-      "note": "Against east wall X=3550, Y 4400..5600",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "dims_mm": { "w": 900, "d": 500, "h": 850 }, "center_mm": [700, 4360, 425], "rot_z_deg": 0,
+      "note": "South wall of corrected bath; X250..1150, Y4110..4610; 5mm clear of south wall face Y4105, clear of east-wall door swing",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "arch_L2_JuniorBath_MirrorCabinet", "room": "junior-master-bath", "item": "Mirror cabinet",
-      "dims_mm": { "w": 150, "d": 1200, "h": 800 }, "center_mm": [3465, 5000, 1700], "rot_z_deg": 0,
-      "note": "Wall-mounted on east wall above vanity, warm LED",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "dims_mm": { "w": 900, "d": 150, "h": 800 }, "center_mm": [700, 4185, 1650], "rot_z_deg": 0,
+      "note": "South wall above vanity; X250..1150, Y4110..4260, Z1250..2050. R2: center Y adjusted 4145 -> 4185 so the 150 deep cabinet clears the south wall face Y4105",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "arch_L2_WIWJunior_Rack_N", "room": "wiw-junior", "item": "WIW wardrobe racks along north wall",
-      "dims_mm": { "w": 1980, "d": 550, "h": 2400 }, "center_mm": [4640, 6430, 1200], "rot_z_deg": 0,
-      "note": "X 3650..5630, Y 6155..6705; open shelving + hanging with warm LED",
-      "source": "PDF p.4 plan (first floor), p12 walk-in wardrobe", "status": "Assumed"
+      "dims_mm": { "w": 1770, "d": 550, "h": 2400 }, "center_mm": [2590, 6230, 1200], "rot_z_deg": 0,
+      "note": "North wall of WIW; X1705..3475, Y5955..6505; butts north wall face Y6505 and WIW/stair wall face X3475",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "arch_L2_WIWJunior_Rack_E", "room": "wiw-junior", "item": "WIW wardrobe racks along east wall",
-      "dims_mm": { "w": 550, "d": 1850, "h": 2400 }, "center_mm": [5455, 5225, 1200], "rot_z_deg": 0,
-      "note": "X 5180..5730, Y 4300..6150; open shelving + hanging with warm LED",
-      "source": "PDF p.4 plan (first floor), p12 walk-in wardrobe", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 1750, "h": 2400 }, "center_mm": [3200, 5080, 1200], "rot_z_deg": 0,
+      "note": "East wall of WIW; X2925..3475, Y4205..5955; butts WIW/stair wall face X3475, meets Rack_N at Y5955",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "arch_L2_Laundry_Counter", "room": "family-hall", "item": "Laundry cabinet run with sink",
-      "dims_mm": { "w": 1950, "d": 600, "h": 900 }, "center_mm": [6925, 300, 450], "rot_z_deg": 0,
-      "note": "Along south wall Y=0, X 5950..7900; base cabinets with inset sink",
-      "source": "PDF p.4 plan (first floor), p10 family area", "status": "Assumed"
+      "dims_mm": { "w": 1950, "d": 600, "h": 900 }, "center_mm": [6900, 530, 450], "rot_z_deg": 0,
+      "note": "Along family hall south wall; X5925..7875, Y230..830; 30mm clear of south wall face Y200",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
-      "id": "arch_L2_Laundry_TallCabinet", "room": "family-hall", "item": "Tall cabinet housing washer/dryer stack",
-      "dims_mm": { "w": 830, "d": 700, "h": 2400 }, "center_mm": [8215, 350, 1200], "rot_z_deg": 0,
-      "note": "SE corner of family hall, X 7800..8630, Y 0..700",
-      "source": "PDF p.4 plan (first floor), p10 family area", "status": "Assumed"
+      "id": "arch_L2_Laundry_TallCabinet", "room": "family-hall", "item": "Upper laundry cabinet above washer/dryer stack",
+      "dims_mm": { "w": 560, "d": 700, "h": 700 }, "center_mm": [8245, 580, 2050], "rot_z_deg": 0,
+      "note": "R2 DEVIATION: reduced from 560x700x2400 full-height cabinet to an upper cabinet Z1700..2400 (X7965..8525, Y230..930) so washer (Z0..850) and dryer (Z850..1700) stack below without volumetric interpenetration; 90mm gap east of counter, 30mm clear of wall face Y200 and 30mm clear of X=8630 wall face",
+      "source": "R2 contract (option: cabinet above stack), corrected against designer drawings 2026-12-26", "status": "Deviated"
     },
     {
       "id": "arch_L2_Bedroom2_Wardrobe_W", "room": "bedroom-2", "item": "Full-height built-in wardrobe along west wall",
-      "dims_mm": { "w": 550, "d": 2200, "h": 2400 }, "center_mm": [9055, 5550, 1200], "rot_z_deg": 0,
-      "note": "X 8780..9330, Y 4450..6650; handleless doors with LED (p13)",
-      "source": "PDF p.4 plan (first floor), p13 bedroom wardrobe", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 1900, "h": 2400 }, "center_mm": [8980, 5500, 1200], "rot_z_deg": 0,
+      "note": "West wall X8705..9255, Y4550..6450; clears Bedroom 2 door cut Y3500..4300; handleless doors with LED (p13)",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "arch_L2_Bedroom3_Wardrobe_W", "room": "bedroom-3", "item": "Full-height built-in wardrobe along west wall",
-      "dims_mm": { "w": 550, "d": 1900, "h": 2400 }, "center_mm": [9055, 1100, 1200], "rot_z_deg": 0,
-      "note": "X 8780..9330, Y 150..2050; handleless doors with LED (p13)",
-      "source": "PDF p.4 plan (first floor), p13 bedroom wardrobe", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 1900, "h": 2400 }, "center_mm": [8980, 1250, 1200], "rot_z_deg": 0,
+      "note": "West wall X8705..9255, Y300..2200; clears Bedroom 3 door cut Y2600..3400",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed"
     },
     {
       "id": "arch_L2_Bath2_Vanity", "room": "bath-2", "item": "Wall-hung vanity + basin",
-      "dims_mm": { "w": 1200, "d": 550, "h": 850 }, "center_mm": [12975, 3730, 425], "rot_z_deg": 0,
-      "note": "Against south wall Y=3455, X 12375..13575",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 800, "h": 850 }, "center_mm": [13455, 3970, 425], "rot_z_deg": 0,
+      "note": "South wall of bath 2; X13180..13730, Y3570..4370; 40mm clear of south wall face Y3530, butts east wall face X13730; 20mm clear of shower. R2: center Y adjusted 3790 -> 3970 so 800 depth stays inside walls",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated"
     },
     {
       "id": "arch_L2_Bath2_MirrorCabinet", "room": "bath-2", "item": "Mirror cabinet + open shelf",
-      "dims_mm": { "w": 1200, "d": 150, "h": 800 }, "center_mm": [12975, 3530, 1650], "rot_z_deg": 0,
-      "note": "Wall-mounted on south wall above vanity",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 150, "h": 800 }, "center_mm": [13455, 3610, 1650], "rot_z_deg": 0,
+      "note": "South wall above vanity; X13180..13730, Y3535..3685, Z1250..2050; 5mm clear of south wall face Y3530. R2: center Y adjusted 3555 -> 3610 to clear wall face",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated"
     },
     {
       "id": "arch_L2_Bath3_Vanity", "room": "bath-3", "item": "Wall-hung vanity + basin",
-      "dims_mm": { "w": 1200, "d": 550, "h": 850 }, "center_mm": [13400, 2080, 425], "rot_z_deg": 0,
-      "note": "Against south wall Y=1805, X 12800..14000",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 800, "h": 850 }, "center_mm": [13455, 2290, 425], "rot_z_deg": 0,
+      "note": "South wall of bath 3; X13180..13730, Y1890..2690; 10mm clear of south wall face Y1880, butts east wall face X13730; 10mm clear of shower, 170mm clear of WC. R2: center Y adjusted 2205 -> 2290 so 800 depth stays inside walls",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated"
     },
     {
       "id": "arch_L2_Bath3_MirrorCabinet", "room": "bath-3", "item": "Mirror cabinet + open shelf",
-      "dims_mm": { "w": 1200, "d": 150, "h": 800 }, "center_mm": [13400, 1880, 1650], "rot_z_deg": 0,
-      "note": "Wall-mounted on south wall above vanity",
-      "source": "PDF p.4 plan (first floor)", "status": "Assumed"
+      "dims_mm": { "w": 550, "d": 150, "h": 800 }, "center_mm": [13455, 1960, 1650], "rot_z_deg": 0,
+      "note": "South wall above vanity; X13180..13730, Y1885..2035, Z1250..2050; 5mm clear of south wall face Y1880. R2: center Y adjusted 1970 -> 1960 to clear wall face",
+      "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated"
     }
   ],
   "placeholders": [
-    { "id": "furn_PLACEHOLDER_WC_JuniorBath", "room": "junior-master-bath", "item": "Wall-hung WC", "dims_mm": { "w": 550, "d": 380, "h": 420 }, "center_mm": [1905, 4600, 420], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Shower_JuniorBath", "room": "junior-master-bath", "item": "Glass shower enclosure", "dims_mm": { "w": 900, "d": 900, "h": 2000 }, "center_mm": [2080, 6255, 1000], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Bed_JuniorMaster", "room": "junior-master-bedroom", "item": "Queen bed", "dims_mm": { "w": 1800, "d": 2000, "h": 600 }, "center_mm": [2600, 3130, 300], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyTable_Junior", "room": "junior-master-bedroom", "item": "Study table", "dims_mm": { "w": 600, "d": 1200, "h": 750 }, "center_mm": [5350, 900, 375], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyChair_Junior", "room": "junior-master-bedroom", "item": "Study chair", "dims_mm": { "w": 500, "d": 500, "h": 850 }, "center_mm": [4900, 900, 425], "rot_z_deg": 90, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Fridge_Laundry", "room": "family-hall", "item": "Refrigerator (family area)", "dims_mm": { "w": 800, "d": 700, "h": 1800 }, "center_mm": [6300, 3830, 900], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor), p10 family area", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Washer", "room": "family-hall", "item": "Washing machine (stacked)", "dims_mm": { "w": 600, "d": 650, "h": 850 }, "center_mm": [8215, 350, 450], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor), p10 family area", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Dryer", "room": "family-hall", "item": "Dryer (stacked above washer)", "dims_mm": { "w": 600, "d": 650, "h": 850 }, "center_mm": [8215, 350, 1325], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor), p10 family area", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_BunkBed", "room": "bedroom-2", "item": "Bunk bed", "dims_mm": { "w": 2000, "d": 900, "h": 1800 }, "center_mm": [10400, 6255, 900], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyTable_02", "room": "bedroom-2", "item": "Loose study table", "dims_mm": { "w": 700, "d": 900, "h": 750 }, "center_mm": [13400, 5900, 375], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyChair_02", "room": "bedroom-2", "item": "Study chair", "dims_mm": { "w": 500, "d": 500, "h": 850 }, "center_mm": [12800, 5900, 425], "rot_z_deg": 90, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Bed_Bedroom3", "room": "bedroom-3", "item": "Single bed", "dims_mm": { "w": 1000, "d": 2000, "h": 600 }, "center_mm": [10800, 1750, 300], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyTable_03", "room": "bedroom-3", "item": "Loose study table", "dims_mm": { "w": 700, "d": 1200, "h": 750 }, "center_mm": [13450, 900, 375], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_StudyChair_03", "room": "bedroom-3", "item": "Study chair", "dims_mm": { "w": 500, "d": 500, "h": 850 }, "center_mm": [12900, 900, 425], "rot_z_deg": 90, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_WC_Bath2", "room": "bath-2", "item": "Wall-hung WC", "dims_mm": { "w": 600, "d": 380, "h": 420 }, "center_mm": [14460, 4600, 420], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Shower_Bath2", "room": "bath-2", "item": "Glass shower enclosure", "dims_mm": { "w": 1000, "d": 900, "h": 2000 }, "center_mm": [14260, 3905, 1000], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_WC_Bath3", "room": "bath-3", "item": "Wall-hung WC", "dims_mm": { "w": 600, "d": 380, "h": 420 }, "center_mm": [14460, 2350, 420], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" },
-    { "id": "furn_PLACEHOLDER_Shower_Bath3", "room": "bath-3", "item": "Glass shower enclosure", "dims_mm": { "w": 960, "d": 900, "h": 2000 }, "center_mm": [14280, 3005, 1000], "rot_z_deg": 0, "source": "PDF p.4 plan (first floor)", "status": "Assumed" }
+    { "id": "furn_PLACEHOLDER_WC_JuniorBath", "room": "junior-master-bath", "item": "Wall-hung WC", "dims_mm": { "w": 380, "d": 600, "h": 420 }, "center_mm": [1220, 6200, 420], "rot_z_deg": 0, "note": "R2 DEVIATION: rotated to 380(X)x600(Y) on north wall east side (X1030..1410, Y5900..6500) to clear 800-wide shower; 20mm off east wall face X1430, 5mm off north wall face Y6505", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated" },
+    { "id": "furn_PLACEHOLDER_Shower_JuniorBath", "room": "junior-master-bath", "item": "Glass shower enclosure", "dims_mm": { "w": 800, "d": 900, "h": 2000 }, "center_mm": [610, 6040, 1000], "rot_z_deg": 0, "note": "R2 DEVIATION: north-west corner X210..1010, Y5590..6490 (10mm off west wall face X200, 15mm off north wall face Y6505), 20mm clear of WC", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated" },
+    { "id": "furn_PLACEHOLDER_Bed_JuniorMaster", "room": "junior-master-bedroom", "item": "Queen bed", "dims_mm": { "w": 1800, "d": 2000, "h": 600 }, "center_mm": [2550, 3130, 300], "rot_z_deg": 0, "note": "R2 DEVIATION: shifted 50mm west to X1650..3450, Y2130..4130 so it clears WIW/stair wall face X3475 (contract x2600 grazed it); 20mm off west wall face X1630", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated" },
+    { "id": "furn_PLACEHOLDER_StudyTable_Junior", "room": "junior-master-bedroom", "item": "Study table", "dims_mm": { "w": 600, "d": 1200, "h": 750 }, "center_mm": [5350, 900, 375], "rot_z_deg": 0, "note": "X5050..5650, Y300..1500; 5mm off east wall face X5655", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_StudyChair_Junior", "room": "junior-master-bedroom", "item": "Study chair", "dims_mm": { "w": 500, "d": 500, "h": 850 }, "center_mm": [4795, 900, 425], "rot_z_deg": 90, "note": "X4545..5045, Y650..1150; 5mm clear of study table (contract x4900 overlapped table by 100mm; kept model x4795)", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_Fridge_Laundry", "room": "family-hall", "item": "Refrigerator (family area)", "dims_mm": { "w": 800, "d": 700, "h": 1800 }, "center_mm": [6230, 3720, 900], "rot_z_deg": 0, "note": "X5830..6630, Y3370..4070; 25mm off junior spine wall face X5805", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_Washer", "room": "family-hall", "item": "Washing machine (stacked)", "dims_mm": { "w": 560, "d": 650, "h": 850 }, "center_mm": [8245, 580, 425], "rot_z_deg": 0, "note": "X7965..8525, Y255..905, Z0..850; 90mm east of counter; dryer and upper cabinet stack above", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_Dryer", "room": "family-hall", "item": "Dryer (stacked above washer)", "dims_mm": { "w": 560, "d": 650, "h": 850 }, "center_mm": [8245, 580, 1275], "rot_z_deg": 0, "note": "X7965..8525, Y255..905, Z850..1700; directly below upper cabinet Z1700..2400", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_BunkBed", "room": "bedroom-2", "item": "Bunk bed", "dims_mm": { "w": 2000, "d": 900, "h": 1800 }, "center_mm": [10400, 6050, 900], "rot_z_deg": 0, "note": "X9400..11400, Y5600..6500; 5mm off north wall face Y6505, 145mm clear of wardrobe", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_StudyTable_02", "room": "bedroom-2", "item": "Loose study table", "dims_mm": { "w": 700, "d": 900, "h": 750 }, "center_mm": [13375, 5900, 375], "rot_z_deg": 0, "note": "Alcove X13025..13725, Y5450..6350; 5mm off east wall face X13730 (contract x13400 would overlap wall; kept 13375)", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_StudyChair_02", "room": "bedroom-2", "item": "Study chair", "dims_mm": { "w": 500, "d": 500, "h": 850 }, "center_mm": [12770, 5900, 425], "rot_z_deg": 90, "note": "Alcove X12520..13020, Y5650..6150; 5mm clear of table (contract x12800 overlapped table; kept 12770)", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_Bed_Bedroom3", "room": "bedroom-3", "item": "Single bed", "dims_mm": { "w": 1000, "d": 2000, "h": 600 }, "center_mm": [10900, 1300, 300], "rot_z_deg": 0, "note": "X10400..11400, Y300..2300; 100mm off south wall face Y200, 1145mm clear of wardrobe", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_StudyTable_03", "room": "bedroom-3", "item": "Loose study table", "dims_mm": { "w": 700, "d": 1200, "h": 750 }, "center_mm": [13375, 900, 375], "rot_z_deg": 0, "note": "Alcove X13025..13725, Y300..1500; 5mm off east wall face X13730", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_StudyChair_03", "room": "bedroom-3", "item": "Study chair", "dims_mm": { "w": 500, "d": 500, "h": 850 }, "center_mm": [12770, 900, 425], "rot_z_deg": 90, "note": "Alcove X12520..13020, Y650..1150; 5mm clear of table", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_WC_Bath2", "room": "bath-2", "item": "Wall-hung WC", "dims_mm": { "w": 600, "d": 380, "h": 420 }, "center_mm": [13380, 4750, 420], "rot_z_deg": 0, "note": "X13080..13680, Y4560..4940; 50mm off east wall face X13730, 90mm off h4 wall face Y5030; clear of doorway", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Confirmed" },
+    { "id": "furn_PLACEHOLDER_Shower_Bath2", "room": "bath-2", "item": "Glass shower enclosure", "dims_mm": { "w": 800, "d": 780, "h": 2000 }, "center_mm": [12760, 3950, 1000], "rot_z_deg": 0, "note": "R2 DEVIATION: X12360..13160, Y3560..4340; 5mm off spine wall face X12355, 30mm off h2 wall face Y3530, 20mm clear of vanity; depth 780 (not 900) so it clears bath-2 door opening Y4350..5050 by 10mm", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated" },
+    { "id": "furn_PLACEHOLDER_WC_Bath3", "room": "bath-3", "item": "Wall-hung WC", "dims_mm": { "w": 600, "d": 380, "h": 420 }, "center_mm": [12670, 3180, 420], "rot_z_deg": 0, "note": "R2 DEVIATION: X12370..12970, Y2990..3370 (north-west corner); clear of bath-3 door opening Y2000..2750 and its swing; 10mm off north wall face Y3380, 15mm off spine wall face X12355, 10mm clear of shower", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated" },
+    { "id": "furn_PLACEHOLDER_Shower_Bath3", "room": "bath-3", "item": "Glass shower enclosure", "dims_mm": { "w": 750, "d": 670, "h": 2000 }, "center_mm": [13355, 3035, 1000], "rot_z_deg": 0, "note": "R2 DEVIATION: re-laid out to north-east X12980..13730, Y2700..3370 (10mm off north wall face Y3380, butts east wall face X13730) because contract position X12360..13160,Y1900..2800 blocked the west-wall door opening Y2000..2750; 10mm clear of WC and 10mm clear of vanity", "source": "R2 contract, corrected against designer drawings 2026-12-26", "status": "Deviated" }
   ],
   "light_anchors": [
-    { "id": "LIGHT_ANCHOR_JuniorBath_Downlight_01", "room": "junior-master-bath", "type": "downlight", "position_mm": [2400, 4500, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBath_Downlight_02", "room": "junior-master-bath", "type": "downlight", "position_mm": [2400, 6000, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBath_Exhaust_01", "room": "junior-master-bath", "type": "exhaust", "position_mm": [2200, 6255, 2850], "z_ref": "FCH", "note": "Ceiling exhaust over shower zone", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBath_MirrorLED_01", "room": "junior-master-bath", "type": "wall_light", "position_mm": [3470, 5000, 2100], "z_ref": "wall", "note": "Mirror cabinet warm LED", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWJunior_Downlight_01", "room": "wiw-junior", "type": "downlight", "position_mm": [4600, 5200, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWJunior_Strip_01", "room": "wiw-junior", "type": "led_strip", "position_mm": [4640, 6300, 2300], "z_ref": "millwork", "note": "Warm LED strip along north wardrobe rack (p12)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_WIWJunior_Strip_02", "room": "wiw-junior", "type": "led_strip", "position_mm": [5455, 5225, 2300], "z_ref": "millwork", "note": "Warm LED strip along east wardrobe rack (p12)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_01", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [2500, 1500, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_02", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [3600, 1500, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_03", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [2500, 3200, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_04", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [4500, 2600, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_JuniorBed_Cove_01", "room": "junior-master-bedroom", "type": "linear_cove", "position_mm": [3680, 120, 2750], "z_ref": "FCH", "note": "Perimeter cove / curtain pelmet at balcony wall (p14)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_FamilyHall_Downlight_01", "room": "family-hall", "type": "downlight", "position_mm": [6600, 2500, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_FamilyHall_Downlight_02", "room": "family-hall", "type": "downlight", "position_mm": [7600, 2300, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_FamilyHall_Strip_01", "room": "family-hall", "type": "led_strip", "position_mm": [6925, 380, 1500], "z_ref": "millwork", "note": "Under-cabinet LED strip along laundry run", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Stairwell_Downlight_01", "room": "stairwell", "type": "downlight", "position_mm": [6400, 5400, 2750], "z_ref": "FCH", "note": "Downlight in stair bulkhead", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Stairwell_Downlight_02", "room": "stairwell", "type": "downlight", "position_mm": [7600, 5400, 2750], "z_ref": "FCH", "note": "Downlight in stair bulkhead", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_01", "room": "bedroom-2", "type": "downlight", "position_mm": [9500, 4600, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_02", "room": "bedroom-2", "type": "downlight", "position_mm": [11100, 4600, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_03", "room": "bedroom-2", "type": "downlight", "position_mm": [10000, 5900, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_04", "room": "bedroom-2", "type": "downlight", "position_mm": [12000, 5900, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom2_Cove_01", "room": "bedroom-2", "type": "linear_cove", "position_mm": [11250, 6630, 2750], "z_ref": "FCH", "note": "Cove / curtain pelmet at bed alcove north wall (p14)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath2_Downlight_01", "room": "bath-2", "type": "downlight", "position_mm": [12700, 4700, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath2_Downlight_02", "room": "bath-2", "type": "downlight", "position_mm": [13000, 3800, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath2_Exhaust_01", "room": "bath-2", "type": "exhaust", "position_mm": [13600, 4200, 2850], "z_ref": "FCH", "note": "Ceiling exhaust", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath2_MirrorLED_01", "room": "bath-2", "type": "wall_light", "position_mm": [12975, 3500, 2050], "z_ref": "wall", "note": "Mirror cabinet LED", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom3_Downlight_01", "room": "bedroom-3", "type": "downlight", "position_mm": [9800, 1700, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom3_Downlight_02", "room": "bedroom-3", "type": "downlight", "position_mm": [11500, 1700, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom3_Downlight_03", "room": "bedroom-3", "type": "downlight", "position_mm": [13200, 900, 2750], "z_ref": "FCH", "note": "Recessed downlight in alcove", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bedroom3_Cove_01", "room": "bedroom-3", "type": "linear_cove", "position_mm": [10800, 3380, 2750], "z_ref": "FCH", "note": "Cove / curtain pelmet at north wall (p14)", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath3_Downlight_01", "room": "bath-3", "type": "downlight", "position_mm": [12800, 2900, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath3_Downlight_02", "room": "bath-3", "type": "downlight", "position_mm": [13400, 2900, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath3_Exhaust_01", "room": "bath-3", "type": "exhaust", "position_mm": [14000, 3000, 2850], "z_ref": "FCH", "note": "Ceiling exhaust", "status": "Assumed" },
-    { "id": "LIGHT_ANCHOR_Bath3_MirrorLED_01", "room": "bath-3", "type": "wall_light", "position_mm": [13400, 1880, 2050], "z_ref": "wall", "note": "Mirror cabinet LED", "status": "Assumed" }
+    { "id": "LIGHT_ANCHOR_JuniorBath_Downlight_01", "room": "junior-master-bath", "type": "downlight", "position_mm": [800, 4500, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight; inside corrected bath X200..1430, Y4105..6505", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_JuniorBath_Downlight_02", "room": "junior-master-bath", "type": "downlight", "position_mm": [800, 6000, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight above shower zone", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_JuniorBath_Exhaust_01", "room": "junior-master-bath", "type": "exhaust", "position_mm": [650, 6100, 2850], "z_ref": "FCH", "note": "Ceiling exhaust over shower zone", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_JuniorBath_MirrorLED_01", "room": "junior-master-bath", "type": "wall_light", "position_mm": [700, 4275, 2095], "z_ref": "wall", "note": "Mirror cabinet warm LED; marker 5mm in front of mirror face Y4260 on corrected south-wall mirror", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_WIWJunior_Downlight_01", "room": "wiw-junior", "type": "downlight", "position_mm": [2590, 5100, 2850], "z_ref": "FCH", "note": "Recessed downlight in corrected WIW X1630..3475, Y4182..6505", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_WIWJunior_Strip_01", "room": "wiw-junior", "type": "led_strip", "position_mm": [2590, 5945, 2300], "z_ref": "millwork", "note": "Warm LED strip along north wardrobe rack front (p12); X2290..2890, 5mm/butt clear of Rack_N", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_WIWJunior_Strip_02", "room": "wiw-junior", "type": "led_strip", "position_mm": [2915, 5080, 2300], "z_ref": "millwork", "note": "Warm LED strip along east wardrobe rack front (p12); X2905..2925, touches Rack_E face X2925 (adjusted from x2920 which overlapped rack by 5mm)", "status": "Deviated" },
+    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_01", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [2500, 1500, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_02", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [3600, 1500, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_03", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [2500, 3200, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_JuniorBed_Downlight_04", "room": "junior-master-bedroom", "type": "downlight", "position_mm": [4500, 2600, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_JuniorBed_Cove_01", "room": "junior-master-bedroom", "type": "linear_cove", "position_mm": [3680, 515, 2750], "z_ref": "FCH", "note": "Perimeter cove / curtain pelmet marker (p14); 5mm clear of south bulkhead face Y500", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_FamilyHall_Downlight_01", "room": "family-hall", "type": "downlight", "position_mm": [6600, 2500, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_FamilyHall_Downlight_02", "room": "family-hall", "type": "downlight", "position_mm": [7600, 2300, 2850], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_FamilyHall_Strip_01", "room": "family-hall", "type": "led_strip", "position_mm": [6925, 380, 1500], "z_ref": "millwork", "note": "Under-cabinet LED strip along laundry run above counter", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Stairwell_Downlight_01", "room": "stairwell", "type": "downlight", "position_mm": [4500, 5400, 2850], "z_ref": "FCH", "note": "Downlight in corrected stair zone X3550..8630, Y4182..6705; flat FCH 2850", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Stairwell_Downlight_02", "room": "stairwell", "type": "downlight", "position_mm": [7000, 5400, 2850], "z_ref": "FCH", "note": "Downlight in corrected stair zone", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_01", "room": "bedroom-2", "type": "downlight", "position_mm": [9500, 4600, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_02", "room": "bedroom-2", "type": "downlight", "position_mm": [11100, 4600, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_03", "room": "bedroom-2", "type": "downlight", "position_mm": [10000, 5900, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom2_Downlight_04", "room": "bedroom-2", "type": "downlight", "position_mm": [12000, 5900, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom2_Cove_01", "room": "bedroom-2", "type": "linear_cove", "position_mm": [11250, 6190, 2750], "z_ref": "FCH", "note": "Cove / curtain pelmet at bed alcove north wall (p14); 5mm clear of north bulkhead face Y6205", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath2_Downlight_01", "room": "bath-2", "type": "downlight", "position_mm": [12700, 4700, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight inside corrected bath 2 (X12355..13730, Y3530..5030)", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath2_Downlight_02", "room": "bath-2", "type": "downlight", "position_mm": [13000, 3800, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath2_Exhaust_01", "room": "bath-2", "type": "exhaust", "position_mm": [13600, 4200, 2850], "z_ref": "FCH", "note": "Ceiling exhaust", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath2_MirrorLED_01", "room": "bath-2", "type": "wall_light", "position_mm": [13455, 3700, 2095], "z_ref": "wall", "note": "Mirror cabinet LED; marker in front of corrected south-wall mirror (face Y3685), X13415..13495, Y3690..3710", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom3_Downlight_01", "room": "bedroom-3", "type": "downlight", "position_mm": [9800, 1700, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom3_Downlight_02", "room": "bedroom-3", "type": "downlight", "position_mm": [11500, 1700, 2750], "z_ref": "FCH", "note": "Recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom3_Downlight_03", "room": "bedroom-3", "type": "downlight", "position_mm": [13200, 900, 2750], "z_ref": "FCH", "note": "Recessed downlight in alcove", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bedroom3_Cove_01", "room": "bedroom-3", "type": "linear_cove", "position_mm": [10800, 2990, 2750], "z_ref": "FCH", "note": "Cove / curtain pelmet at north wall (p14); inside bedroom clear zone", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath3_Downlight_01", "room": "bath-3", "type": "downlight", "position_mm": [12800, 2900, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight inside corrected bath 3 (X12355..13730, Y1880..3380)", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath3_Downlight_02", "room": "bath-3", "type": "downlight", "position_mm": [13400, 2900, 2850], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath3_Exhaust_01", "room": "bath-3", "type": "exhaust", "position_mm": [13000, 2100, 2850], "z_ref": "FCH", "note": "Ceiling exhaust; moved inside corrected bath 3 from old x14000 (old ledge/bath area)", "status": "Confirmed" },
+    { "id": "LIGHT_ANCHOR_Bath3_MirrorLED_01", "room": "bath-3", "type": "wall_light", "position_mm": [13455, 2050, 2095], "z_ref": "wall", "note": "Mirror cabinet LED; marker in front of corrected south-wall mirror (face Y2035), X13415..13495, Y2040..2060", "status": "Confirmed" }
   ],
   "closure_checks": [
-    { "check": "X top chain sums to extents", "values": [1630, 1920, 5080, 3650, 2480], "sum": 14760, "expected": 14760, "deviation_mm": 0, "status": "Confirmed" },
-    { "check": "X bottom chain sums to extents", "values": [1630, 4100, 2900, 3650, 2480], "sum": 14760, "expected": 14760, "deviation_mm": 0, "status": "Confirmed" },
-    { "check": "Y left chain sums to extents", "values": [2800, 3905], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Confirmed" },
-    { "check": "Y right chain sums to extents", "values": [1600, 1650, 1650, 1805], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Confirmed" },
-    { "check": "Bath south wall (Y=3905) vs WIW/bedroom north boundary (Y=4182)", "values": [3905, 277, 4182], "sum": 4182, "expected": 4182, "deviation_mm": 0, "note": "277 mm band X 3550..5730 between Y=3905 and Y=4182 treated as wall/structural zone, not a room (ID-008)", "status": "Assumed" },
-    { "check": "Bedroom 2 main Y0 (3461) vs bath-3/bedroom-3 Y1 (3455)", "values": [3455, 6, 3461], "sum": 3461, "expected": 3461, "deviation_mm": 6, "note": "6 mm rounding gap between bedroom-2 main strip and bedroom-3/bath-3 band; treated as wall zone", "status": "Assumed" }
+    { "check": "X top chain sums to extents (north: bath + WIW + stair + bedroom2 + bath2 + AC ledge)", "values": [1630, 1920, 5080, 3650, 1650, 830], "sum": 14760, "expected": 14760, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "X bottom chain sums to extents (south: balcony + junior bed + family hall + bedroom3 + bath3 + AC ledge)", "values": [1630, 4100, 2900, 3650, 1650, 830], "sum": 14760, "expected": 14760, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "Y left chain sums to extents (balcony + junior master bath)", "values": [3905, 2800], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "Y right chain sums to extents (NE AC ledge + bath2 + bath3 + SE AC ledge)", "values": [1600, 1650, 1650, 1805], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "West column allocation: bath X0..1630 (Y3905..6705), balcony X0..1630 (Y0..3905)", "values": [3905, 2800], "sum": 6705, "expected": 6705, "deviation_mm": 0, "note": "ac-ledge-west removed; AC condenser platform marker omitted (optional)", "status": "Confirmed" },
+    { "check": "WIW/bedroom open boundary Y=4182 from X1630..3550 has no wall (full-width opening)", "values": [1630, 3475], "sum": 3475, "expected": 3475, "deviation_mm": 0, "note": "open_L2_WIWJunior_Opening deleted; WIW clear floor X1630..3475, Y4182..6505 butts bedroom floor at Y=4182", "status": "Confirmed" },
+    { "check": "Y=4182 wall extent X3550..5890 only; open landing X5890..8630", "values": [3625, 2265], "sum": 5890, "expected": 5890, "deviation_mm": 0, "note": "open_L2_FamilyHall_Stair_Opening deleted; stairwell and family hall floors touch at Y=4182 for X5890..8555", "status": "Confirmed" },
+    { "check": "Stair zone: X3550..8630 (5080) x Y4182..6705 (2523); stairs skipped (no treads/flights/landings/handrails)", "values": [3550, 5080], "sum": 8630, "expected": 8630, "deviation_mm": 0, "note": "Stair zone modelled as flat room with floor, FCH 2850 ceiling and slab", "status": "Confirmed" },
+    { "check": "Bath 2 clear width X12355..13730 (1375) inside 1650 grid bay; AC ledge NE beyond X13930", "values": [75, 1375, 200], "sum": 1650, "expected": 1650, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "Bath 3 clear width X12355..13730 (1375) inside 1650 grid bay; AC ledge SE beyond X13930", "values": [75, 1375, 200], "sum": 1650, "expected": 1650, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "Room count", "values": [12], "sum": 12, "expected": 12, "deviation_mm": 0, "note": "balcony, junior-master-bath, wiw-junior, junior-master-bedroom, family-hall, stairwell, bedroom-2, bath-2, bedroom-3, bath-3, ac-ledge-ne, ac-ledge-se", "status": "Confirmed" },
+    { "check": "Opening count", "values": [12], "sum": 12, "expected": 12, "deviation_mm": 0, "note": "2 openings deleted (WIWJunior_Opening, FamilyHall_Stair_Opening); 12 retained on corrected walls", "status": "Confirmed" },
+    { "check": "FCH schedule", "values": [2750, 2850], "sum": 5600, "expected": 5600, "deviation_mm": 0, "note": "bedrooms 2/3 + junior bedroom 2750 (cove); junior bath, WIW, family hall, stairwell, bath2, bath3 2850; exterior open zones have no plaster ceiling", "status": "Confirmed" }
   ],
   "sources": [
-    { "file": "inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf", "pages": [4, 10, 12, 13, 14], "note": "First floor furniture layout plan + moodboard p10 family area, p12 walk-in wardrobe, p13 bedroom wardrobe, p14 plaster ceiling" },
+    { "file": "inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf", "pages": [4, 10, 12, 13, 14], "note": "First floor furniture layout plan + moodboard p10 family area, p12 walk-in wardrobe, p13 bedroom wardrobe, p14 plaster ceiling; R2 corrected against designer drawings 2026-12-26" },
     { "file": "inputs/ceiling-height-reference-front.png", "pages": [1], "note": "Elevation level bands: Ground to Level 1 = 3400; Level 1 to Level 2 = 3150" },
     { "file": "inputs/ceiling-height-reference-rear.png", "pages": [1], "note": "Elevation level bands: Level 1 to Level 2 = 3150; Level 2 to Ceiling Height = 3150; FFL L3 = +6550; Ceiling Height = +9700" }
   ]

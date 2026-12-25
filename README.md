@@ -2,13 +2,13 @@
 
 Sculta 3D architectural blockout of the Sejati Moodboard spaces, handed off to Blender for Cycles lighting and furniture styling.
 
-**Current status:** **Milestone 1 (Sculta 3D architectural blockout) complete — 2026-12-25.** Three whole-floor scenes (`l1-ground-floor`, `l2-first-floor`, `l3-second-floor`) are modelled, strictly verified, exported and committed through the `m1.0-bootstrap` baseline and tags `m1.1-specs-extracted`, `m1.2-shell-complete`, `m1.3-blockout-complete` and `m1.4-blender-handoff`. Each floor has a machine-readable spec (`specs/l*.json`), Sculta model, scene GLB (`exports/blender/`) and three PNG previews (`exports/previews/`: primary iso, plan, eye); 47 furniture placeholders and 86 light anchors are in place. M1.4 QA and the Blender handoff are written in [`docs/BLENDER_HANDOFF.md`](docs/BLENDER_HANDOFF.md) (manifest, replacement map, light-anchor schedule). **Milestone 2 (Blender Cycles lighting and furniture swap) is pending**; designer confirmations remain open in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md).
+**Current status:** **Milestone 1 (Sculta 3D architectural blockout) complete — R2 corrected 2026-12-26.** The prior M1 plan layout was rejected because it did not match the designer drawings; all three floors were rebuilt from the drawings as revision `R2 corrected against designer drawings 2026-12-26`. Stairs are skipped by user decision (stair rooms are floor/ceiling zones only — no stair flights, treads, handrails or landings). The three whole-floor scenes (`l1-ground-floor`, `l2-first-floor`, `l3-second-floor`) are modelled, strictly verified, exported and previewed: **31 rooms** (L1 8, L2 12, L3 11), **47 furniture placeholders**, **86 light anchors** and **385 parts** (L1 135, L2 147, L3 103). Each floor has a machine-readable spec (`specs/l*.json`), Sculta model, scene GLB (`exports/blender/<floor>.glb`) and three PNG previews (`exports/previews/`: primary iso, clean architectural plan section, eye). QA and the Blender handoff are written in [`docs/BLENDER_HANDOFF.md`](docs/BLENDER_HANDOFF.md) (manifest, replacement map, light-anchor schedule). **Milestone 2 (Blender Cycles lighting and furniture swap) is pending**; designer confirmations remain open in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md).
 
 ## Milestones
 
 | Milestone | Scope | Output |
 | --- | --- | --- |
-| **M1 — Sculta 3D architectural blockout** | Read designer PDFs, record assumptions and room specs, model permanent architecture (`arch_*`) and openings (`open_*`) plus replaceable furniture placeholders (`furn_*`) in Sculta. | `models/<floor>/<room>/*.sculta`, `exports/blender/<floor>-<room>.glb`, `exports/previews/<floor>-<room>.png` |
+| **M1 — Sculta 3D architectural blockout** | Read designer PDFs, record assumptions and room specs, model permanent architecture (`arch_*`) and openings (`open_*`) plus replaceable furniture placeholders (`furn_*`) in Sculta. Stairs omitted per user decision; R2 rebuilt from designer drawings. | `models/<floor>/<floor>/<floor>.sculta`, `exports/blender/<floor>-<floor>.glb`, `exports/previews/<floor>-<floor>*.png` (`l1-ground-floor`, `l2-first-floor`, `l3-second-floor`) |
 | **M2 — Blender Cycles lighting and furniture swap** | Import M1 scene GLBs into Blender, set up Cycles lighting/cameras, swap `furn_*` placeholders for real assets, render final stills. | Blender scene, final renders (see `docs/BLENDER_HANDOFF.md`) |
 
 ## Repository layout
@@ -20,11 +20,11 @@ sejati-moodboard/
 │   ├── ASSUMPTIONS.md       # Inferred dimensions, ceiling drops, open questions
 │   ├── ROOM_SPECS.md        # Room schedules, dimension tables, per-room spec template
 │   └── BLENDER_HANDOFF.md   # M1 -> M2 import, lighting, furniture-swap handoff
-├── specs/                   # Machine-readable room specs: specs/<floor>-<room>.yaml|json
-├── models/                  # Sculta scripts: models/<floor>/<room>/*.sculta
+├── specs/                   # Machine-readable floor specs: specs/l1-ground-floor.json, l2-first-floor.json, l3-second-floor.json
+├── models/                  # Sculta floor scripts: models/<floor>/<floor>/<floor>.sculta
 ├── exports/
-│   ├── previews/            # Rendered previews: exports/previews/<floor>-<room>.png
-│   └── blender/             # Scene GLBs for Blender: exports/blender/<floor>-<room>.glb
+│   ├── previews/            # Floor previews: exports/previews/<floor>.png (+ -plan.png, -eye.png)
+│   └── blender/             # Floor scene GLBs: exports/blender/<floor>.glb
 ├── mise.toml                # mise toolchain (latest) and tasks
 ├── mise.lock                # Locked tool versions, URLs, and checksums
 ├── renovate.json            # Renovate config extending config:best-practices
@@ -91,17 +91,22 @@ sculta spec
 sculta spec --topic scene
 sculta spec --topic stdlib
 
-# Evaluate strict, export scene GLB, render preview
+# Evaluate strict, export scene GLB, render preview (example: L1 ground floor)
 sculta eval --strict --critique \
-  --out exports/blender/<floor>-<room>.glb \
-  --render exports/previews/<floor>-<room>.png \
-  --scene models/<floor>/<room>/<file>.sculta
+  --out exports/blender/l1-ground-floor.glb \
+  --render exports/previews/l1-ground-floor.png \
+  --scene models/l1/ground-floor/ground-floor.sculta
+
+# Clean architectural plan section preview (1500 x 1500)
+sculta render --scene --view top --mode section --size 1500 \
+  --out exports/previews/l1-ground-floor-plan.png \
+  models/l1/ground-floor/ground-floor.sculta
 
 # Inspect exported GLB dimensions / parts
-sculta inspect exports/blender/<floor>-<room>.glb
+sculta inspect exports/blender/l1-ground-floor.glb
 
 # Vector preview
-sculta draw --out exports/previews/<floor>-<room>.svg models/<floor>/<room>/<file>.sculta
+sculta draw --out exports/previews/l1-ground-floor.svg models/l1/ground-floor/ground-floor.sculta
 ```
 
 **Strict mode is mandatory.** Never pass `--no-strict` to dodge an invariant failure. Exit code `3` means a strict invariant failed and the transaction rolled back: fix the model, do not bypass the check.
@@ -136,15 +141,15 @@ Native Sculta via mise is the default; use npx only where mise cannot be launche
 - **Axes:** right-handed Z-up. X = width/east, Y = depth/north, Z = up. Room scripts use local origin `(0, 0, 0)` at finished floor level (FFL) with a documented reference corner; world/floor offsets live in `specs/` and `docs/ROOM_SPECS.md`.
 - **Exports:** Sculta `.glb` export writes metres and converts Z-up to glTF Y-up; Blender's glTF importer converts back to Z-up. Verify scale and dimensions after every import. Export scene GLBs with `--scene` to `exports/blender/`; previews go to `exports/previews/`.
 - **Naming:** `snake_case`. `arch_*` = permanent architecture (floors, walls, ceilings, soffits, columns, built-ins); `open_*` = doors, windows, openings; `furn_*` = Milestone 2 replaceable furniture placeholders.
-- **Paths:** specs `specs/<floor>-<room>.yaml|json`; scripts `models/<floor>/<room>/*.sculta`; GLBs `exports/blender/<floor>-<room>.glb`; previews `exports/previews/<floor>-<room>.png`.
+- **Paths:** specs are one JSON file per floor `specs/l1-ground-floor.json`, `specs/l2-first-floor.json`, `specs/l3-second-floor.json`; scripts `models/l1/ground-floor/ground-floor.sculta`, `models/l2/first-floor/first-floor.sculta`, `models/l3/second-floor/second-floor.sculta`; GLBs `exports/blender/l1-ground-floor.glb`, `exports/blender/l2-first-floor.glb`, `exports/blender/l3-second-floor.glb`; previews `exports/previews/<floor>.png` plus `<floor>-plan.png` and `<floor>-eye.png` (clean plan previews omit tall joinery/furniture above the section cut).
 - **Inputs:** `inputs/` is read-only supplied source material. Never modify or overwrite designer PDFs, floorplans, or placement photos; write specs, models, previews, and exports to their designated directories.
 - **LFS:** heavy binaries under `inputs/**` and `exports/**` are tracked with Git LFS (`.gitattributes`). Never commit temp renders or build caches.
 
 ## Workflow
 
 1. Read design PDFs in `inputs/` and record every assumption or unknown in `docs/ASSUMPTIONS.md`.
-2. Fill room dimensions and openings in `docs/ROOM_SPECS.md` and the matching `specs/<floor>-<room>.yaml|json`.
-3. Model the room in Sculta (`units("mm")`, `arch_*`/`open_*`/`furn_*` naming).
+2. Fill room dimensions and openings in `docs/ROOM_SPECS.md` and the matching floor spec `specs/l*.json` (currently revision R2 corrected against designer drawings 2026-12-26).
+3. Model the floor in Sculta (`units("mm")`, `arch_*`/`open_*`/`furn_*` naming).
 4. Run strict eval with `--critique`, `--scene` GLB export, and preview render.
 5. Verify dimensions with `sculta inspect` and the room checklist.
 6. Export GLB to `exports/blender/` and preview to `exports/previews/`.
