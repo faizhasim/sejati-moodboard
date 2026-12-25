@@ -90,7 +90,7 @@
       "id": "master-bedroom", "name": "Master Bedroom", "zone": "interior", "shape": "rect",
       "rect_mm": { "x0": 4600, "x1": 12280, "y0": 0, "y1": 4182 },
       "plaster_drop_mm": 250, "fch_mm": 2750,
-      "wall_finish": "Skim coat plaster, warm off-white; dark wood freestanding feature partition with concealed top LED (p11; no TV)",
+      "wall_finish": "Skim coat plaster, warm off-white; transparent glass divider marker at freestanding partition location (alpha 0.12; no TV)",
       "floor_finish": "Engineered timber-look plank, warm oak",
       "ceiling_note": "Flat plaster ceiling at FCH 2750 (cove/bulkhead 250 drop) with perimeter cove, concealed top LED above freestanding partition (no TV), black track spotlights and recessed downlights; north boundary Y4182; east wall X12280..12480 solid (no door)",
       "source": "PDF p.5 plan (second floor), p11 partition, p14 plaster ceiling", "status": "Corrected"

@@ -3,6 +3,7 @@
   "name": "ground-floor",
   "level": "Ground Floor",
   "revision": "R2 corrected against designer drawings 2026-12-26",
+  "revision_note": "R2.2 2026-12-26: removed Bedroom-1 tilted rectangle placeholders (drawing symbols are prayer mats, not armchairs); no 3D objects for prayer mats per user note",
   "units": "mm",
   "axes": "Z-up; X east; Y north; local origin at plan SW outer corner on FFL",
   "world_z_mm": 0,
@@ -177,8 +178,6 @@
     { "id": "furn_PLACEHOLDER_BarStool_02", "room": "kitchen", "item": "Bar stool", "dims_mm": { "w": 380, "d": 380, "h": 700 }, "center_mm": [12780, 1760, 350], "rot_z_deg": 90, "note": "25 mm clear of island west face X=12995", "source": "PDF p.3 plan, p.8", "status": "Confirmed" },
     { "id": "furn_PLACEHOLDER_Fridge", "room": "kitchen", "item": "Refrigerator", "dims_mm": { "w": 850, "d": 590, "h": 1800 }, "center_mm": [13750, 3670, 900], "rot_z_deg": 0, "note": "5 mm off kitchen north wall face Y=3970; 75 mm clear of tall unit", "source": "PDF p.3 plan, p.8", "status": "Confirmed" },
     { "id": "furn_PLACEHOLDER_SofaBed", "room": "bedroom-1", "item": "Sofa bed", "dims_mm": { "w": 2000, "d": 900, "h": 850 }, "center_mm": [13130, 6050, 425], "rot_z_deg": 0, "source": "PDF p.3 plan (ground)", "status": "Confirmed" },
-    { "id": "furn_PLACEHOLDER_Armchair_01", "room": "bedroom-1", "item": "Lounge armchair", "dims_mm": { "w": 750, "d": 750, "h": 750 }, "center_mm": [11644, 5520, 375], "rot_z_deg": -20, "source": "PDF p.3 plan (ground)", "status": "Confirmed" },
-    { "id": "furn_PLACEHOLDER_Armchair_02", "room": "bedroom-1", "item": "Lounge armchair", "dims_mm": { "w": 750, "d": 750, "h": 750 }, "center_mm": [12660, 5136, 375], "rot_z_deg": 15, "source": "PDF p.3 plan (ground)", "status": "Confirmed" },
     { "id": "furn_PLACEHOLDER_SideTable_Bedroom1", "room": "bedroom-1", "item": "Side table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [11900, 6275, 250], "rot_z_deg": 0, "source": "PDF p.3 plan (ground)", "status": "Confirmed" },
     { "id": "furn_PLACEHOLDER_WC_Bath1", "room": "bath-1", "item": "Wall-hung WC", "dims_mm": { "w": 380, "d": 650, "h": 420 }, "center_mm": [16250, 4690, 420], "rot_z_deg": 0, "note": "Wall-hung against east wall, 50 mm off inner face; clear of north door and vanity", "source": "PDF p.9 bathroom 1", "status": "Confirmed" },
     { "id": "furn_PLACEHOLDER_Shower_Bath1", "room": "bath-1", "item": "Glass shower enclosure", "dims_mm": { "w": 880, "d": 850, "h": 2000 }, "center_mm": [14730, 4550, 1000], "rot_z_deg": 0, "note": "Trimmed to 880 x 850 to fit wet room; spans X14290..15170, Y4125..4975", "source": "PDF p.9 bathroom 1", "status": "Confirmed" }

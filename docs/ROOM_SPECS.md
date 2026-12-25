@@ -32,7 +32,7 @@ Naming rules: `snake_case` IDs; `arch_*` permanent architecture (floors, walls, 
 | --- | --- | --- | --- | --- |
 | Floors | 3 modelled levels: L1 Ground, L2 First, L3 Second | — | L1/L2/L3 floor scenes; L3 roof/ceiling-height datum +9700 | Confirmed |
 | Rooms per floor | L1: 8 / L2: 12 / L3: 11 | count | Sum 31 room programmes after R2; L2 `stairwell`, L3 `void` and L3 AC ledges added from drawings | Confirmed |
-| Object counts | L1: 12 openings, 9 millwork, 19 placeholders, 31 anchors (135 parts); L2: 12, 12, 18, 34 (147 parts); L3: 6, 5, 9, 21 (100 parts) | count | Specs and GLB `sculta inspect`; totals: 30 openings, 26 millwork, 46 placeholders, 86 anchors, 382 parts | Confirmed |
+| Object counts | L1: 12 openings, 9 millwork, 17 placeholders, 31 anchors (133 parts); L2: 12, 12, 18, 34 (147 parts); L3: 6, 5, 9, 21 (100 parts) | count | Specs and GLB `sculta inspect`; totals: 30 openings, 26 millwork, 44 placeholders, 86 anchors, 380 parts | Confirmed |
 | FFL elevations | L1 0; L2 +3400; L3 +6550; Ceiling Height +9700 | mm | Elevation references `inputs/ceiling-height-reference-front.png` and `-rear.png` | Confirmed |
 | Floor-to-floor height | L1→L2 3400; L2→L3 3150; L3→Ceiling Height 3150 | mm | Elevation references | Confirmed |
 | Assumed slab / roof thickness | 150 | mm | `GA-002`; structural clear = F2F − 150 | Assumed |
@@ -114,8 +114,6 @@ Naming rules: `snake_case` IDs; `arch_*` permanent architecture (floors, walls, 
 | `furn_PLACEHOLDER_BarStool_02` | `kitchen` | Bar stool | 380 × 380 × 700 | [12780, 1760, 350] | 90° | Confirmed |
 | `furn_PLACEHOLDER_Fridge` | `kitchen` | Refrigerator | 850 × 590 × 1800 | [13750, 3670, 900] | 0° | Confirmed |
 | `furn_PLACEHOLDER_SofaBed` | `bedroom-1` | Sofa bed | 2000 × 900 × 850 | [13130, 6050, 425] | 0° | Confirmed |
-| `furn_PLACEHOLDER_Armchair_01` | `bedroom-1` | Lounge armchair | 750 × 750 × 750 | [11644, 5520, 375] | -20° | Confirmed |
-| `furn_PLACEHOLDER_Armchair_02` | `bedroom-1` | Lounge armchair | 750 × 750 × 750 | [12660, 5136, 375] | 15° | Confirmed |
 | `furn_PLACEHOLDER_SideTable_Bedroom1` | `bedroom-1` | Side table | 450 × 450 × 500 | [11900, 6275, 250] | 0° | Confirmed |
 | `furn_PLACEHOLDER_WC_Bath1` | `bath-1` | Wall-hung WC | 380 × 650 × 420 | [16250, 4690, 420] | 0° | Confirmed |
 | `furn_PLACEHOLDER_Shower_Bath1` | `bath-1` | Glass shower enclosure | 880 × 850 × 2000 | [14730, 4550, 1000] | 0° | Confirmed |
@@ -421,7 +419,7 @@ Every room rectangle, height, opening, millwork centre, placeholder centre, and 
 | `utility` | 6140..8000 × 5505..6705; door on south wall Y=5505 at X7100..7800; flat FCH 3100; one downlight. |
 | `stairs` | Stairwell zone 8000..11040 × 5505..6705; stairs skipped by user — no flight/treads/landing/handrail/bulkhead; floor/ceiling/slab zone only; south edge Y=5505 open to living. |
 | `kitchen` | L-shape 11040..15300 × 0..4045 plus east arm 15300..16690 × 0..3455; counters south/east, island at [13400, 1480] with 2 stools + 3 dome pendants; tall unit + fridge; east window; flat FCH 3100. |
-| `bedroom-1` | L-shape 11040..14210 × 4045..6705 plus east alcove 14210..16690 × 5105..6705; door S Y=4045 X11250..12150; east alcove window; sofa bed + 2 armchairs + side table; flat FCH 3100. |
+| `bedroom-1` | L-shape 11040..14210 × 4045..6705 plus east alcove 14210..16690 × 5105..6705; door S Y=4045 X11250..12150; east alcove window; sofa bed + side table; tilted rectangles in drawing are prayer mats and are not modelled; flat FCH 3100. |
 | `bath-1` | L-shape wet room 14210..16690 × 4045..5105 plus south vanity vestibule 15300..16690 × 3455..4045; south door from kitchen Y=3455 X15400..16100; north door from bedroom alcove Y=5105 X15350..16080; east high window; vanity + mirror cabinet on east wall of vestibule at [16265, 3780] / [16440, 3780]; WC [16250, 4690]; shower 880 × 850 at [14730, 4550]. |
 
 ### L2 — First Floor
@@ -488,7 +486,7 @@ Canonical object IDs extracted in R2:
 
 | Floor | Rooms | Openings (`open_*`) | Millwork (`arch_*`) | Placeholders (`furn_*`) | Light anchors (`LIGHT_ANCHOR_*`) | Parts |
 | --- | --- | --- | --- | --- | --- | --- |
-| L1 | 8 | 12 | 9 | 19 | 31 | 135 |
+| L1 | 8 | 12 | 9 | 17 | 31 | 133 |
 | L2 | 12 | 12 | 12 | 18 | 34 | 147 |
 | L3 | 11 | 6 | 5 | 9 | 21 | 100 |
 
@@ -496,7 +494,7 @@ Canonical object IDs extracted in R2:
 
 - **L1 openings:** `open_L1_Entry_Door`, `open_L1_Living_Window_W_01`, `open_L1_Living_Window_W_02`, `open_L1_Utility_Door`, `open_L1_Kitchen_Window_E`, `open_L1_Bedroom1_Door`, `open_L1_Bedroom1_Window_E`, `open_L1_Bath1_Door_S`, `open_L1_Bath1_Door_N`, `open_L1_Bath1_Window_E`, `open_L1_TNB_Door`, `open_L1_Refuse_Door`
 - **L1 millwork:** `arch_L1_Shoe_Cabinet`, `arch_L1_TV_Cabinet`, `arch_L1_Entry_Partition`, `arch_L1_Kitchen_Counter_South`, `arch_L1_Kitchen_Counter_East`, `arch_L1_Kitchen_Island`, `arch_L1_Kitchen_TallUnit`, `arch_L1_Bath1_Vanity`, `arch_L1_Bath1_MirrorCabinet`
-- **L1 placeholders:** `furn_PLACEHOLDER_Sofa_LShape`, `furn_PLACEHOLDER_TV`, `furn_PLACEHOLDER_CoffeeTable`, `furn_PLACEHOLDER_DiningTable`, `furn_PLACEHOLDER_DiningChair_01`, `furn_PLACEHOLDER_DiningChair_02`, `furn_PLACEHOLDER_DiningChair_03`, `furn_PLACEHOLDER_DiningChair_04`, `furn_PLACEHOLDER_DiningChair_05`, `furn_PLACEHOLDER_DiningChair_06`, `furn_PLACEHOLDER_BarStool_01`, `furn_PLACEHOLDER_BarStool_02`, `furn_PLACEHOLDER_Fridge`, `furn_PLACEHOLDER_SofaBed`, `furn_PLACEHOLDER_Armchair_01`, `furn_PLACEHOLDER_Armchair_02`, `furn_PLACEHOLDER_SideTable_Bedroom1`, `furn_PLACEHOLDER_WC_Bath1`, `furn_PLACEHOLDER_Shower_Bath1`
+- **L1 placeholders:** `furn_PLACEHOLDER_Sofa_LShape`, `furn_PLACEHOLDER_TV`, `furn_PLACEHOLDER_CoffeeTable`, `furn_PLACEHOLDER_DiningTable`, `furn_PLACEHOLDER_DiningChair_01`, `furn_PLACEHOLDER_DiningChair_02`, `furn_PLACEHOLDER_DiningChair_03`, `furn_PLACEHOLDER_DiningChair_04`, `furn_PLACEHOLDER_DiningChair_05`, `furn_PLACEHOLDER_DiningChair_06`, `furn_PLACEHOLDER_BarStool_01`, `furn_PLACEHOLDER_BarStool_02`, `furn_PLACEHOLDER_Fridge`, `furn_PLACEHOLDER_SofaBed`, `furn_PLACEHOLDER_SideTable_Bedroom1`, `furn_PLACEHOLDER_WC_Bath1`, `furn_PLACEHOLDER_Shower_Bath1`
 - **L1 light anchors:** 31 IDs as listed in the L1 Light anchors table above.
 - **L2 openings:** `open_L2_JuniorBath_Door`, `open_L2_JuniorBath_Window_W`, `open_L2_JuniorBed_Slider_Balcony`, `open_L2_JuniorBed_Door`, `open_L2_Bedroom2_Door`, `open_L2_Bedroom2_Window_E`, `open_L2_Bedroom3_Door`, `open_L2_Bedroom3_Window_E`, `open_L2_Bath2_Door`, `open_L2_Bath2_Window_E`, `open_L2_Bath3_Door`, `open_L2_Bath3_Window_E`
 - **L2 millwork:** `arch_L2_JuniorBath_Vanity`, `arch_L2_JuniorBath_MirrorCabinet`, `arch_L2_WIWJunior_Rack_N`, `arch_L2_WIWJunior_Rack_E`, `arch_L2_Laundry_Counter`, `arch_L2_Laundry_TallCabinet`, `arch_L2_Bedroom2_Wardrobe_W`, `arch_L2_Bedroom3_Wardrobe_W`, `arch_L2_Bath2_Vanity`, `arch_L2_Bath2_MirrorCabinet`, `arch_L2_Bath3_Vanity`, `arch_L2_Bath3_MirrorCabinet`

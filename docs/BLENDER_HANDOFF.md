@@ -10,14 +10,14 @@ Verified 2026-12-26 (R2) per whole-floor scene unit. Every row passed.
 
 | Floor | Spec complete | Assumptions logged | Strict eval | GLB (`--scene`) | Previews | Manifest |
 | --- | --- | --- | --- | --- | --- | --- |
-| L1 Ground | [x] `specs/l1-ground-floor.json`, 8 rooms, R2 | [x] GA/ID/CD/OQ rows in `docs/ASSUMPTIONS.md`; no `Blocked` rows | [x] pass; 135/135 `WT=ok`, `NM=0`, `B=0`; 0 failures / 0 `PART_INTERSECTION` | [x] `exports/blender/l1-ground-floor.glb`; 135 parts; `sculta inspect` exit 0 | [x] iso, plan, eye PNGs present | [x] row filled below |
+| L1 Ground | [x] `specs/l1-ground-floor.json`, 8 rooms, R2 | [x] GA/ID/CD/OQ rows in `docs/ASSUMPTIONS.md`; no `Blocked` rows | [x] pass; 133/133 `WT=ok`, `NM=0`, `B=0`; 0 failures / 0 `PART_INTERSECTION` | [x] `exports/blender/l1-ground-floor.glb`; 133 parts; `sculta inspect` exit 0 | [x] iso, plan, eye PNGs present | [x] row filled below |
 | L2 First | [x] `specs/l2-first-floor.json`, 12 rooms, R2 | [x] GA/ID/CD/OQ rows in `docs/ASSUMPTIONS.md`; no `Blocked` rows | [x] pass; 147/147 `WT=ok`, `NM=0`, `B=0`; 0 failures / 0 `PART_INTERSECTION` | [x] `exports/blender/l2-first-floor.glb`; 147 parts; `sculta inspect` exit 0 | [x] iso, plan, eye PNGs present | [x] row filled below |
 | L3 Second | [x] `specs/l3-second-floor.json`, 11 rooms, R2 | [x] GA/ID/CD/OQ rows in `docs/ASSUMPTIONS.md`; no `Blocked` rows | [x] pass; 100/100 `WT=ok`, `NM=0`, `B=0`; 0 failures / 0 `PART_INTERSECTION` | [x] `exports/blender/l3-second-floor.glb`; 100 parts; `sculta inspect` exit 0 | [x] iso, plan, eye PNGs present | [x] row filled below |
 
 ### M1 verification snapshot (R2)
 
 - Strict `sculta eval --strict --critique --scene --json` passed for L1/L2/L3 (0 failures, 0 `PART_INTERSECTION`, watertight `WT=ok`, `NM=0`). `sculta inspect --json` exit 0 for all three GLBs.
-- Spec/object coverage: all 46 placeholder IDs, 86 anchor IDs, 26 millwork IDs and 30 opening IDs (L1 12, L2 12, L3 6) from `specs/l*.json` exist in the corresponding model and GLB. No leading-`_` scratch parts; no `.001` duplicate names; no identical/duplicate bounding-box pairs within a GLB.
+- Spec/object coverage: all 44 placeholder IDs, 86 anchor IDs, 26 millwork IDs and 30 opening IDs (L1 12, L2 12, L3 6) from `specs/l*.json` exist in the corresponding model and GLB. No leading-`_` scratch parts; no `.001` duplicate names; no identical/duplicate bounding-box pairs within a GLB.
 - Cross-floor naming: `LIGHT_ANCHOR_Stairs_Downlight_01` and `LIGHT_ANCHOR_Stairs_Downlight_02` exist in both L1 and L3 (84 unique anchor IDs across 86 anchor instances; each GLB is internally unique). No other name collisions exist across the three floors. If all floors are imported into one Blender file, prefix the L3 stair markers with `L3_` (or accept Blender's `.001` suffix on those two objects).
 - R2 opening removals: L1 `open_L1_Living_Kitchen_Opening`, `open_L1_Stair_Opening`; L2 `open_L2_WIWJunior_Opening`, `open_L2_FamilyHall_Stair_Opening`; L3 `open_L3_WIWMaster_Slider`, `open_L3_WIWMaster_Window_N`. L2 now has **12** openings (not 14). L2 `ac-ledge-west` and L3 `ac-ledge-ne` rooms were removed; L3 `wiw-master` includes the east wing and L3 `ac-ledge-west`/`ac-ledge-central` were added.
 - Stair omissions: L1 `stairs` and L2 `stairwell`/L3 `stairs` exist as floor/ceiling/slab rooms; there are no stair flights, treads, landings, handrails or stair bulkheads. L3 GLB Z range is `-150..+3150` mm (no stair flight below FFL; `arch_L3_RCFlatRoof_Slab` is the -150..0 deck slab).
@@ -29,7 +29,7 @@ Bounds are scene-local (origin = floor SW outer corner at FFL), exact from `scul
 
 | Floor | Scene unit | Sculta script | GLB | Parts count | Bounds (X × Y × Z) | GLB size | Preview paths | Exported | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| L1 Ground Floor | `ground-floor` (8 rooms) | `models/l1/ground-floor/ground-floor.sculta` | `exports/blender/l1-ground-floor.glb` | 135 = 73 `arch_*` (incl. 9 built-ins) + 12 `open_*` + 19 `furn_PLACEHOLDER_*` + 31 `LIGHT_ANCHOR_*` | mm: X 0..16690, Y 0..6705, Z −40..3400 (size 16690 × 6705 × 3440); m: 16.690 × 6.705 × 3.440 | 144,464 B | `exports/previews/l1-ground-floor.png` (1400×1400 iso), `l1-ground-floor-plan.png` (1500×1500), `l1-ground-floor-eye.png` (1400×933) | 2026-12-26 | M1 complete (R2) — ready for M2 |
+| L1 Ground Floor | `ground-floor` (8 rooms) | `models/l1/ground-floor/ground-floor.sculta` | `exports/blender/l1-ground-floor.glb` | 133 = 73 `arch_*` (incl. 9 built-ins) + 12 `open_*` + 17 `furn_PLACEHOLDER_*` + 31 `LIGHT_ANCHOR_*` | mm: X 0..16690, Y 0..6705, Z −40..3400 (size 16690 × 6705 × 3440); m: 16.690 × 6.705 × 3.440 | 141,760 B | `exports/previews/l1-ground-floor.png` (1400×1400 iso), `l1-ground-floor-plan.png` (1500×1500), `l1-ground-floor-eye.png` (1400×933) | 2026-12-26 | M1 complete (R2) — ready for M2 |
 | L2 First Floor | `first-floor` (12 rooms) | `models/l2/first-floor/first-floor.sculta` | `exports/blender/l2-first-floor.glb` | 147 = 83 `arch_*` (incl. 12 built-ins) + 12 `open_*` + 18 `furn_PLACEHOLDER_*` + 34 `LIGHT_ANCHOR_*` | mm: X 0..14760, Y 0..6705, Z −40..3150 (size 14760 × 6705 × 3190); m: 14.760 × 6.705 × 3.190 | 138,992 B | `exports/previews/l2-first-floor.png` (1400×1400 iso), `l2-first-floor-plan.png` (1500×1500), `l2-first-floor-eye.png` (1500×1000) | 2026-12-26 | M1 complete (R2) — ready for M2 |
 | L3 Second Floor | `second-floor` (11 rooms) | `models/l3/second-floor/second-floor.sculta` | `exports/blender/l3-second-floor.glb` | 100 = 64 `arch_*` (incl. 5 built-ins) + 6 `open_*` + 9 `furn_PLACEHOLDER_*` + 21 `LIGHT_ANCHOR_*` | mm: X 0..14835, Y 0..6705, Z −150..3150 (size 14835 × 6705 × 3300); m: 14.835 × 6.705 × 3.300 | 96,740 B | `exports/previews/l3-second-floor.png` (1400×1400 iso), `l3-second-floor-plan.png` (1500×1500), `l3-second-floor-eye.png` (1400×900) | 2026-12-26 | M1 complete (R2) — ready for M2 |
 
@@ -61,13 +61,13 @@ Notes: L1/L2/L3 model extents are 16690 × 6705, 14760 × 6705, 14835 × 6705 mm
 | --- | --- | --- |
 | `arch_*` (walls, floors, slabs, soffits, ceilings, columns, railings, RC roof deck/parapet, AC-ledge floors/louvers, built-ins) | **Keep** all; assign Cycles materials | Includes `*_Ceiling_Plaster`, `*_Bulkhead*`, `*_Slab*` / `*_Slab_Soffit`, `*_Floor` and all millwork built-ins. Stair rooms have floor/ceiling/slab parts only — no stair flight/treads/landings/handrails. Do **not** delete `*_Ceiling_Plaster`; assign plaster material and only hide for a deliberate camera cutaway. |
 | `open_*` | **Keep** all | Thin (24–25 mm) opening infill panels for doors, windows, sliders and openings. Assign glazing/glass, frame and door-leaf materials; add frames/handles/balustrade detail in M2 if required. Do not delete openings. |
-| `furn_PLACEHOLDER_*` | **Replace** under M2 | 46 placeholders (L1 19, L2 18, L3 9). Move to `furn_swap_<room>`, position the M2 asset at/within the as-built footprint, then hide/delete the placeholder. Record asset, source and licence in the replacement map. |
+| `furn_PLACEHOLDER_*` | **Replace** under M2 | 44 placeholders (L1 17, L2 18, L3 9). Move to `furn_swap_<room>`, position the M2 asset at/within the as-built footprint, then hide/delete the placeholder. Record asset, source and licence in the replacement map. |
 | `LIGHT_ANCHOR_*` | **Replace** with Cycles lights; delete/hide markers | 86 anchors (L1 31, L2 34, L3 21); 81 become luminaires and 5 exhaust anchors become vents/no light. See the light schedule. |
 | Leading `_` names / `.001` suffixes | **None** allowed | No scratch parts exist in M1; avoid introducing duplicates when importing (import each floor once). Only cross-floor collision: L1 and L3 both have `LIGHT_ANCHOR_Stairs_Downlight_01/02`; prefix the L3 pair when both floors share one file. |
 
-## Replacement map — all 46 `furn_PLACEHOLDER_*`
+## Replacement map — all 44 `furn_PLACEHOLDER_*`
 
-All R2 placeholder as-built centres and dimensions match `specs/l*.json` and the GLBs exactly (no M1.3 shifts remain; `furn_PLACEHOLDER_Armchair_01`/`02` are rotated ±20°/15° so their world bounding box is larger than the nominal 750 × 750 footprint). `M2 asset / source / license` is `Open — TBD for M2` for every row.
+All R2 placeholder as-built centres and dimensions match `specs/l*.json` and the GLBs exactly (no M1.3 shifts remain). `M2 asset / source / license` is `Open — TBD for M2` for every row. L1 `bedroom-1` tilted rectangles in the designer plan are prayer mats, not furniture; they are omitted from the 3D model and this map.
 
 | Placeholder (`furn_*`) | Floor / room | W × D × H (mm) | As-built center (x, y, z mm) | Suggested replacement category | M2 asset / source / license | Note |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -85,8 +85,6 @@ All R2 placeholder as-built centres and dimensions match `specs/l*.json` and the
 | `furn_PLACEHOLDER_BarStool_02` | L1 Ground Floor / `kitchen` | 380 × 380 × 700 | [12780, 1760, 350] | Bar stool / counter stool | Open — TBD for M2 | R2 spec centre. |
 | `furn_PLACEHOLDER_Fridge` | L1 Ground Floor / `kitchen` | 850 × 590 × 1800 | [13750, 3670, 900] | Refrigerator | Open — TBD for M2 | R2 spec centre. |
 | `furn_PLACEHOLDER_SofaBed` | L1 Ground Floor / `bedroom-1` | 2000 × 900 × 850 | [13130, 6050, 425] | Sofa bed / sleeper sofa | Open — TBD for M2 | R2 spec centre. |
-| `furn_PLACEHOLDER_Armchair_01` | L1 Ground Floor / `bedroom-1` | 750 × 750 × 750 | [11644, 5520, 375] | Armchair / lounge chair | Open — TBD for M2 | R2 spec centre; rot −20°. |
-| `furn_PLACEHOLDER_Armchair_02` | L1 Ground Floor / `bedroom-1` | 750 × 750 × 750 | [12660, 5136, 375] | Armchair / lounge chair | Open — TBD for M2 | R2 spec centre; rot +15°. |
 | `furn_PLACEHOLDER_SideTable_Bedroom1` | L1 Ground Floor / `bedroom-1` | 450 × 450 × 500 | [11900, 6275, 250] | Side table | Open — TBD for M2 | R2 spec centre. |
 | `furn_PLACEHOLDER_WC_Bath1` | L1 Ground Floor / `bath-1` | 380 × 650 × 420 | [16250, 4690, 420] | WC — wall-hung | Open — TBD for M2 | In corrected bath-1 wet room. |
 | `furn_PLACEHOLDER_Shower_Bath1` | L1 Ground Floor / `bath-1` | 880 × 850 × 2000 | [14730, 4550, 1000] | Shower enclosure — glass | Open — TBD for M2 | Trimmed to 880 × 850 to fit corrected bath-1. |
@@ -118,7 +116,7 @@ All R2 placeholder as-built centres and dimensions match `specs/l*.json` and the
 | `furn_PLACEHOLDER_WC_MasterBath` | L3 Second Floor / `master-bath` | 600 × 380 × 420 | [13420, 3950, 420] | WC — wall-hung | Open — TBD for M2 | R2 spec centre. |
 | `furn_PLACEHOLDER_Shower_MasterBath` | L3 Second Floor / `master-bath` | 900 × 800 × 2000 | [13150, 2760, 1000] | Shower enclosure — glass | Open — TBD for M2 | Resized to corrected master-bath footprint. |
 
-**Swap procedure:** count check = 46 rows (L1 19, L2 18, L3 9). Replace each placeholder in place, keep furniture clear of door swings, sliders, wardrobes and each other, and verify bathroom fixtures against OQ-009/OQ-012/OQ-021. Record each chosen asset, source URL and licence in the ninth column when the swap is made.
+**Swap procedure:** count check = 44 rows (L1 17, L2 18, L3 9). Replace each placeholder in place, keep furniture clear of door swings, sliders, wardrobes and each other, and verify bathroom fixtures against OQ-009/OQ-012/OQ-021. Record each chosen asset, source URL and licence in the ninth column when the swap is made.
 
 **Keep-list for millwork (`arch_*`, 26 items; do not swap):** L1 9 built-ins (`arch_L1_Shoe_Cabinet`, `arch_L1_TV_Cabinet`, `arch_L1_Entry_Partition`, `arch_L1_Kitchen_Counter_South`, `arch_L1_Kitchen_Counter_East`, `arch_L1_Kitchen_Island`, `arch_L1_Kitchen_TallUnit`, `arch_L1_Bath1_Vanity`, `arch_L1_Bath1_MirrorCabinet`); L2 12 built-ins (`arch_L2_JuniorBath_Vanity`, `arch_L2_JuniorBath_MirrorCabinet`, `arch_L2_WIWJunior_Rack_N`, `arch_L2_WIWJunior_Rack_E`, `arch_L2_Laundry_Counter`, `arch_L2_Laundry_TallCabinet`, `arch_L2_Bedroom2_Wardrobe_W`, `arch_L2_Bedroom3_Wardrobe_W`, `arch_L2_Bath2_Vanity`, `arch_L2_Bath2_MirrorCabinet`, `arch_L2_Bath3_Vanity`, `arch_L2_Bath3_MirrorCabinet`); L3 5 built-ins (`arch_L3_WIW_Master_Rack_N`, `arch_L3_WIW_Master_Rack_W`, `arch_L3_Master_Partition`, `arch_L3_MasterBath_Vanity`, `arch_L3_MasterBath_MirrorCabinet`). Note L2 `arch_L2_Laundry_TallCabinet` is the R2 upper cabinet 560 × 700 × 700 at z 1700..2400 above the stacked washer/dryer; keep it as built-in millwork.
 
@@ -323,7 +321,7 @@ M2 final/hero cameras are **Open** — add approved cameras in Blender during M2
 
 - [ ] All 3 floor GLBs imported at verified scale/dimensions matching the manifest; Z-up orientation correct; names intact; no duplicate `.001` objects.
 - [ ] Collections per floor and per-room `furn_swap_<room>` (or per-floor swap) created; `arch_*` and `open_*` kept, `*_Ceiling_Plaster` retained and plastered; stair zones remain flat floor/ceiling/slab rooms (no stair flights to add unless separately commissioned).
-- [ ] All 46 `furn_PLACEHOLDER_*` swapped or hidden after replacement; the replacement map is updated with chosen asset, source, licence and status for each row; fixtures clear door swings/each other and wet-area layouts are checked.
+- [ ] All 44 `furn_PLACEHOLDER_*` swapped or hidden after replacement; the replacement map is updated with chosen asset, source, licence and status for each row; fixtures clear door swings/each other and wet-area layouts are checked.
 - [ ] All 86 light anchors resolved: 81 Cycles luminaires placed per schedule, 5 exhaust markers treated as vents/no light, and all marker meshes hidden/deleted.
 - [ ] Cycles materials authored in Blender (no reliance on Sculta preview materials); glass/glazing assigned to `open_*`.
 - [ ] World/sun/HDRI recorded; Cycles settings recorded (engine, device, samples, denoise, AgX, look, exposure).
@@ -383,5 +381,5 @@ Open questions are logged in `docs/ASSUMPTIONS.md` (status `Open` unless marked 
 | Date | Milestone | Signed off by | Notes |
 | --- | --- | --- | --- |
 | 2026-12-25 | M1 complete — M1.4 QA & Blender handoff | HandoffQA (independent QA) / Main (project lead) | Initial three floor scenes/GLBs/previews verified; superseded by R2 on 2026-12-26. |
-| 2026-12-26 | M1 R2 correction | Main (task lead) / user request | Specs, models, GLBs and previews rebuilt from designer drawings pp.3–5; stairs omitted; L3 roof deck at FFL; L3 WIW east wing; L2 west inversion; L1 service/bath allocation. All strict eval and GLB inspect checks pass; 31 rooms, 46 placeholders, 86 anchors, 382 parts; 3 GLBs and 9 previews present. R2.1 removes L3 TV and matches master partition/bed/study layout to drawing. M2 remains pending. |
+| 2026-12-26 | M1 R2 correction | Main (task lead) / user request | Specs, models, GLBs and previews rebuilt from designer drawings pp.3–5; stairs omitted; L3 roof deck at FFL; L3 WIW east wing; L2 west inversion; L1 service/bath allocation. All strict eval and GLB inspect checks pass; 31 rooms, 44 placeholders, 86 anchors, 380 parts; 3 GLBs and 9 previews present. R2.1 removes L3 TV and matches master partition/bed/study layout to drawing. R2.2 removes L1 Bedroom-1 prayer-mat placeholders (drawing symbols are prayer mats, not furniture). M2 remains pending. |
 | `Pending M2` | M2 complete — Cycles lighting & furniture swap | `Pending M2` | To be signed after the M2 acceptance checklist above is complete. |"}

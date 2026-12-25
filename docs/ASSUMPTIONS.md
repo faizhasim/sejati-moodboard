@@ -17,6 +17,7 @@ The prior M1.1/M1.3 plans were **rejected** because the room allocation and wall
 | R2-g | Shoe cabinet moved into the 575 entry bay outside living west wall [5900, 3565]; island at [13400, 1480]; WC/vanity/mirror in bath-1 vestibule; openings and removed IDs per spec (`open_L1_Living_Kitchen_Opening`, `open_L1_Stair_Opening`, `ac-ledge-west`, `open_L2_WIWJunior_Opening`, `open_L2_FamilyHall_Stair_Opening`, `ac-ledge-ne`, `open_L3_WIWMaster_Slider`, `open_L3_WIWMaster_Window_N`) | L1, L2, L3 | Specs `revision`/`removed_ids`, closure checks |
 | R2-h | Wall thickness (exterior 200 / interior 150), cove/bulkhead footprints, opening measured positions and stair/guard details remain assumed/open where drawings do not dimension them | All | `GA-005`, `OQ-014`, `OQ-015`, `OQ-019`, `OQ-024` |
 | R2-i | **R2.1 (2026-12-26): L3 master bedroom has no TV.** Removed `furn_PLACEHOLDER_TV_Master`; renamed/repositioned `arch_L3_Master_TV_Partition` → `arch_L3_Master_Partition` as the drawing's N-S divider at X8850, Y200..2600, rendered transparent glass (alpha 0.12) so it does not obstruct views (no TV); moved king bed to west zone [6750,1205], bedside tables [5550,430]/[7900,430], long study table 3200×600 at [10600,505] and chairs [9800,1035]/[11450,1035]; partition-top LED marker at [8850,1400,2412] | L3 `master-bedroom` | User note 2026-12-26 + designer drawing p.5 / moodboard p.11 |
+| R2-j | **R2.2 (2026-12-26): L1 Bedroom-1 tilted rectangles are prayer mats, not armchairs.** Removed `furn_PLACEHOLDER_Armchair_01` (-20°) and `furn_PLACEHOLDER_Armchair_02` (+15°); prayer mats are not modelled in 3D per user instruction. L1 placeholders 19→17; total placeholders 46→44; L1 parts 135→133; total parts 382→380 | L1 `bedroom-1` | User note 2026-12-26 + designer drawing p.3 |
 
 ## Conventions
 
@@ -158,7 +159,7 @@ When a question is resolved: update its status, move the confirmed value into `d
 
 ## R2 as-built deviations & blockout notes
 
-R2 models were rebuilt from the corrected specs; **R2.1** removes the L3 TV and matches the master partition/furniture to the drawing. Strict eval passes for all three floors (L1 135 parts, L2 147 parts, L3 100 parts; 0 failures, 0 `PART_INTERSECTION`, watertight `WT=ok`, `NM=0`). Every opening, millwork, placeholder and light-anchor ID from `specs/l*.json` exists in the matching model/GLB. Specs record the final as-built dimensions and centres; there are no remaining hidden M1.3 shifts. Items explicitly trimmed/adjusted to fit corrected rooms:
+R2 models were rebuilt from the corrected specs; **R2.1** removes the L3 TV and matches the master partition/furniture to the drawing; **R2.2** removes the L1 Bedroom-1 prayer-mat placeholders (tilted rectangles on drawing p.3 are prayer mats, not armchairs). Strict eval passes for all three floors (L1 133 parts, L2 147 parts, L3 100 parts; 0 failures, 0 `PART_INTERSECTION`, watertight `WT=ok`, `NM=0`). Every opening, millwork, placeholder and light-anchor ID from `specs/l*.json` exists in the matching model/GLB. Specs record the final as-built dimensions and centres; there are no remaining hidden M1.3 shifts. Items explicitly trimmed/adjusted to fit corrected rooms:
 
 | ID / item | R2 spec / as-built value | Reason / status |
 | --- | --- | --- |
@@ -172,6 +173,7 @@ R2 models were rebuilt from the corrected specs; **R2.1** removes the L3 TV and 
 | `arch_L3_MasterBath_Vanity`, `arch_L3_MasterBath_MirrorCabinet` | 580 × 500 × 850 at [13430, 4775, 425]; mirror 580 × 150 × 850 at [13430, 4950, 1650] | 580 wide on master-bath north wall, clear of N-wall door at X12330..13130 (`OQ-021`) |
 | `furn_PLACEHOLDER_Shower_MasterBath` | 900 × 800 × 2000 at [13150, 2760, 1000] | Resized to corrected master-bath footprint (X12355..13730, Y2330..5030) |
 | **R2.1 L3 master layout** | Transparent glass divider marker (alpha 0.12; no TV) 150 × 2400 × 2400 at [8850, 1400, 1200]; bed [6750,1205]; bedside [5550,430]/[7900,430]; study table 3200 × 600 at [10600,505]; chairs [9800,1035]/[11450,1035]; removed `furn_PLACEHOLDER_TV_Master`; partition-top LED [8850,1400,2412] | Matched to drawing p.5 partition line X≈8850, Y0..2600 and furniture layout; **no TV in master bedroom**; divider made transparent per user request so it does not obstruct views (M2 can swap to reeded glass/wood) |
+| **R2.2 L1 Bedroom-1 prayer mats** | Removed `furn_PLACEHOLDER_Armchair_01` (-20°) and `furn_PLACEHOLDER_Armchair_02` (+15°); no replacement 3D parts | Tilted rectangles on drawing p.3 are prayer mats (sejadah), not armchairs; user instructed not to include them in the 3D drawing |
 | Other millwork / placeholders / anchors | Match spec centres and dimensions | R2 model and spec are aligned; no further adjustments |
 
 Advisory lint warnings only (`EXTREME_ASPECT`/`THIN_WALL` on thin glass rails, LED/cove markers, ceiling/floor panels); no blocking warnings, no non-watertight or non-manifold defects.

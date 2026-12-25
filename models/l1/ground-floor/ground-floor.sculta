@@ -165,8 +165,6 @@ furn_PLACEHOLDER_BarStool_01 = box(380, 380, 700, rot=(0,0,90)) | mat("placehold
 furn_PLACEHOLDER_BarStool_02 = box(380, 380, 700, rot=(0,0,90)) | mat("placeholder_taupe_fabric", color=(0.60,0.56,0.50), roughness=0.9) | move(12780, 1760, 350)
 furn_PLACEHOLDER_Fridge = box(850, 590, 1800) | mat("placeholder_appliance_metal", color=(0.45,0.46,0.47), metallic=0.4, roughness=0.4) | move(13750, 3670, 900)
 furn_PLACEHOLDER_SofaBed = box(2000, 900, 850) | mat("placeholder_bed_linen", color=(0.82,0.80,0.75), roughness=0.9) | move(13130, 6050, 425)
-furn_PLACEHOLDER_Armchair_01 = box(750, 750, 750, rot=(0,0,-20)) | mat("placeholder_sofa_fabric", color=(0.48,0.47,0.45), roughness=0.9) | move(11644, 5520, 375)
-furn_PLACEHOLDER_Armchair_02 = box(750, 750, 750, rot=(0,0,15)) | mat("placeholder_sofa_fabric", color=(0.48,0.47,0.45), roughness=0.9) | move(12660, 5136, 375)
 furn_PLACEHOLDER_SideTable_Bedroom1 = box(450, 450, 500) | mat("placeholder_wood_table", color=(0.52,0.39,0.26), roughness=0.55) | move(11900, 6275, 250)
 furn_PLACEHOLDER_WC_Bath1 = box(380, 650, 420) | mat("placeholder_sanitary_white", color=(0.92,0.92,0.90), roughness=0.15) | move(16250, 4690, 420)
 furn_PLACEHOLDER_Shower_Bath1 = box(880, 850, 2000) | mat("placeholder_dark_glass", color=(0.08,0.09,0.10), roughness=0.2) | move(14730, 4550, 1000)
