@@ -26,6 +26,7 @@ sejati-moodboard/
 │   ├── previews/            # Rendered previews: exports/previews/<floor>-<room>.png
 │   └── blender/             # Scene GLBs for Blender: exports/blender/<floor>-<room>.glb
 ├── mise.toml                # mise toolchain (latest) and tasks
+├── mise.lock                # Locked tool versions, URLs, and checksums
 ├── renovate.json            # Renovate config extending config:best-practices
 ├── .mcp.json                # Sculta MCP server configuration
 ├── .gitattributes           # Git LFS rules for inputs/** and exports/**
@@ -43,7 +44,7 @@ sejati-moodboard/
 
 Official Sculta source: <https://github.com/wrong-nebula/sculta>
 
-`mise.toml` tracks `latest` for its tools. `renovate.json` extends Renovate's `config:best-practices` preset (recommended config plus digest pinning, config migration, abandonment checks, npm release-age protection, and weekly lockfile maintenance), so pinned dependencies added later stay managed.
+`mise.toml` tracks `latest` for its tools, and `mise.lock` pins the resolved versions, URLs, and checksums across supported platforms. Run `mise lock --bump` to refresh the lockfile manually. `renovate.json` extends Renovate's `config:best-practices` preset (recommended config plus digest pinning, config migration, abandonment checks, npm release-age protection, and weekly lockfile maintenance); Renovate's mise manager updates fuzzy `latest` selectors through `mise.lock`, and other pinned dependencies added later stay managed.
 
 **Nix host note:** If git-lfs comes from Nix and the global Git config uses absolute Nix store filter paths, global `git lfs install` warns and exits 2; do not force-reset the global config. Use per-repo `git lfs install --local` (performed by `mise run setup`), which writes local filter settings for this repository. On other hosts, run `git lfs install` (or `git lfs install --local`).
 
