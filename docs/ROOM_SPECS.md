@@ -473,7 +473,7 @@ Canonical object IDs extracted in M1.1:
 | Floor | Rooms | Openings (`open_*`) | Millwork (`arch_*`) | Placeholders (`furn_*`) | Light anchors (`LIGHT_ANCHOR_*`) |
 | --- | --- | --- | --- | --- | --- |
 | L1 | 8 | 12 | 9 | 19 | 31 |
-| L2 | 13 | 13 | 12 | 18 | 34 |
+| L2 | 13 | 14 | 12 | 18 | 34 |
 | L3 | 10 | 6 | 5 | 10 | 21 |
 
 ### L1 object IDs

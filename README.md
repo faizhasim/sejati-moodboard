@@ -2,7 +2,7 @@
 
 Sculta 3D architectural blockout of the Sejati Moodboard spaces, handed off to Blender for Cycles lighting and furniture styling.
 
-**Current status:** bootstrap scaffold ready. Milestone 1 (Sculta 3D architectural blockout) and Milestone 2 (Blender Cycles lighting and furniture swap) are pending. No design PDFs have been ingested and no dimensions have been extracted yet.
+**Current status:** **Milestone 1 (Sculta 3D architectural blockout) complete — 2026-12-25.** Three whole-floor scenes (`l1-ground-floor`, `l2-first-floor`, `l3-second-floor`) are modelled, strictly verified, exported and committed through the `m1.0-bootstrap` baseline and tags `m1.1-specs-extracted`, `m1.2-shell-complete`, `m1.3-blockout-complete` and `m1.4-blender-handoff`. Each floor has a machine-readable spec (`specs/l*.json`), Sculta model, scene GLB (`exports/blender/`) and three PNG previews (`exports/previews/`: primary iso, plan, eye); 47 furniture placeholders and 86 light anchors are in place. M1.4 QA and the Blender handoff are written in [`docs/BLENDER_HANDOFF.md`](docs/BLENDER_HANDOFF.md) (manifest, replacement map, light-anchor schedule). **Milestone 2 (Blender Cycles lighting and furniture swap) is pending**; designer confirmations remain open in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md).
 
 ## Milestones
 
@@ -19,7 +19,7 @@ sejati-moodboard/
 ├── docs/
 │   ├── ASSUMPTIONS.md       # Inferred dimensions, ceiling drops, open questions
 │   ├── ROOM_SPECS.md        # Room schedules, dimension tables, per-room spec template
-│   └── BLENDER_HANDOFF.md   # M1 -> M2 import, lighting, furniture-swap template
+│   └── BLENDER_HANDOFF.md   # M1 -> M2 import, lighting, furniture-swap handoff
 ├── specs/                   # Machine-readable room specs: specs/<floor>-<room>.yaml|json
 ├── models/                  # Sculta scripts: models/<floor>/<room>/*.sculta
 ├── exports/
@@ -154,4 +154,4 @@ Native Sculta via mise is the default; use npx only where mise cannot be launche
 
 - [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md) — assumed dimensions, ceiling drops, open questions, sign-off log.
 - [`docs/ROOM_SPECS.md`](docs/ROOM_SPECS.md) — schedules and per-room specification template.
-- [`docs/BLENDER_HANDOFF.md`](docs/BLENDER_HANDOFF.md) — Milestone 2 import, Cycles lighting, camera and furniture-swap template.
+- [`docs/BLENDER_HANDOFF.md`](docs/BLENDER_HANDOFF.md) — Milestone 2 handoff: export manifest, replacement map, light-anchor schedule, cameras and Cycles setup.
