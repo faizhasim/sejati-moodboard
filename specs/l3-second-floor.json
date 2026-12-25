@@ -3,6 +3,7 @@
   "name": "second-floor",
   "level": "Second Floor",
   "revision": "R2 corrected against designer drawings 2026-12-26",
+  "revision_note": "R2.1 2026-12-26: removed L3 TV placeholder; master partition relocated and oriented to the drawing; bed, bedside tables, long study table and study chairs matched to the drawing",
   "units": "mm",
   "axes": "Z-up; X east; Y north; local origin at plan SW outer corner on FFL",
   "world_z_mm": 6550,
@@ -89,9 +90,9 @@
       "id": "master-bedroom", "name": "Master Bedroom", "zone": "interior", "shape": "rect",
       "rect_mm": { "x0": 4600, "x1": 12280, "y0": 0, "y1": 4182 },
       "plaster_drop_mm": 250, "fch_mm": 2750,
-      "wall_finish": "Skim coat plaster, warm off-white; dark wood TV/feature partition with cove lighting (p11)",
+      "wall_finish": "Skim coat plaster, warm off-white; dark wood freestanding feature partition with concealed top LED (p11; no TV)",
       "floor_finish": "Engineered timber-look plank, warm oak",
-      "ceiling_note": "Flat plaster ceiling at FCH 2750 (cove/bulkhead 250 drop) with perimeter cove, TV partition cove, black track spotlights and recessed downlights; north boundary Y4182; east wall X12280..12480 solid (no door)",
+      "ceiling_note": "Flat plaster ceiling at FCH 2750 (cove/bulkhead 250 drop) with perimeter cove, concealed top LED above freestanding partition (no TV), black track spotlights and recessed downlights; north boundary Y4182; east wall X12280..12480 solid (no door)",
       "source": "PDF p.5 plan (second floor), p11 partition, p14 plaster ceiling", "status": "Corrected"
     },
     {
@@ -174,10 +175,10 @@
       "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Corrected"
     },
     {
-      "id": "arch_L3_Master_TV_Partition", "room": "master-bedroom", "item": "Dark wood TV / feature partition with cove lighting",
-      "dims_mm": { "w": 2000, "d": 200, "h": 2400 }, "center_mm": [9800, 3980, 1200], "rot_z_deg": 0,
-      "note": "X8800..10800, Y3880..4080; 27 mm south of inner north wall face Y4107; cove at top (p11); TV mounted on south face Y3880",
-      "source": "PDF p.11 partition", "status": "Corrected"
+      "id": "arch_L3_Master_Partition", "room": "master-bedroom", "item": "Freestanding dark-wood partition between bed and study zones with concealed top LED (no TV)",
+      "dims_mm": { "w": 150, "d": 2400, "h": 2400 }, "center_mm": [8850, 1400, 1200], "rot_z_deg": 0,
+      "note": "X8775..8925, Y200..2600; north-south partition from south wall toward room centre; matches page-5 partition line at X≈8850; no TV (master bedroom has none)",
+      "source": "PDF p.5 plan (second floor), p.11 partition moodboard", "status": "Corrected"
     },
     {
       "id": "arch_L3_MasterBath_Vanity", "room": "master-bath", "item": "Wall-hung vanity + vessel basin",
@@ -194,13 +195,12 @@
   ],
   "placeholders": [
     { "id": "furn_PLACEHOLDER_Ottoman", "room": "wiw-master", "item": "Central ottoman", "dims_mm": { "w": 900, "d": 900, "h": 450 }, "center_mm": [10000, 5100, 225], "rot_z_deg": 0, "source": "PDF p.12 walk-in wardrobe", "status": "Corrected" },
-    { "id": "furn_PLACEHOLDER_Bed_King", "room": "master-bedroom", "item": "King bed with headboard (against south wall)", "dims_mm": { "w": 1800, "d": 2000, "h": 600 }, "center_mm": [8600, 1205, 300], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
-    { "id": "furn_PLACEHOLDER_BedsideTable_01", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [7450, 430, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
-    { "id": "furn_PLACEHOLDER_BedsideTable_02", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [9750, 430, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
-    { "id": "furn_PLACEHOLDER_StudyTable_Master", "room": "master-bedroom", "item": "Long loose study table", "dims_mm": { "w": 1100, "d": 600, "h": 750 }, "center_mm": [11600, 505, 375], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
-    { "id": "furn_PLACEHOLDER_StudyChair_Master_01", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [11300, 1035, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
-    { "id": "furn_PLACEHOLDER_StudyChair_Master_02", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [11900, 1035, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
-    { "id": "furn_PLACEHOLDER_TV_Master", "room": "master-bedroom", "item": "Television on feature partition", "dims_mm": { "w": 1400, "d": 80, "h": 800 }, "center_mm": [9800, 3820, 1250], "rot_z_deg": 0, "source": "PDF p.11 partition", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_Bed_King", "room": "master-bedroom", "item": "King bed with headboard (against south wall)", "dims_mm": { "w": 1800, "d": 2000, "h": 600 }, "center_mm": [6750, 1205, 300], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_BedsideTable_01", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [5550, 430, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_BedsideTable_02", "room": "master-bedroom", "item": "Bedside table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [7900, 430, 250], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_StudyTable_Master", "room": "master-bedroom", "item": "Long loose study table", "dims_mm": { "w": 3200, "d": 600, "h": 750 }, "center_mm": [10600, 505, 375], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_StudyChair_Master_01", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [9800, 1035, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
+    { "id": "furn_PLACEHOLDER_StudyChair_Master_02", "room": "master-bedroom", "item": "Study chair", "dims_mm": { "w": 450, "d": 450, "h": 800 }, "center_mm": [11450, 1035, 400], "rot_z_deg": 180, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
     { "id": "furn_PLACEHOLDER_WC_MasterBath", "room": "master-bath", "item": "Wall-hung WC", "dims_mm": { "w": 600, "d": 380, "h": 420 }, "center_mm": [13420, 3950, 420], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" },
     { "id": "furn_PLACEHOLDER_Shower_MasterBath", "room": "master-bath", "item": "Glass shower enclosure", "dims_mm": { "w": 900, "d": 800, "h": 2000 }, "center_mm": [13150, 2760, 1000], "rot_z_deg": 0, "source": "PDF p.5 plan (second floor)", "status": "Corrected" }
   ],
@@ -220,7 +220,7 @@
     { "id": "LIGHT_ANCHOR_MasterBed_Downlight_05", "room": "master-bedroom", "type": "downlight", "position_mm": [11200, 1300, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
     { "id": "LIGHT_ANCHOR_MasterBed_Downlight_06", "room": "master-bedroom", "type": "downlight", "position_mm": [11200, 3100, 2736], "z_ref": "FCH", "note": "Recessed downlight", "status": "Corrected" },
     { "id": "LIGHT_ANCHOR_MasterBed_Cove_01", "room": "master-bedroom", "type": "linear_cove", "position_mm": [8440, 215, 2635], "z_ref": "bulkhead", "note": "Perimeter cove / curtain pelmet at south wall, under south bulkhead (p14)", "status": "Corrected" },
-    { "id": "LIGHT_ANCHOR_MasterBed_Cove_02", "room": "master-bedroom", "type": "linear_cove", "position_mm": [9800, 3980, 2635], "z_ref": "bulkhead", "note": "Cove in 250 mm gap above TV partition, below north bulkhead (p11)", "status": "Corrected" },
+    { "id": "LIGHT_ANCHOR_MasterBed_Cove_02", "room": "master-bedroom", "type": "linear_cove", "position_mm": [8850, 1400, 2412], "z_ref": "millwork", "note": "Concealed warm LED strip above the freestanding master partition (p11); no TV on second floor", "status": "Corrected" },
     { "id": "LIGHT_ANCHOR_MasterBed_Track_01", "room": "master-bedroom", "type": "track", "position_mm": [8500, 2500, 2736], "z_ref": "FCH", "note": "Black track with spotlights, running E-W (p14)", "status": "Corrected" },
     { "id": "LIGHT_ANCHOR_MasterBath_Downlight_01", "room": "master-bath", "type": "downlight", "position_mm": [12900, 3300, 2836], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Corrected" },
     { "id": "LIGHT_ANCHOR_MasterBath_Downlight_02", "room": "master-bath", "type": "downlight", "position_mm": [13100, 4650, 2836], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Corrected" },

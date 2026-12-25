@@ -32,7 +32,7 @@ Naming rules: `snake_case` IDs; `arch_*` permanent architecture (floors, walls, 
 | --- | --- | --- | --- | --- |
 | Floors | 3 modelled levels: L1 Ground, L2 First, L3 Second | — | L1/L2/L3 floor scenes; L3 roof/ceiling-height datum +9700 | Confirmed |
 | Rooms per floor | L1: 8 / L2: 12 / L3: 11 | count | Sum 31 room programmes after R2; L2 `stairwell`, L3 `void` and L3 AC ledges added from drawings | Confirmed |
-| Object counts | L1: 12 openings, 9 millwork, 19 placeholders, 31 anchors (135 parts); L2: 12, 12, 18, 34 (147 parts); L3: 6, 5, 10, 21 (101 parts) | count | Specs and GLB `sculta inspect`; totals: 30 openings, 26 millwork, 47 placeholders, 86 anchors, 383 parts | Confirmed |
+| Object counts | L1: 12 openings, 9 millwork, 19 placeholders, 31 anchors (135 parts); L2: 12, 12, 18, 34 (147 parts); L3: 6, 5, 9, 21 (100 parts) | count | Specs and GLB `sculta inspect`; totals: 30 openings, 26 millwork, 46 placeholders, 86 anchors, 382 parts | Confirmed |
 | FFL elevations | L1 0; L2 +3400; L3 +6550; Ceiling Height +9700 | mm | Elevation references `inputs/ceiling-height-reference-front.png` and `-rear.png` | Confirmed |
 | Floor-to-floor height | L1→L2 3400; L2→L3 3150; L3→Ceiling Height 3150 | mm | Elevation references | Confirmed |
 | Assumed slab / roof thickness | 150 | mm | `GA-002`; structural clear = F2F − 150 | Assumed |
@@ -348,7 +348,7 @@ Sources: `inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf` pp.4, 10, 12, 13, 14 (First fl
 | --- | --- | --- | --- | --- | --- |
 | `arch_L3_WIW_Master_Rack_N` | `wiw-master` | WIW wardrobe racks along north wall (incl. east wing) | 5600 × 550 × 2400 | [10855, 6230, 1200] | Corrected |
 | `arch_L3_WIW_Master_Rack_W` | `wiw-master` | WIW wardrobe racks along west wall | 550 × 1688 × 2400 | [7780, 5106, 1200] | Corrected |
-| `arch_L3_Master_TV_Partition` | `master-bedroom` | Dark wood TV / feature partition with cove lighting | 2000 × 200 × 2400 | [9800, 3980, 1200] | Corrected |
+| `arch_L3_Master_Partition` | `master-bedroom` | Freestanding dark-wood partition between bed and study zones with concealed top LED (no TV) | 150 × 2400 × 2400 | [8850, 1400, 1200] | Corrected |
 | `arch_L3_MasterBath_Vanity` | `master-bath` | Wall-hung vanity + vessel basin | 580 × 500 × 850 | [13430, 4775, 425] | Corrected |
 | `arch_L3_MasterBath_MirrorCabinet` | `master-bath` | Mirror cabinet with open shelves | 580 × 150 × 850 | [13430, 4950, 1650] | Corrected |
 
@@ -357,13 +357,12 @@ Sources: `inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf` pp.4, 10, 12, 13, 14 (First fl
 | Placeholder (`furn_*`) | Room | Item | W × D × H (mm) | Center (x, y, z) | Rot Z | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | `furn_PLACEHOLDER_Ottoman` | `wiw-master` | Central ottoman | 900 × 900 × 450 | [10000, 5100, 225] | 0° | Corrected |
-| `furn_PLACEHOLDER_Bed_King` | `master-bedroom` | King bed with headboard (against south wall) | 1800 × 2000 × 600 | [8600, 1205, 300] | 0° | Corrected |
-| `furn_PLACEHOLDER_BedsideTable_01` | `master-bedroom` | Bedside table | 450 × 450 × 500 | [7450, 430, 250] | 0° | Corrected |
-| `furn_PLACEHOLDER_BedsideTable_02` | `master-bedroom` | Bedside table | 450 × 450 × 500 | [9750, 430, 250] | 0° | Corrected |
-| `furn_PLACEHOLDER_StudyTable_Master` | `master-bedroom` | Long loose study table | 1100 × 600 × 750 | [11600, 505, 375] | 0° | Corrected |
-| `furn_PLACEHOLDER_StudyChair_Master_01` | `master-bedroom` | Study chair | 450 × 450 × 800 | [11300, 1035, 400] | 180° | Corrected |
-| `furn_PLACEHOLDER_StudyChair_Master_02` | `master-bedroom` | Study chair | 450 × 450 × 800 | [11900, 1035, 400] | 180° | Corrected |
-| `furn_PLACEHOLDER_TV_Master` | `master-bedroom` | Television on feature partition | 1400 × 80 × 800 | [9800, 3820, 1250] | 0° | Corrected |
+| `furn_PLACEHOLDER_Bed_King` | `master-bedroom` | King bed with headboard (against south wall) | 1800 × 2000 × 600 | [6750, 1205, 300] | 0° | Corrected |
+| `furn_PLACEHOLDER_BedsideTable_01` | `master-bedroom` | Bedside table | 450 × 450 × 500 | [5550, 430, 250] | 0° | Corrected |
+| `furn_PLACEHOLDER_BedsideTable_02` | `master-bedroom` | Bedside table | 450 × 450 × 500 | [7900, 430, 250] | 0° | Corrected |
+| `furn_PLACEHOLDER_StudyTable_Master` | `master-bedroom` | Long loose study table | 3200 × 600 × 750 | [10600, 505, 375] | 0° | Corrected |
+| `furn_PLACEHOLDER_StudyChair_Master_01` | `master-bedroom` | Study chair | 450 × 450 × 800 | [9800, 1035, 400] | 180° | Corrected |
+| `furn_PLACEHOLDER_StudyChair_Master_02` | `master-bedroom` | Study chair | 450 × 450 × 800 | [11450, 1035, 400] | 180° | Corrected |
 | `furn_PLACEHOLDER_WC_MasterBath` | `master-bath` | Wall-hung WC | 600 × 380 × 420 | [13420, 3950, 420] | 0° | Corrected |
 | `furn_PLACEHOLDER_Shower_MasterBath` | `master-bath` | Glass shower enclosure | 900 × 800 × 2000 | [13150, 2760, 1000] | 0° | Corrected |
 
@@ -386,7 +385,7 @@ Sources: `inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf` pp.4, 10, 12, 13, 14 (First fl
 | `LIGHT_ANCHOR_MasterBed_Downlight_05` | `master-bedroom` | downlight | [11200, 1300, 2736] | FCH | Recessed downlight |
 | `LIGHT_ANCHOR_MasterBed_Downlight_06` | `master-bedroom` | downlight | [11200, 3100, 2736] | FCH | Recessed downlight |
 | `LIGHT_ANCHOR_MasterBed_Cove_01` | `master-bedroom` | linear_cove | [8440, 215, 2635] | bulkhead | Perimeter cove / curtain pelmet at south wall, under south bulkhead (p14) |
-| `LIGHT_ANCHOR_MasterBed_Cove_02` | `master-bedroom` | linear_cove | [9800, 3980, 2635] | bulkhead | Cove in 250 mm gap above TV partition, below north bulkhead (p11) |
+| `LIGHT_ANCHOR_MasterBed_Cove_02` | `master-bedroom` | linear_cove | [8850, 1400, 2412] | millwork | Concealed warm LED strip above freestanding master partition (p11); no TV |
 | `LIGHT_ANCHOR_MasterBed_Track_01` | `master-bedroom` | track | [8500, 2500, 2736] | FCH | Black track with spotlights, running E-W (p14) |
 | `LIGHT_ANCHOR_MasterBath_Downlight_01` | `master-bath` | downlight | [12900, 3300, 2836] | FCH | Moisture-rated recessed downlight |
 | `LIGHT_ANCHOR_MasterBath_Downlight_02` | `master-bath` | downlight | [13100, 4650, 2836] | FCH | Moisture-rated recessed downlight |
@@ -453,7 +452,7 @@ Every room rectangle, height, opening, millwork centre, placeholder centre, and 
 | `ac-ledge-central` | Open exterior AC ledge 3550..4600 × 2705..3905 (1050 × 1200) east of void and south of stair zone; concrete ledge floor to wall face Y4107; no ceiling. |
 | `stairs` | Stairwell 3550..7430 × 4182..6705; stairs skipped — flat floor, FCH 2850 ceiling with perimeter bulkheads + 2 downlights, slab only; no flight/treads/landing/handrails. |
 | `wiw-master` | L-shape main 7430..12280 × 4182..6705 plus east wing 12280..13930 × 5105..6705 (former NE AC ledge); opens to master bedroom at Y4182 X10696..12280 (1584 × 2400 with header); racks north (incl. east wing) + west; east window E wall Y5500..6300; central ottoman; flat FCH 2850. |
-| `master-bedroom` | 4600..12280 × 0..4182; slider to balcony W X4600 Y250..2450; entry door N Y4182 X6120..7010; king bed, bedside tables, study table + 2 chairs, TV on feature partition at Y3980; 250 cove FCH 2750 with perimeter cove + TV partition cove + track; east wall solid. |
+| `master-bedroom` | 4600..12280 × 0..4182; slider to balcony W X4600 Y250..2450; entry door N Y4182 X6120..7010; king bed at west, bedside tables, freestanding partition at X8850 Y200..2600, long study table + 2 chairs east of partition (no TV on second floor); 250 cove FCH 2750 with perimeter cove + partition-top LED + track; east wall solid. |
 | `master-bath` | 12280..13930 × 2255..5105; door on N wall Y5105 X12330..13130 from WIW; high E window Y3650..4250; north-wall vanity + mirror cabinet 580 wide; WC, shower; flat FCH 2850; west wall solid. |
 | `ac-ledge-se` | Exterior AC ledge south-east 12280..13930 × 0..2255; louvered screen, no ceiling; no east wall below bath south wall Y2255. |
 | `ac-ledge-east` | Exterior AC ledge east strip 13930..14835 × 0..6705 (905 wide); louver wraps east strip only X13930..14775; no ceiling; included in 14835 extents. |
@@ -491,7 +490,7 @@ Canonical object IDs extracted in R2:
 | --- | --- | --- | --- | --- | --- | --- |
 | L1 | 8 | 12 | 9 | 19 | 31 | 135 |
 | L2 | 12 | 12 | 12 | 18 | 34 | 147 |
-| L3 | 11 | 6 | 5 | 10 | 21 | 101 |
+| L3 | 11 | 6 | 5 | 9 | 21 | 100 |
 
 ### R2 object IDs
 
@@ -504,8 +503,8 @@ Canonical object IDs extracted in R2:
 - **L2 placeholders:** `furn_PLACEHOLDER_WC_JuniorBath`, `furn_PLACEHOLDER_Shower_JuniorBath`, `furn_PLACEHOLDER_Bed_JuniorMaster`, `furn_PLACEHOLDER_StudyTable_Junior`, `furn_PLACEHOLDER_StudyChair_Junior`, `furn_PLACEHOLDER_Fridge_Laundry`, `furn_PLACEHOLDER_Washer`, `furn_PLACEHOLDER_Dryer`, `furn_PLACEHOLDER_BunkBed`, `furn_PLACEHOLDER_StudyTable_02`, `furn_PLACEHOLDER_StudyChair_02`, `furn_PLACEHOLDER_Bed_Bedroom3`, `furn_PLACEHOLDER_StudyTable_03`, `furn_PLACEHOLDER_StudyChair_03`, `furn_PLACEHOLDER_WC_Bath2`, `furn_PLACEHOLDER_Shower_Bath2`, `furn_PLACEHOLDER_WC_Bath3`, `furn_PLACEHOLDER_Shower_Bath3`
 - **L2 light anchors:** 34 IDs as listed in the L2 Light anchors table above.
 - **L3 openings:** `open_L3_MasterBed_Slider_Balcony`, `open_L3_MasterBed_Door`, `open_L3_WIWMaster_Opening`, `open_L3_WIWMaster_Window_E`, `open_L3_MasterBath_Door`, `open_L3_MasterBath_Window_E`
-- **L3 millwork:** `arch_L3_WIW_Master_Rack_N`, `arch_L3_WIW_Master_Rack_W`, `arch_L3_Master_TV_Partition`, `arch_L3_MasterBath_Vanity`, `arch_L3_MasterBath_MirrorCabinet`
-- **L3 placeholders:** `furn_PLACEHOLDER_Ottoman`, `furn_PLACEHOLDER_Bed_King`, `furn_PLACEHOLDER_BedsideTable_01`, `furn_PLACEHOLDER_BedsideTable_02`, `furn_PLACEHOLDER_StudyTable_Master`, `furn_PLACEHOLDER_StudyChair_Master_01`, `furn_PLACEHOLDER_StudyChair_Master_02`, `furn_PLACEHOLDER_TV_Master`, `furn_PLACEHOLDER_WC_MasterBath`, `furn_PLACEHOLDER_Shower_MasterBath`
+- **L3 millwork:** `arch_L3_WIW_Master_Rack_N`, `arch_L3_WIW_Master_Rack_W`, `arch_L3_Master_Partition`, `arch_L3_MasterBath_Vanity`, `arch_L3_MasterBath_MirrorCabinet`
+- **L3 placeholders:** `furn_PLACEHOLDER_Ottoman`, `furn_PLACEHOLDER_Bed_King`, `furn_PLACEHOLDER_BedsideTable_01`, `furn_PLACEHOLDER_BedsideTable_02`, `furn_PLACEHOLDER_StudyTable_Master`, `furn_PLACEHOLDER_StudyChair_Master_01`, `furn_PLACEHOLDER_StudyChair_Master_02`, `furn_PLACEHOLDER_WC_MasterBath`, `furn_PLACEHOLDER_Shower_MasterBath`
 - **L3 light anchors:** 21 IDs as listed in the L3 Light anchors table above.
 
 Removed in R2: `open_L1_Living_Kitchen_Opening`, `open_L1_Stair_Opening`; `ac-ledge-west` (L2 room), `open_L2_WIWJunior_Opening`, `open_L2_FamilyHall_Stair_Opening`; `ac-ledge-ne` (L3 room), `open_L3_WIWMaster_Slider`, `open_L3_WIWMaster_Window_N`. No stair flight, treads, landings, handrails or stair-related openings exist on any floor.

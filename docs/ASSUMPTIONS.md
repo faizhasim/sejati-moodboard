@@ -16,6 +16,7 @@ The prior M1.1/M1.3 plans were **rejected** because the room allocation and wall
 | R2-f | L1 `service-block` 0..1615 × 5505..6705; `bath-1` L-shape wet room + 590-deep south vanity vestibule with south door from kitchen and north door from bedroom alcove; kitchen L-shape east arm 15300..16690 × 0..3455; no wall/threshold at X=11040 below Y=4045 | L1 | Designer drawing p.3 |
 | R2-g | Shoe cabinet moved into the 575 entry bay outside living west wall [5900, 3565]; island at [13400, 1480]; WC/vanity/mirror in bath-1 vestibule; openings and removed IDs per spec (`open_L1_Living_Kitchen_Opening`, `open_L1_Stair_Opening`, `ac-ledge-west`, `open_L2_WIWJunior_Opening`, `open_L2_FamilyHall_Stair_Opening`, `ac-ledge-ne`, `open_L3_WIWMaster_Slider`, `open_L3_WIWMaster_Window_N`) | L1, L2, L3 | Specs `revision`/`removed_ids`, closure checks |
 | R2-h | Wall thickness (exterior 200 / interior 150), cove/bulkhead footprints, opening measured positions and stair/guard details remain assumed/open where drawings do not dimension them | All | `GA-005`, `OQ-014`, `OQ-015`, `OQ-019`, `OQ-024` |
+| R2-i | **R2.1 (2026-12-26): L3 master bedroom has no TV.** Removed `furn_PLACEHOLDER_TV_Master`; renamed/repositioned `arch_L3_Master_TV_Partition` → `arch_L3_Master_Partition` as the drawing's freestanding N-S dark-wood partition at X8850, Y200..2600 (no TV); moved king bed to west zone [6750,1205], bedside tables [5550,430]/[7900,430], long study table 3200×600 at [10600,505] and chairs [9800,1035]/[11450,1035]; partition-top LED marker at [8850,1400,2412] | L3 `master-bedroom` | User note 2026-12-26 + designer drawing p.5 / moodboard p.11 |
 
 ## Conventions
 
@@ -104,7 +105,7 @@ The prior M1.1/M1.3 plans were **rejected** because the room allocation and wall
 | CD-007 | L2 bedroom-2 | Cove / curtain pelmet at bed alcove north wall | 250 | mm | Cove / pelmet lighting | p14; GA-004 | Assumed |
 | CD-008 | L2 bedroom-3 | Cove / curtain pelmet at north wall and alcove | 250 | mm | Cove / pelmet lighting | p14; GA-004 | Assumed |
 | CD-009 | L2 family-hall / junior-master-bath / wiw-junior / bath-2 / bath-3 | Flat ceiling in each room (WIW open to bedroom with 60 mm ceiling-step header) | 150 | mm | Recessed downlights; exhaust in baths; LED strips at millwork | pp.9, 10, 12; GA-003 | Assumed |
-| CD-010 | L3 master-bedroom | Perimeter cove / pelmet at south wall + cove in 250 mm gap above TV partition (north bulkhead) | 250 | mm | Cove lighting at feature partition (p11) and pelmet (p14) | pp.11, 14; GA-004 | Assumed |
+| CD-010 | L3 master-bedroom | Perimeter cove / pelmet at south wall + concealed top LED above freestanding master partition (no TV) | 250 | mm | Cove lighting at feature partition (p11) and pelmet (p14) | pp.11, 14; GA-004 | Assumed |
 | CD-011 | L3 stairs | Stair zone X3550..7430 × Y4182..6705 | 150 | mm | Flat plaster ceiling FCH 2850 with perimeter bulkheads and two downlights; no stair flight (stairs skipped) | Plan p.5; R2 user instruction; GA-003 | Confirmed / Corrected |
 | CD-012 | L3 wiw-master / master-bath | Flat ceiling in each room; LED strips at rack height z≈2300; WIW includes east wing | 150 | mm | Recessed downlights; warm LED strips in millwork; bath exhaust | pp.9, 12; GA-003 | Assumed |
 | CD-013 | L3 void / balcony / rc-flat-roof / ac-ledge-west / ac-ledge-central / ac-ledge-se / ac-ledge-east | Open zones | 0 | mm | No ceiling / no plaster; rc-flat-roof is open deck at FFL z=0 with parapet 0..500 | R2 plan data; GA-007, GA-018 | Confirmed |
@@ -157,7 +158,7 @@ When a question is resolved: update its status, move the confirmed value into `d
 
 ## R2 as-built deviations & blockout notes
 
-R2 models were rebuilt from the corrected specs. Strict eval passes for all three floors (L1 135 parts, L2 147 parts, L3 101 parts; 0 failures, 0 `PART_INTERSECTION`, watertight `WT=ok`, `NM=0`). Every opening, millwork, placeholder and light-anchor ID from `specs/l*.json` exists in the matching model/GLB. Specs record the final as-built dimensions and centres; there are no remaining hidden M1.3 shifts. Items explicitly trimmed/adjusted to fit corrected rooms:
+R2 models were rebuilt from the corrected specs; **R2.1** removes the L3 TV and matches the master partition/furniture to the drawing. Strict eval passes for all three floors (L1 135 parts, L2 147 parts, L3 100 parts; 0 failures, 0 `PART_INTERSECTION`, watertight `WT=ok`, `NM=0`). Every opening, millwork, placeholder and light-anchor ID from `specs/l*.json` exists in the matching model/GLB. Specs record the final as-built dimensions and centres; there are no remaining hidden M1.3 shifts. Items explicitly trimmed/adjusted to fit corrected rooms:
 
 | ID / item | R2 spec / as-built value | Reason / status |
 | --- | --- | --- |
@@ -170,6 +171,7 @@ R2 models were rebuilt from the corrected specs. Strict eval passes for all thre
 | `arch_L3_WIW_Master_Rack_N`, `arch_L3_WIW_Master_Rack_W` | Rack_N 5600 × 550 at [10855, 6230] (X8055..13655 incl. east wing); Rack_W 550 × 1688 at [7780, 5106] | Fit L-shaped WIW including east wing; Rack_N ends 75 mm short of inner east wall X13730 (`OQ-022`) |
 | `arch_L3_MasterBath_Vanity`, `arch_L3_MasterBath_MirrorCabinet` | 580 × 500 × 850 at [13430, 4775, 425]; mirror 580 × 150 × 850 at [13430, 4950, 1650] | 580 wide on master-bath north wall, clear of N-wall door at X12330..13130 (`OQ-021`) |
 | `furn_PLACEHOLDER_Shower_MasterBath` | 900 × 800 × 2000 at [13150, 2760, 1000] | Resized to corrected master-bath footprint (X12355..13730, Y2330..5030) |
+| **R2.1 L3 master layout** | Freestanding partition (no TV) 150 × 2400 × 2400 at [8850, 1400, 1200]; bed [6750,1205]; bedside [5550,430]/[7900,430]; study table 3200 × 600 at [10600,505]; chairs [9800,1035]/[11450,1035]; removed `furn_PLACEHOLDER_TV_Master`; partition-top LED [8850,1400,2412] | Matched to drawing p.5 partition line X≈8850, Y0..2600 and furniture layout; **no TV in master bedroom** (user confirmation) |
 | Other millwork / placeholders / anchors | Match spec centres and dimensions | R2 model and spec are aligned; no further adjustments |
 
 Advisory lint warnings only (`EXTREME_ASPECT`/`THIN_WALL` on thin glass rails, LED/cove markers, ceiling/floor panels); no blocking warnings, no non-watertight or non-manifold defects.

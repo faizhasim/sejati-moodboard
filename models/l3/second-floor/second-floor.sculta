@@ -124,8 +124,8 @@ arch_L3_ACLedge_Louver_North = box(845, 60, 1200) | mat("louver", color=(0.28,0.
 arch_L3_WIW_Master_Rack_N = box(5600, 550, 2400) | mat("millwork_oak", color=(0.58,0.45,0.31), roughness=0.55) | move(10855, 6230, 1200)
 # Rack_W Y4262..5950 (5 mm off south wall face Y4257, 5 mm gap to Rack_N at Y5955).
 arch_L3_WIW_Master_Rack_W = box(550, 1688, 2400) | mat("millwork_oak", color=(0.58,0.45,0.31), roughness=0.55) | move(7780, 5106, 1200)
-# TV partition Y3880..4080 (27 mm gap to north wall face Y4107).
-arch_L3_Master_TV_Partition = box(2000, 200, 2400) | mat("millwork_darkwood", color=(0.30,0.24,0.19), roughness=0.55) | move(9800, 3980, 1200)
+# Freestanding dark-wood partition between bed and study zones (no TV), N-S at X8850 from south wall to Y2600.
+arch_L3_Master_Partition = box(150, 2400, 2400) | mat("millwork_darkwood", color=(0.30,0.24,0.19), roughness=0.55) | move(8850, 1400, 1200)
 # Vanity 580 wide to fit 600 mm clear segment between door jamb X13130 and east wall face X13730.
 arch_L3_MasterBath_Vanity = box(580, 500, 850) | mat("millwork_vanity", color=(0.75,0.72,0.66), roughness=0.45) | move(13430, 4775, 425)
 arch_L3_MasterBath_MirrorCabinet = box(580, 150, 850) | mat("millwork_mirror", color=(0.55,0.60,0.64), metallic=0.3, roughness=0.15) | move(13430, 4950, 1650)
@@ -135,13 +135,12 @@ arch_L3_MasterBath_MirrorCabinet = box(580, 150, 850) | mat("millwork_mirror", c
 # ============================================================
 
 furn_PLACEHOLDER_Ottoman = box(900, 900, 450) | mat("placeholder_taupe", color=(0.60,0.56,0.50), roughness=0.8) | move(10000, 5100, 225)
-furn_PLACEHOLDER_Bed_King = box(1800, 2000, 600) | mat("placeholder_linen", color=(0.82,0.80,0.75), roughness=0.85) | move(8600, 1205, 300)
-furn_PLACEHOLDER_BedsideTable_01 = box(450, 450, 500) | mat("placeholder_wood", color=(0.52,0.39,0.26), roughness=0.5) | move(7450, 430, 250)
-furn_PLACEHOLDER_BedsideTable_02 = box(450, 450, 500) | mat("placeholder_wood", color=(0.52,0.39,0.26), roughness=0.5) | move(9750, 430, 250)
-furn_PLACEHOLDER_StudyTable_Master = box(1100, 600, 750) | mat("placeholder_wood", color=(0.52,0.39,0.26), roughness=0.5) | move(11600, 505, 375)
-furn_PLACEHOLDER_StudyChair_Master_01 = box(450, 450, 800) | rot(0, 0, 180) | mat("placeholder_taupe", color=(0.60,0.56,0.50), roughness=0.8) | move(11300, 1035, 400)
-furn_PLACEHOLDER_StudyChair_Master_02 = box(450, 450, 800) | rot(0, 0, 180) | mat("placeholder_taupe", color=(0.60,0.56,0.50), roughness=0.8) | move(11900, 1035, 400)
-furn_PLACEHOLDER_TV_Master = box(1400, 80, 800) | mat("placeholder_tv", color=(0.08,0.09,0.10), roughness=0.2) | move(9800, 3820, 1250)
+furn_PLACEHOLDER_Bed_King = box(1800, 2000, 600) | mat("placeholder_linen", color=(0.82,0.80,0.75), roughness=0.85) | move(6750, 1205, 300)
+furn_PLACEHOLDER_BedsideTable_01 = box(450, 450, 500) | mat("placeholder_wood", color=(0.52,0.39,0.26), roughness=0.5) | move(5550, 430, 250)
+furn_PLACEHOLDER_BedsideTable_02 = box(450, 450, 500) | mat("placeholder_wood", color=(0.52,0.39,0.26), roughness=0.5) | move(7900, 430, 250)
+furn_PLACEHOLDER_StudyTable_Master = box(3200, 600, 750) | mat("placeholder_wood", color=(0.52,0.39,0.26), roughness=0.5) | move(10600, 505, 375)
+furn_PLACEHOLDER_StudyChair_Master_01 = box(450, 450, 800) | rot(0, 0, 180) | mat("placeholder_taupe", color=(0.60,0.56,0.50), roughness=0.8) | move(9800, 1035, 400)
+furn_PLACEHOLDER_StudyChair_Master_02 = box(450, 450, 800) | rot(0, 0, 180) | mat("placeholder_taupe", color=(0.60,0.56,0.50), roughness=0.8) | move(11450, 1035, 400)
 furn_PLACEHOLDER_WC_MasterBath = box(600, 380, 420) | mat("placeholder_sanitary", color=(0.92,0.92,0.90), roughness=0.15) | move(13420, 3950, 420)
 furn_PLACEHOLDER_Shower_MasterBath = box(900, 800, 2000) | mat("placeholder_glass", color=(0.08,0.09,0.10), roughness=0.2, alpha=0.35) | move(13150, 2760, 1000)
 
@@ -167,8 +166,8 @@ LIGHT_ANCHOR_MasterBed_Downlight_05 = cyl(40, 20) | mat("light_marker", color=(1
 LIGHT_ANCHOR_MasterBed_Downlight_06 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(11200, 3100, 2736)
 # Perimeter cove strip 5 mm off south wall face Y200, 9 mm below south bulkhead.
 LIGHT_ANCHOR_MasterBed_Cove_01 = box(1200, 20, 12) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8440, 215, 2635)
-# Cove strip in the 250 mm gap above the TV partition, below the north bulkhead.
-LIGHT_ANCHOR_MasterBed_Cove_02 = box(1200, 20, 12) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(9800, 3980, 2635)
+# Concealed LED strip along the top of the freestanding master partition (no TV).
+LIGHT_ANCHOR_MasterBed_Cove_02 = box(20, 2200, 12) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8850, 1400, 2412)
 LIGHT_ANCHOR_MasterBed_Track_01 = box(800, 25, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(8500, 2500, 2736)
 LIGHT_ANCHOR_MasterBath_Downlight_01 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(12900, 3300, 2836)
 LIGHT_ANCHOR_MasterBath_Downlight_02 = cyl(40, 20) | mat("light_marker", color=(1.0,0.82,0.55), emissive=(1.0,0.82,0.55), roughness=0.4) | move(13100, 4650, 2836)
