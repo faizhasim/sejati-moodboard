@@ -124,8 +124,8 @@ arch_L3_ACLedge_Louver_North = box(845, 60, 1200) | mat("louver", color=(0.28,0.
 arch_L3_WIW_Master_Rack_N = box(5600, 550, 2400) | mat("millwork_oak", color=(0.58,0.45,0.31), roughness=0.55) | move(10855, 6230, 1200)
 # Rack_W Y4262..5950 (5 mm off south wall face Y4257, 5 mm gap to Rack_N at Y5955).
 arch_L3_WIW_Master_Rack_W = box(550, 1688, 2400) | mat("millwork_oak", color=(0.58,0.45,0.31), roughness=0.55) | move(7780, 5106, 1200)
-# Freestanding dark-wood partition between bed and study zones (no TV), N-S at X8850 from south wall to Y2600.
-arch_L3_Master_Partition = box(150, 2400, 2400) | mat("millwork_darkwood", color=(0.30,0.24,0.19), roughness=0.55) | move(8850, 1400, 1200)
+# Transparent glass divider marker between bed and study zones (no TV), N-S at X8850 from south wall to Y2600.
+arch_L3_Master_Partition = box(150, 2400, 2400) | mat("glass", color=(0.65,0.80,0.90), alpha=0.12, roughness=0.05) | move(8850, 1400, 1200)
 # Vanity 580 wide to fit 600 mm clear segment between door jamb X13130 and east wall face X13730.
 arch_L3_MasterBath_Vanity = box(580, 500, 850) | mat("millwork_vanity", color=(0.75,0.72,0.66), roughness=0.45) | move(13430, 4775, 425)
 arch_L3_MasterBath_MirrorCabinet = box(580, 150, 850) | mat("millwork_mirror", color=(0.55,0.60,0.64), metallic=0.3, roughness=0.15) | move(13430, 4950, 1650)

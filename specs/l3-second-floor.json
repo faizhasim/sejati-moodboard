@@ -3,7 +3,7 @@
   "name": "second-floor",
   "level": "Second Floor",
   "revision": "R2 corrected against designer drawings 2026-12-26",
-  "revision_note": "R2.1 2026-12-26: removed L3 TV placeholder; master partition relocated and oriented to the drawing; bed, bedside tables, long study table and study chairs matched to the drawing",
+  "revision_note": "R2.1 2026-12-26: removed L3 TV placeholder; master partition relocated and oriented to the drawing and rendered as a transparent glass divider marker (alpha 0.12); bed, bedside tables, long study table and study chairs matched to the drawing",
   "units": "mm",
   "axes": "Z-up; X east; Y north; local origin at plan SW outer corner on FFL",
   "world_z_mm": 6550,
@@ -175,9 +175,9 @@
       "source": "PDF p.5 plan (second floor), p12 walk-in wardrobe", "status": "Corrected"
     },
     {
-      "id": "arch_L3_Master_Partition", "room": "master-bedroom", "item": "Freestanding dark-wood partition between bed and study zones with concealed top LED (no TV)",
+      "id": "arch_L3_Master_Partition", "room": "master-bedroom", "item": "Transparent glass divider marker at freestanding partition location (no TV)",
       "dims_mm": { "w": 150, "d": 2400, "h": 2400 }, "center_mm": [8850, 1400, 1200], "rot_z_deg": 0,
-      "note": "X8775..8925, Y200..2600; north-south partition from south wall toward room centre; matches page-5 partition line at X≈8850; no TV (master bedroom has none)",
+      "note": "X8775..8925, Y200..2600; north-south partition from south wall toward room centre; matches page-5 partition line at X≈8850; rendered transparent glass (alpha 0.12) per user request so it does not obstruct views; M2 can replace with reeded glass / wood; no TV",
       "source": "PDF p.5 plan (second floor), p.11 partition moodboard", "status": "Corrected"
     },
     {

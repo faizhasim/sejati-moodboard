@@ -348,7 +348,7 @@ Sources: `inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf` pp.4, 10, 12, 13, 14 (First fl
 | --- | --- | --- | --- | --- | --- |
 | `arch_L3_WIW_Master_Rack_N` | `wiw-master` | WIW wardrobe racks along north wall (incl. east wing) | 5600 × 550 × 2400 | [10855, 6230, 1200] | Corrected |
 | `arch_L3_WIW_Master_Rack_W` | `wiw-master` | WIW wardrobe racks along west wall | 550 × 1688 × 2400 | [7780, 5106, 1200] | Corrected |
-| `arch_L3_Master_Partition` | `master-bedroom` | Freestanding dark-wood partition between bed and study zones with concealed top LED (no TV) | 150 × 2400 × 2400 | [8850, 1400, 1200] | Corrected |
+| `arch_L3_Master_Partition` | `master-bedroom` | Transparent glass divider marker at freestanding partition location (alpha 0.12; replace in M2; no TV) | 150 × 2400 × 2400 | [8850, 1400, 1200] | Corrected |
 | `arch_L3_MasterBath_Vanity` | `master-bath` | Wall-hung vanity + vessel basin | 580 × 500 × 850 | [13430, 4775, 425] | Corrected |
 | `arch_L3_MasterBath_MirrorCabinet` | `master-bath` | Mirror cabinet with open shelves | 580 × 150 × 850 | [13430, 4950, 1650] | Corrected |
 
