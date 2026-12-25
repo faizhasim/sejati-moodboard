@@ -1,0 +1,142 @@
+# L1 Ground Floor - architectural shell (M1.2)
+# X east, Y north, Z up. Local origin = plan SW outer corner at FFL (z=0).
+# Levels: wall top / structural clear 3250, slab 3250..3400, floors 40 thick top at z=0.
+units("mm")
+
+# =====================================================================
+# EXTERIOR ENVELOPE WALLS (200 thick, z 0..3250)
+# =====================================================================
+arch_L1_Wall_South = box(10550, 200, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(11415, 100, 1625)
+arch_L1_Wall_North = box(10150, 200, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(11415, 6605, 1625)
+# East wall: kitchen window y1000..2000 z1100..2300, bedroom1 window y5250..6450 z900..2400, bath1 window y4400..5000 z1500..2400
+arch_L1_Wall_East = box(200, 6505, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | cut(box(300, 1000, 1200), at=(0, -1952.5, 75)) | cut(box(300, 1200, 1500), at=(0, 2397.5, 25)) | cut(box(300, 600, 900), at=(0, 1247.5, 325)) | move(16590, 3452.5, 1625)
+# West wall: entry door y4200..5100 z0..2200, living window y1050..2700 z900..2400
+arch_L1_Wall_West = box(200, 6505, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | cut(box(300, 900, 2250), at=(0, 1197.5, -550)) | cut(box(300, 1650, 1500), at=(0, -1577.5, 25)) | move(6240, 3452.5, 1625)
+
+# =====================================================================
+# SERVICE BLOCK (roofed exterior, 0..2600 x 5505..6705), 200 walls with TNB + Refuse doors
+# =====================================================================
+arch_L1_ServiceBlock_Wall_South = box(2600, 200, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | cut(box(800, 300, 2150), at=(-600, 0, -600)) | cut(box(800, 300, 2150), at=(800, 0, -600)) | move(1300, 5605, 1625)
+arch_L1_ServiceBlock_Wall_West = box(200, 1000, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(100, 6205, 1625)
+arch_L1_ServiceBlock_Wall_East = box(200, 1000, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(2500, 6205, 1625)
+arch_L1_ServiceBlock_Wall_North = box(2200, 200, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(1300, 6605, 1625)
+
+# =====================================================================
+# CAR PORCH COLUMNS (200x200, 0..3250)
+# =====================================================================
+arch_L1_CarPorch_Column_SW = box(200, 200, 3250) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(100, 100, 1625)
+arch_L1_CarPorch_Column_SE = box(200, 200, 3250) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(5465, 100, 1625)
+
+# =====================================================================
+# INTERIOR PARTITIONS (150 thick, centred on boundary, z 0..3250)
+# =====================================================================
+# Utility south wall y=5505, x 6340..7925, utility door x6950..7650 z0..2100
+arch_L1_Utility_Wall_South = box(1585, 150, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | cut(box(700, 300, 2150), at=(167.5, 0, -600)) | move(7132.5, 5505, 1625)
+# x=8000 wall: y 4975..6505 (stair return + utility east wall)
+arch_L1_Utility_Wall_East = box(150, 1530, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(8000, 5740, 1625)
+# Stair south wall y=5050, x 8075..10965, stair opening x8300..9800 z0..2400
+arch_L1_Stairs_Wall_South = box(2890, 150, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | cut(box(1500, 300, 2450), at=(-470, 0, -450)) | move(9520, 5050, 1625)
+# x=11040 header above the full-width kitchen opening (opening y0..4045, head 3000)
+arch_L1_Living_Wall_E_Header = box(150, 3770, 250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(11040, 2085, 3125)
+# x=11040 solid spine between living/stairs and bedroom-1 (y 4120..6505)
+arch_L1_Living_Wall_E_Spine = box(150, 2385, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(11040, 5312.5, 1625)
+# Kitchen north wall y=4045, x 10965..16490, bedroom1 door x11250..12150, bath1 door x15300..16050
+arch_L1_Kitchen_Wall_North = box(5525, 150, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | cut(box(900, 300, 2150), at=(-2027.5, 0, -600)) | cut(box(750, 300, 2150), at=(1947.5, 0, -600)) | move(13727.5, 4045, 1625)
+# Bath-1 west wall x=14210, y 4120..5180
+arch_L1_Bedroom1_Wall_West = box(150, 1060, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(14210, 4650, 1625)
+# Bath-1 north wall y=5105, x 14285..16490
+arch_L1_Bedroom1_Wall_Bath = box(2205, 150, 3250) | mat("wall_plaster", color=(0.86,0.83,0.78), roughness=0.85) | move(15387.5, 5105, 1625)
+
+# =====================================================================
+# FLOORS (40 thick, z -40..0, top at FFL, inset to inner wall faces)
+# =====================================================================
+arch_L1_Living_Floor_A = box(4625, 4775, 40) | mat("floor_oak", color=(0.60,0.45,0.30), roughness=0.6) | move(8652.5, 2587.5, -20)
+arch_L1_Living_Floor_B = box(1585, 455, 40) | mat("floor_oak", color=(0.60,0.45,0.30), roughness=0.6) | move(7132.5, 5202.5, -20)
+arch_L1_Stairs_Floor = box(2890, 1380, 40) | mat("floor_oak", color=(0.60,0.45,0.30), roughness=0.6) | move(9520, 5815, -20)
+arch_L1_Utility_Floor = box(1585, 925, 40) | mat("floor_tile_wet", color=(0.74,0.76,0.74), roughness=0.5) | move(7132.5, 6042.5, -20)
+arch_L1_Kitchen_Floor = box(5525, 3770, 40) | mat("floor_tile_wet", color=(0.74,0.76,0.74), roughness=0.5) | move(13727.5, 2085, -20)
+arch_L1_Bedroom1_Floor_Main = box(3020, 2385, 40) | mat("floor_oak", color=(0.60,0.45,0.30), roughness=0.6) | move(12625, 5312.5, -20)
+arch_L1_Bedroom1_Floor_Alcove = box(2205, 1325, 40) | mat("floor_oak", color=(0.60,0.45,0.30), roughness=0.6) | move(15387.5, 5842.5, -20)
+arch_L1_Bath1_Floor = box(2205, 910, 40) | mat("floor_tile_wet", color=(0.74,0.76,0.74), roughness=0.5) | move(15387.5, 4575, -20)
+arch_L1_CarPorch_Floor = box(5565, 5505, 40) | mat("floor_concrete", color=(0.58,0.59,0.57), roughness=0.9) | move(2782.5, 2752.5, -20)
+arch_L1_ServiceBlock_Floor = box(2200, 800, 40) | mat("floor_concrete", color=(0.58,0.59,0.57), roughness=0.9) | move(1300, 6105, -20)
+
+# =====================================================================
+# PLASTER CEILINGS (40 thick panels, z FCH..FCH+40; butt inner wall faces)
+# Living FCH 3000; utility/kitchen/bedroom1/bath1 FCH 3100; stairs FCH 3000 (void over upper flight)
+# =====================================================================
+arch_L1_Living_Ceiling_A = box(4625, 4775, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(8652.5, 2587.5, 3020)
+arch_L1_Living_Ceiling_B = box(1585, 455, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(7132.5, 5202.5, 3020)
+arch_L1_Utility_Ceiling_Plaster = box(1585, 925, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(7132.5, 6042.5, 3120)
+arch_L1_Stairs_Ceiling_Plaster = box(2890, 700, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(9520, 5475, 3020)
+arch_L1_Kitchen_Ceiling_Plaster = box(5375, 3770, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(13802.5, 2085, 3120)
+arch_L1_Bedroom1_Ceiling_Main = box(3020, 2385, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(12625, 5312.5, 3120)
+arch_L1_Bedroom1_Ceiling_Alcove = box(2205, 1325, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(15387.5, 5842.5, 3120)
+arch_L1_Bath1_Ceiling_Plaster = box(2205, 910, 40) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(15387.5, 4575, 3120)
+
+# =====================================================================
+# BULKHEAD / COVE PERIMETER BANDS (300 wide x 100 high, z FCH-100..FCH) for drop-250 rooms
+# =====================================================================
+arch_L1_Living_Bulkhead_South = box(4700, 300, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(8690, 350, 2950)
+arch_L1_Living_Bulkhead_West = box(300, 4930, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(6490, 2965, 2950)
+arch_L1_Living_Bulkhead_NorthWest = box(1285, 300, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(7282.5, 5280, 2950)
+arch_L1_Living_Bulkhead_Return = box(300, 455, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(7775, 4902.5, 2950)
+arch_L1_Living_Bulkhead_StairSide = box(3040, 300, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(9445, 4825, 2950)
+arch_L1_Living_Bulkhead_East = box(300, 705, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(10815, 4322.5, 2950)
+arch_L1_Living_Bulkhead_KitchenEdge = box(300, 3470, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(10890, 2235, 2950)
+arch_L1_Stairs_Bulkhead_South = box(2890, 300, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(9520, 5275, 2950)
+arch_L1_Stairs_Bulkhead_North = box(2890, 300, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(9520, 5675, 2950)
+arch_L1_Stairs_Bulkhead_West = box(300, 100, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(8225, 5475, 2950)
+arch_L1_Stairs_Bulkhead_East = box(300, 100, 100) | mat("ceiling_plaster", color=(0.93,0.92,0.89), roughness=0.9) | move(10815, 5475, 2950)
+
+# =====================================================================
+# STRUCTURAL SLABS (150 thick, z 3250..3400, room zone footprints, butt at boundaries)
+# =====================================================================
+arch_L1_CarPorch_Slab_Soffit = box(6140, 6705, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(3070, 3352.5, 3325)
+arch_L1_Living_Slab_A = box(4900, 5050, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(8590, 2525, 3325)
+arch_L1_Living_Slab_B = box(1860, 455, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(7070, 5277.5, 3325)
+arch_L1_Stairs_Slab = box(3040, 1655, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(9520, 5877.5, 3325)
+arch_L1_Utility_Slab = box(1860, 1200, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(7070, 6105, 3325)
+arch_L1_Kitchen_Slab = box(5650, 4045, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(13865, 2022.5, 3325)
+arch_L1_Bedroom1_Slab_Main = box(3170, 2660, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(12625, 5375, 3325)
+arch_L1_Bedroom1_Slab_Alcove = box(2480, 1600, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(15450, 5905, 3325)
+arch_L1_Bath1_Slab = box(2480, 1060, 150) | mat("slab_concrete", color=(0.70,0.68,0.64), roughness=0.9) | move(15450, 4575, 3325)
+
+# =====================================================================
+# STAIR (U-shaped, 20 risers x 170 = 3400, going 250; flight 1 south lane up east, landing, flight 2 north lane up west)
+# =====================================================================
+arch_L1_Stairs_Tread01 = box(250, 700, 170) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(8525, 5475, 85)
+arch_L1_Stairs_Tread02 = box(250, 700, 340) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(8775, 5475, 170)
+arch_L1_Stairs_Tread03 = box(250, 700, 510) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9025, 5475, 255)
+arch_L1_Stairs_Tread04 = box(250, 700, 680) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9275, 5475, 340)
+arch_L1_Stairs_Tread05 = box(250, 700, 850) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9525, 5475, 425)
+arch_L1_Stairs_Tread06 = box(250, 700, 1020) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9775, 5475, 510)
+arch_L1_Stairs_Tread07 = box(250, 700, 1190) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(10025, 5475, 595)
+arch_L1_Stairs_Tread08 = box(250, 700, 1360) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(10275, 5475, 680)
+arch_L1_Stairs_Tread09 = box(250, 700, 1530) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(10525, 5475, 765)
+arch_L1_Stairs_Landing = box(315, 1380, 1700) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(10807.5, 5815, 850)
+arch_L1_Stairs_Tread11 = box(250, 680, 1870) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(10525, 6165, 935)
+arch_L1_Stairs_Tread12 = box(250, 680, 2040) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(10275, 6165, 1020)
+arch_L1_Stairs_Tread13 = box(250, 680, 2210) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(10025, 6165, 1105)
+arch_L1_Stairs_Tread14 = box(250, 680, 2380) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9775, 6165, 1190)
+arch_L1_Stairs_Tread15 = box(250, 680, 2550) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9525, 6165, 1275)
+arch_L1_Stairs_Tread16 = box(250, 680, 2720) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9275, 6165, 1360)
+arch_L1_Stairs_Tread17 = box(250, 680, 2890) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9025, 6165, 1445)
+arch_L1_Stairs_Tread18 = box(250, 680, 3060) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(8775, 6165, 1530)
+arch_L1_Stairs_Tread19 = box(250, 680, 3230) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(8525, 6165, 1615)
+
+# =====================================================================
+# OPENING INFILLS: doors/openings = 25mm thresholds; windows = 24mm glass panes (cut dims minus 20mm)
+# =====================================================================
+open_L1_Entry_Door = box(200, 900, 25) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(6240, 4650, 12.5)
+open_L1_Living_Window_W = box(24, 1630, 1480) | mat("glass", color=(0.65,0.80,0.90), alpha=0.3, roughness=0.05) | move(6240, 1875, 1650)
+open_L1_Living_Kitchen_Opening = box(150, 3770, 25) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(11040, 2085, 12.5)
+open_L1_Utility_Door = box(700, 150, 25) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(7300, 5505, 12.5)
+open_L1_Stair_Opening = box(1500, 150, 25) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(9050, 5050, 12.5)
+open_L1_Kitchen_Window_E = box(24, 980, 1180) | mat("glass", color=(0.65,0.80,0.90), alpha=0.3, roughness=0.05) | move(16590, 1500, 1700)
+open_L1_Bedroom1_Door = box(900, 150, 25) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(11700, 4045, 12.5)
+open_L1_Bedroom1_Window_E = box(24, 1180, 1480) | mat("glass", color=(0.65,0.80,0.90), alpha=0.3, roughness=0.05) | move(16590, 5850, 1650)
+open_L1_Bath1_Door = box(750, 150, 25) | mat("stair_timber", color=(0.52,0.39,0.26), roughness=0.6) | move(15675, 4045, 12.5)
+open_L1_Bath1_Window_E = box(24, 580, 880) | mat("glass", color=(0.65,0.80,0.90), alpha=0.3, roughness=0.05) | move(16590, 4700, 1950)
+open_L1_TNB_Door = box(800, 200, 25) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(700, 5605, 12.5)
+open_L1_Refuse_Door = box(800, 200, 25) | mat("metal_dark", color=(0.16,0.16,0.17), metallic=0.5, roughness=0.4) | move(2100, 5605, 12.5)
