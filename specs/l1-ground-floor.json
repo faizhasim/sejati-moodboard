@@ -1,0 +1,293 @@
+{
+  "floor": "l1",
+  "name": "ground-floor",
+  "level": "Ground Floor",
+  "units": "mm",
+  "axes": "Z-up; X east; Y north; local origin at plan SW outer corner on FFL",
+  "world_z_mm": 0,
+  "extents_mm": { "x": 16690, "y": 6705 },
+  "levels": {
+    "ffl_mm": 0,
+    "upper_ffl_mm": 3400,
+    "floor_to_floor_mm": 3400,
+    "assumed_slab_thickness_mm": 150,
+    "structural_clear_height_mm": 3250,
+    "plaster_drop_typical_mm": 150,
+    "plaster_drop_cove_bulkhead_mm": 250,
+    "fch_typical_mm": 3100,
+    "fch_cove_bulkhead_mm": 3000,
+    "sources": ["inputs/ceiling-height-reference-front.png", "inputs/ceiling-height-reference-rear.png"]
+  },
+  "rooms": [
+    {
+      "id": "car-porch", "name": "Car Porch", "zone": "exterior", "shape": "rect",
+      "rect_mm": { "x0": 0, "x1": 5565, "y0": 0, "y1": 5505 },
+      "plaster_drop_mm": 0, "fch_mm": 3250,
+      "wall_finish": "Exposed / painted masonry and columns (exterior)",
+      "floor_finish": "Concrete / paving (exterior)",
+      "ceiling_note": "Open exterior car porch under roof; no plaster ceiling; 3250 is structural roof soffit height",
+      "source": "PDF p.3 plan (ground)', 'frozen plan data", "status": "Confirmed"
+    },
+    {
+      "id": "service-block", "name": "Service Block (TNB / Refuse)", "zone": "exterior", "shape": "rect",
+      "rect_mm": { "x0": 0, "x1": 2600, "y0": 5505, "y1": 6705 },
+      "plaster_drop_mm": 0, "fch_mm": 3250,
+      "wall_finish": "Exterior masonry enclosure, painted",
+      "floor_finish": "Concrete (exterior)",
+      "ceiling_note": "Exterior masonry enclosure; roofed as part of porch roof (assumed); no plaster ceiling",
+      "source": "PDF p.3 plan (ground), frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "living-dining-entry", "name": "Living / Dining / Entry", "zone": "interior", "shape": "rect",
+      "rect_mm": { "x0": 6140, "x1": 11040, "y0": 0, "y1": 5505 },
+      "overlap_note": "Overlaps stair footprint at X 8000..11040, Y 5050..5505; treat Y=5050 as living/stair boundary east of X=8000 (see ASSUMPTIONS ID-013)",
+      "plaster_drop_mm": 250, "fch_mm": 3000,
+      "wall_finish": "Skim coat plaster, warm off-white paint; feature TV wall with dark wood cladding and vertical fluted/slatted panel",
+      "floor_finish": "Large-format porcelain / engineered timber-look plank (warm oak), matte",
+      "ceiling_note": "Flat plaster ceiling with perimeter cove at TV wall/curtain pelmet, recessed downlights, black track spotlights; open plan to kitchen along X=11040",
+      "source": "PDF p.3 plan, p.7 TV cabinet, p.11 partition, p.14 plaster ceiling", "status": "Assumed"
+    },
+    {
+      "id": "utility", "name": "Utility", "zone": "interior", "shape": "rect",
+      "rect_mm": { "x0": 6140, "x1": 8000, "y0": 5505, "y1": 6705 },
+      "plaster_drop_mm": 150, "fch_mm": 3100,
+      "wall_finish": "Skim coat plaster, warm off-white; splashback tile at sink if fitted",
+      "floor_finish": "Porcelain tile (light warm grey), matte",
+      "ceiling_note": "Flat plaster ceiling with recessed downlight and ceiling air-conditioning point",
+      "source": "PDF p.3 plan (ground), frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "stairs", "name": "Stairwell (Ground to First)", "zone": "interior", "shape": "rect",
+      "rect_mm": { "x0": 8000, "x1": 11040, "y0": 5050, "y1": 6705 },
+      "plaster_drop_mm": 250, "fch_mm": 3000,
+      "wall_finish": "Skim coat plaster, warm off-white; timber handrail with black metal balustrade",
+      "floor_finish": "Timber treads / stone stair finish (assumed)",
+      "ceiling_note": "Bulkhead over stair flight with recessed downlights; simplified straight flight modeled UP to L2",
+      "source": "PDF p.3 plan (ground), frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "kitchen", "name": "Kitchen", "zone": "interior", "shape": "rect",
+      "rect_mm": { "x0": 11040, "x1": 16690, "y0": 0, "y1": 4045 },
+      "plaster_drop_mm": 150, "fch_mm": 3100,
+      "wall_finish": "Skim coat plaster; full-height slab splashback at counter runs (assumed quartz/concrete-look)",
+      "floor_finish": "Large-format porcelain tile, warm light grey, matte",
+      "ceiling_note": "Flat plaster ceiling with recessed downlights, 3 dome pendants over island/peninsula, under-cabinet LED strips",
+      "source": "PDF p.3 plan, p.8 kitchen", "status": "Assumed"
+    },
+    {
+      "id": "bedroom-1", "name": "Bedroom 1 (Sofa Bed / Guest / Family Room)", "zone": "interior", "shape": "L",
+      "rect_mm": { "x0": 11040, "x1": 14210, "y0": 4045, "y1": 6705 },
+      "extra_rects_mm": [{ "x0": 14210, "x1": 16690, "y0": 5105, "y1": 6705 }],
+      "plaster_drop_mm": 150, "fch_mm": 3100,
+      "wall_finish": "Skim coat plaster, warm off-white; timber/panel feature behind sofa bed (assumed)",
+      "floor_finish": "Engineered timber-look plank, warm oak",
+      "ceiling_note": "Flat plaster ceiling with recessed downlights and curtain pelmet; no cove bulkhead assumed",
+      "source": "PDF p.3 plan (ground), frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "bath-1", "name": "Bathroom 1", "zone": "interior", "shape": "rect",
+      "rect_mm": { "x0": 14210, "x1": 16690, "y0": 4045, "y1": 5105 },
+      "plaster_drop_mm": 150, "fch_mm": 3100,
+      "wall_finish": "Large-format warm beige/greige porcelain wall tile to 2100-2400; skim coat above",
+      "floor_finish": "Anti-slip porcelain tile, warm greige (wet area tanked)",
+      "ceiling_note": "Flat moisture-resistant plaster ceiling with recessed downlights and linear ceiling exhaust over shower (p9); no cove",
+      "source": "PDF p.3 plan, p.9 bathroom 1, p.14 plaster ceiling", "status": "Assumed"
+    }
+  ],
+  "openings": [
+    {
+      "id": "open_L1_Entry_Door", "kind": "door", "room": "living-dining-entry", "wall": "W",
+      "span_mm": { "along_wall_start": 4200, "along_wall_end": 5100 }, "width_mm": 900, "height_mm": 2200, "sill_mm": 0, "head_mm": 2200,
+      "note": "Main entry door on X=6140 wall, hinged/sliding; frosted or solid wood leaf (assumed)",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Living_Window_W", "kind": "window", "room": "living-dining-entry", "wall": "W",
+      "span_mm": { "along_wall_start": 1050, "along_wall_end": 2700 }, "width_mm": 1650, "height_mm": 1500, "sill_mm": 900, "head_mm": 2400,
+      "note": "Two-panel window facing car porch; black slim frame (assumed)",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Living_Kitchen_Opening", "kind": "opening", "room": "living-dining-entry", "wall": "E",
+      "span_mm": { "along_wall_start": 0, "along_wall_end": 4045 }, "width_mm": 4045, "height_mm": 3000, "sill_mm": 0, "head_mm": 3000,
+      "note": "Open-plan connection between dining and kitchen; no wall at X=11040 for Y 0..4045 (model as cased/full opening only)",
+      "source": "PDF p.3 plan (ground)", "status": "Confirmed"
+    },
+    {
+      "id": "open_L1_Utility_Door", "kind": "door", "room": "utility", "wall": "S",
+      "span_mm": { "along_wall_start": 6950, "along_wall_end": 7650 }, "width_mm": 700, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Door from entry/living hall into utility on Y=5505 wall",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Stair_Opening", "kind": "opening", "room": "stairs", "wall": "S",
+      "span_mm": { "along_wall_start": 8300, "along_wall_end": 9800 }, "width_mm": 1500, "height_mm": 2400, "sill_mm": 0, "head_mm": 2400,
+      "note": "Cased opening from living hall to stair flight on Y=5050 boundary",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Kitchen_Window_E", "kind": "window", "room": "kitchen", "wall": "E",
+      "span_mm": { "along_wall_start": 1000, "along_wall_end": 2000 }, "width_mm": 1000, "height_mm": 1200, "sill_mm": 1100, "head_mm": 2300,
+      "note": "Window over east counter run on X=16690 wall; black slim frame (assumed)",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Bedroom1_Door", "kind": "door", "room": "bedroom-1", "wall": "S",
+      "span_mm": { "along_wall_start": 11250, "along_wall_end": 12150 }, "width_mm": 900, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Door from dining/kitchen zone into Bedroom 1 on Y=4045 wall near west corner",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Bedroom1_Window_E", "kind": "window", "room": "bedroom-1", "wall": "E",
+      "span_mm": { "along_wall_start": 5250, "along_wall_end": 6450 }, "width_mm": 1200, "height_mm": 1500, "sill_mm": 900, "head_mm": 2400,
+      "note": "Window in east alcove wall X=16690; black slim frame (assumed)",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Bath1_Door", "kind": "door", "room": "bath-1", "wall": "S",
+      "span_mm": { "along_wall_start": 15300, "along_wall_end": 16050 }, "width_mm": 750, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Bathroom door on Y=4045 wall opening from kitchen/dining side; timber door with black hardware (assumed)",
+      "source": "PDF p.3 plan (ground), frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Bath1_Window_E", "kind": "window", "room": "bath-1", "wall": "E",
+      "span_mm": { "along_wall_start": 4400, "along_wall_end": 5000 }, "width_mm": 600, "height_mm": 900, "sill_mm": 1500, "head_mm": 2400,
+      "note": "High-level obscured-glass bathroom window on X=16690 wall",
+      "source": "PDF p.3 plan (ground)", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_TNB_Door", "kind": "door", "room": "service-block", "wall": "S",
+      "span_mm": { "along_wall_start": 300, "along_wall_end": 1100 }, "width_mm": 800, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Exterior metal service door from car porch into TNB compartment on Y=5505 wall",
+      "source": "PDF p.3 plan (ground) + frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "open_L1_Refuse_Door", "kind": "door", "room": "service-block", "wall": "S",
+      "span_mm": { "along_wall_start": 1700, "along_wall_end": 2500 }, "width_mm": 800, "height_mm": 2100, "sill_mm": 0, "head_mm": 2100,
+      "note": "Exterior metal service door from car porch into refuse compartment on Y=5505 wall",
+      "source": "PDF p.3 plan (ground) + frozen plan data", "status": "Assumed"
+    }
+  ],
+  "millwork": [
+    {
+      "id": "arch_L1_Shoe_Cabinet", "room": "living-dining-entry", "item": "Shoe cabinet (tall + bench/nook)",
+      "dims_mm": { "w": 450, "d": 1230, "h": 2400 }, "center_mm": [6365, 3565, 1200], "rot_z_deg": 0,
+      "note": "Against inside face of west wall X=6140, Y 2950..4180; plan drawing appears to recess within 575 bay (see ASSUMPTIONS GA-008)",
+      "source": "PDF p.3 plan, p.6 shoe cabinet, frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_TV_Cabinet", "room": "living-dining-entry", "item": "TV cabinet (low console) + feature wall panel",
+      "dims_mm": { "w": 3000, "d": 450, "h": 2400 }, "center_mm": [8500, 225, 1200], "rot_z_deg": 0,
+      "note": "Along south wall Y=0, X 7000..10000; console ~500 high with fluted/wood feature panel behind TV",
+      "source": "PDF p.3 plan, p.7 TV cabinet, frozen plan data", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_Entry_Partition", "room": "living-dining-entry", "item": "Entry partition screen (reeded glass + wood sliding panel)",
+      "dims_mm": { "w": 900, "d": 100, "h": 2400 }, "center_mm": [7100, 4150, 1200], "rot_z_deg": 0,
+      "note": "Freestanding screen between entry foyer and living seating; partially reeded glass, wood sliding panel",
+      "source": "PDF p.11 partition (design intent)", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_Kitchen_Counter_South", "room": "kitchen", "item": "Base counter run along south wall (with cooktop)",
+      "dims_mm": { "w": 4040, "d": 650, "h": 900 }, "center_mm": [14670, 325, 450], "rot_z_deg": 0,
+      "note": "X 12650..16690, Y 0..650; cooktop centred X~14650",
+      "source": "PDF p.3 plan, p.8 kitchen", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_Kitchen_Counter_East", "room": "kitchen", "item": "Base counter run along east wall",
+      "dims_mm": { "w": 650, "d": 1600, "h": 900 }, "center_mm": [16365, 1400, 450], "rot_z_deg": 0,
+      "note": "X 16040..16690, Y 600..2200; meets south run at SE corner; window above",
+      "source": "PDF p.3 plan, p.8 kitchen", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_Kitchen_Island", "room": "kitchen", "item": "Kitchen peninsula / island with breakfast bar",
+      "dims_mm": { "w": 810, "d": 1250, "h": 900 }, "center_mm": [13100, 1560, 450], "rot_z_deg": 0,
+      "note": "Perpendicular to south counter run; 2 bar stools on west side",
+      "source": "PDF p.3 plan, p.8 kitchen", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_Kitchen_TallUnit", "room": "kitchen", "item": "Tall unit / pantry cabinet along north edge of kitchen",
+      "dims_mm": { "w": 800, "d": 590, "h": 2400 }, "center_mm": [14650, 3755, 1200], "rot_z_deg": 0,
+      "note": "Within 590 mm band Y 3465..4045 at north edge of kitchen; adjacent to fridge",
+      "source": "PDF p.3 plan, p.8 kitchen", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_Bath1_Vanity", "room": "bath-1", "item": "Wall-hung vanity + vessel basin",
+      "dims_mm": { "w": 900, "d": 500, "h": 850 }, "center_mm": [14800, 4855, 425], "rot_z_deg": 0,
+      "note": "Against north wall Y=5105, X 14350..15250; mirror cabinet above",
+      "source": "PDF p.9 bathroom 1", "status": "Assumed"
+    },
+    {
+      "id": "arch_L1_Bath1_MirrorCabinet", "room": "bath-1", "item": "Mirror cabinet with open shelves",
+      "dims_mm": { "w": 900, "d": 150, "h": 800 }, "center_mm": [14800, 5030, 1650], "rot_z_deg": 0,
+      "note": "Wall-mounted on north wall above vanity, warm LED backlight",
+      "source": "PDF p.9 bathroom 1", "status": "Assumed"
+    }
+  ],
+  "placeholders": [
+    { "id": "furn_PLACEHOLDER_Sofa_LShape", "room": "living-dining-entry", "item": "L-shape sofa", "dims_mm": { "w": 2800, "d": 1800, "h": 750 }, "center_mm": [8400, 1750, 375], "rot_z_deg": 0, "source": "PDF p.3 plan, p.7", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_TV", "room": "living-dining-entry", "item": "Television (65-75 inch)", "dims_mm": { "w": 1400, "d": 80, "h": 800 }, "center_mm": [8500, 130, 1250], "rot_z_deg": 0, "source": "PDF p.7 TV cabinet", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_CoffeeTable", "room": "living-dining-entry", "item": "Coffee table", "dims_mm": { "w": 1100, "d": 600, "h": 400 }, "center_mm": [8600, 600, 200], "rot_z_deg": 0, "source": "PDF p.3 plan, p.7", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_DiningTable", "room": "living-dining-entry", "item": "Dining table (6 seat)", "dims_mm": { "w": 1000, "d": 1800, "h": 750 }, "center_mm": [11400, 1700, 375], "rot_z_deg": 0, "source": "PDF p.3 plan", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_DiningChair_01", "room": "living-dining-entry", "item": "Dining chair", "dims_mm": { "w": 450, "d": 450, "h": 900 }, "center_mm": [10780, 1200, 450], "rot_z_deg": 90, "source": "PDF p.3 plan", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_DiningChair_02", "room": "living-dining-entry", "item": "Dining chair", "dims_mm": { "w": 450, "d": 450, "h": 900 }, "center_mm": [10780, 2200, 450], "rot_z_deg": 90, "source": "PDF p.3 plan", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_DiningChair_03", "room": "living-dining-entry", "item": "Dining chair", "dims_mm": { "w": 450, "d": 450, "h": 900 }, "center_mm": [12020, 1200, 450], "rot_z_deg": 270, "source": "PDF p.3 plan", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_DiningChair_04", "room": "living-dining-entry", "item": "Dining chair", "dims_mm": { "w": 450, "d": 450, "h": 900 }, "center_mm": [12020, 2200, 450], "rot_z_deg": 270, "source": "PDF p.3 plan", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_DiningChair_05", "room": "living-dining-entry", "item": "Dining chair", "dims_mm": { "w": 450, "d": 450, "h": 900 }, "center_mm": [11400, 650, 450], "rot_z_deg": 180, "source": "PDF p.3 plan", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_DiningChair_06", "room": "living-dining-entry", "item": "Dining chair", "dims_mm": { "w": 450, "d": 450, "h": 900 }, "center_mm": [11400, 2750, 450], "rot_z_deg": 0, "source": "PDF p.3 plan", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_BarStool_01", "room": "kitchen", "item": "Bar stool", "dims_mm": { "w": 380, "d": 380, "h": 700 }, "center_mm": [12480, 1300, 350], "rot_z_deg": 90, "source": "PDF p.3 plan, p.8", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_BarStool_02", "room": "kitchen", "item": "Bar stool", "dims_mm": { "w": 380, "d": 380, "h": 700 }, "center_mm": [12480, 1850, 350], "rot_z_deg": 90, "source": "PDF p.3 plan, p.8", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_Fridge", "room": "kitchen", "item": "Refrigerator", "dims_mm": { "w": 850, "d": 590, "h": 1800 }, "center_mm": [13750, 3755, 900], "rot_z_deg": 0, "source": "PDF p.3 plan, p.8", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_SofaBed", "room": "bedroom-1", "item": "Sofa bed", "dims_mm": { "w": 2000, "d": 900, "h": 850 }, "center_mm": [13150, 6210, 425], "rot_z_deg": 0, "source": "PDF p.3 plan (ground)", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_Armchair_01", "room": "bedroom-1", "item": "Lounge armchair", "dims_mm": { "w": 750, "d": 750, "h": 750 }, "center_mm": [11800, 4800, 375], "rot_z_deg": -20, "source": "PDF p.3 plan (ground)", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_Armchair_02", "room": "bedroom-1", "item": "Lounge armchair", "dims_mm": { "w": 750, "d": 750, "h": 750 }, "center_mm": [12600, 5500, 375], "rot_z_deg": 15, "source": "PDF p.3 plan (ground)", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_SideTable_Bedroom1", "room": "bedroom-1", "item": "Side table", "dims_mm": { "w": 450, "d": 450, "h": 500 }, "center_mm": [11400, 5450, 250], "rot_z_deg": 0, "source": "PDF p.3 plan (ground)", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_WC_Bath1", "room": "bath-1", "item": "Wall-hung WC", "dims_mm": { "w": 380, "d": 650, "h": 420 }, "center_mm": [15500, 4780, 420], "rot_z_deg": 0, "source": "PDF p.9 bathroom 1", "status": "Assumed" },
+    { "id": "furn_PLACEHOLDER_Shower_Bath1", "room": "bath-1", "item": "Glass shower enclosure", "dims_mm": { "w": 900, "d": 1000, "h": 2000 }, "center_mm": [16240, 4545, 1000], "rot_z_deg": 0, "source": "PDF p.9 bathroom 1", "status": "Assumed" }
+  ],
+  "light_anchors": [
+    { "id": "LIGHT_ANCHOR_Living_Downlight_01", "room": "living-dining-entry", "type": "downlight", "position_mm": [7300, 1300, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Living_Downlight_02", "room": "living-dining-entry", "type": "downlight", "position_mm": [7300, 3200, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Living_Downlight_03", "room": "living-dining-entry", "type": "downlight", "position_mm": [8600, 1300, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Living_Downlight_04", "room": "living-dining-entry", "type": "downlight", "position_mm": [8600, 3200, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Living_Downlight_05", "room": "living-dining-entry", "type": "downlight", "position_mm": [9900, 1300, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Living_Downlight_06", "room": "living-dining-entry", "type": "downlight", "position_mm": [9900, 3200, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Living_Cove_01", "room": "living-dining-entry", "type": "linear_cove", "position_mm": [8500, 150, 3000], "z_ref": "FCH", "note": "Perimeter cove / curtain pelmet at TV wall (p14)", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Living_Track_01", "room": "living-dining-entry", "type": "track", "position_mm": [8600, 2600, 3000], "z_ref": "FCH", "note": "Black track with spotlights, running E-W (p14)", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Dining_Downlight_01", "room": "living-dining-entry", "type": "downlight", "position_mm": [11200, 1200, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Dining_Downlight_02", "room": "living-dining-entry", "type": "downlight", "position_mm": [11200, 2200, 3000], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Entry_Downlight_01", "room": "living-dining-entry", "type": "downlight", "position_mm": [6600, 4600, 3000], "z_ref": "FCH", "note": "Entry foyer downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Utility_Downlight_01", "room": "utility", "type": "downlight", "position_mm": [7070, 6105, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Stairs_Downlight_01", "room": "stairs", "type": "downlight", "position_mm": [8700, 5850, 3000], "z_ref": "FCH", "note": "Downlight in stair bulkhead", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Stairs_Downlight_02", "room": "stairs", "type": "downlight", "position_mm": [9900, 5850, 3000], "z_ref": "FCH", "note": "Downlight in stair bulkhead", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Downlight_01", "room": "kitchen", "type": "downlight", "position_mm": [12200, 1000, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Downlight_02", "room": "kitchen", "type": "downlight", "position_mm": [12200, 3000, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Downlight_03", "room": "kitchen", "type": "downlight", "position_mm": [14200, 1200, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Downlight_04", "room": "kitchen", "type": "downlight", "position_mm": [14200, 2700, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Pendant_01", "room": "kitchen", "type": "pendant", "position_mm": [13100, 1150, 3100], "z_ref": "FCH", "note": "Dome pendant over island; drops ~700 mm to shade at z~2400", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Pendant_02", "room": "kitchen", "type": "pendant", "position_mm": [13100, 1560, 3100], "z_ref": "FCH", "note": "Dome pendant over island; drops ~700 mm to shade at z~2400", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Pendant_03", "room": "kitchen", "type": "pendant", "position_mm": [13100, 1970, 3100], "z_ref": "FCH", "note": "Dome pendant over island; drops ~700 mm to shade at z~2400", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Strip_01", "room": "kitchen", "type": "led_strip", "position_mm": [14200, 320, 900], "z_ref": "counter", "note": "Under-cabinet LED strip along south counter run", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Kitchen_Strip_02", "room": "kitchen", "type": "led_strip", "position_mm": [16340, 1400, 900], "z_ref": "counter", "note": "Under-cabinet LED strip along east counter run", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bedroom1_Downlight_01", "room": "bedroom-1", "type": "downlight", "position_mm": [11800, 4500, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bedroom1_Downlight_02", "room": "bedroom-1", "type": "downlight", "position_mm": [13000, 4800, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bedroom1_Downlight_03", "room": "bedroom-1", "type": "downlight", "position_mm": [13150, 6100, 3100], "z_ref": "FCH", "note": "Recessed LED downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bedroom1_Downlight_04", "room": "bedroom-1", "type": "downlight", "position_mm": [15200, 5950, 3100], "z_ref": "FCH", "note": "Recessed LED downlight in east alcove", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bath1_Downlight_01", "room": "bath-1", "type": "downlight", "position_mm": [14800, 4550, 3100], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bath1_Downlight_02", "room": "bath-1", "type": "downlight", "position_mm": [16000, 4550, 3100], "z_ref": "FCH", "note": "Moisture-rated recessed downlight", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bath1_Exhaust_01", "room": "bath-1", "type": "exhaust", "position_mm": [15750, 4575, 3100], "z_ref": "FCH", "note": "Linear ceiling exhaust over shower zone (p9)", "status": "Assumed" },
+    { "id": "LIGHT_ANCHOR_Bath1_MirrorLED_01", "room": "bath-1", "type": "wall_light", "position_mm": [14800, 5040, 2050], "z_ref": "wall", "note": "Mirror cabinet warm LED backlight (p9)", "status": "Assumed" }
+  ],
+  "closure_checks": [
+    { "check": "X top chain sums to extents", "values": [5565, 575, 4900, 3170, 2480], "sum": 16690, "expected": 16690, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "X bottom chain sums to extents", "values": [5565, 575, 4900, 3850, 1800], "sum": 16690, "expected": 16690, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "Y left chain sums to extents", "values": [1200, 1460, 4045], "sum": 6705, "expected": 6705, "deviation_mm": 0, "status": "Confirmed" },
+    { "check": "Y right chain sums to extents", "values": [1600, 1050, 590, 3455], "sum": 6695, "expected": 6705, "deviation_mm": -10, "note": "10 mm closure discrepancy in plan right chain; absorbed in kitchen/bedroom-1 Y boundary (ID-004)", "status": "Open" },
+    { "check": "Room coverage X 0..16690, Y 0..6705", "values": [16690, 6705], "sum": null, "expected": null, "note": "Interior rooms cover building footprint; 575 bay X 5565..6140 and top strip X 2600..6140 Y 5505..6705 are wall/porch recess zones not rooms; stair footprint overlaps living 500 mm (ID-013)", "status": "Assumed" }
+  ],
+  "sources": [
+    { "file": "inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf", "pages": [3, 4, 6, 7, 8, 9, 11, 14], "note": "Ground floor furniture layout plan + moodboard p6 shoe cabinet, p7 TV cabinet, p8 kitchen, p9 bathroom 1, p11 partition, p14 plaster ceiling" },
+    { "file": "inputs/ceiling-height-reference-front.png", "pages": [1], "note": "Elevation level bands: Ground to Level 1 = 3400; FFL L2 = +3400" },
+    { "file": "inputs/ceiling-height-reference-rear.png", "pages": [1], "note": "Elevation level bands: Level 1 to Level 2 = 3150; Level 2 to Ceiling Height = 3150; FFL L3 = +6550; Ceiling Height = +9700" }
+  ]
+}
