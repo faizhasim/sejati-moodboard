@@ -158,7 +158,7 @@ furn_PLACEHOLDER_StudyChair_Junior = box(500, 500, 850) | rot(0, 0, 180) | move(
 furn_PLACEHOLDER_Fridge_Laundry = box(800, 700, 1800) | move(6230, 3720, 900) | mat("placeholder_metal", color=(0.45,0.46,0.47), metallic=0.4, roughness=0.4)
 furn_PLACEHOLDER_Washer = box(560, 650, 850) | move(8245, 580, 425) | mat("placeholder_metal", color=(0.45,0.46,0.47), metallic=0.4, roughness=0.4)
 furn_PLACEHOLDER_Dryer = box(560, 650, 850) | move(8245, 580, 1275) | mat("placeholder_metal", color=(0.45,0.46,0.47), metallic=0.4, roughness=0.4)
-furn_PLACEHOLDER_BunkBed = box(2000, 900, 1800) | move(10900, 6055, 900) | mat("placeholder_linen", color=(0.82,0.80,0.75), roughness=0.85)
+furn_PLACEHOLDER_BunkBed = box(2000, 900, 1800) | move(10900, 6050, 900) | mat("placeholder_linen", color=(0.82,0.80,0.75), roughness=0.85)
 furn_PLACEHOLDER_StudyTable_02 = box(700, 900, 750) | move(13375, 5900, 375) | mat("placeholder_wood", color=(0.52,0.39,0.26), roughness=0.6)
 furn_PLACEHOLDER_StudyChair_02 = box(500, 500, 850) | rot(0, 0, 90) | move(12770, 5900, 425) | mat("placeholder_taupe", color=(0.60,0.56,0.50), roughness=0.85)
 furn_PLACEHOLDER_Bed_Bedroom3 = box(900, 1900, 600) | move(10885, 1150, 300) | mat("placeholder_linen", color=(0.82,0.80,0.75), roughness=0.85)

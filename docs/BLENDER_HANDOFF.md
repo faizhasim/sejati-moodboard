@@ -35,7 +35,7 @@ Bounds are scene-local (origin = floor SW outer corner at FFL), exact from `scul
 
 Notes: L1/L2/L3 model extents are 16690 × 6705, 14760 × 6705, 14835 × 6705 mm. Floor build-up parts (`*_Floor`) sit at Z −40..0 mm below the local FFL; the overhead structural zone is `*_Slab*` at Z +3250..+3400 mm (L1) and +3000..+3150 mm (L2/L3). L3's Z minimum is −150 mm from `arch_L3_RCFlatRoof_Slab` (roof deck slab at FFL z=0 with 500 mm parapets, no roof at z=3000); there is no stair flight.
 
-**Plan preview note:** the `*-plan.png` previews are clean architectural section plans (1500 × 1500): walls, floors, openings, low furniture and roof deck are visible, while tall joinery/furniture above the section cut is omitted for legibility. Iso and eye preview dimensions are unchanged from M1.
+**Plan preview note:** the `*-plan.png` previews are clean architectural section plans (1500 × 1500): walls, floors, openings, low furniture and roof deck are visible, while tall joinery/furniture above the section cut is omitted for legibility. **Exception:** the L2 clean plan includes a lowered 700 mm-high plan proxy of the 1800 mm `furn_PLACEHOLDER_BunkBed` at the same footprint, so Bedroom 2 does not appear bedless; the GLB/model retain the true 1800 mm height. Iso and eye preview dimensions are unchanged from M1.
 
 ## Import, axes & units
 
@@ -96,7 +96,7 @@ All R2 placeholder as-built centres and dimensions match `specs/l*.json` and the
 | `furn_PLACEHOLDER_Fridge_Laundry` | L2 First Floor / `family-hall` | 800 × 700 × 1800 | [6230, 3720, 900] | Refrigerator | Open — TBD for M2 | R2 spec centre. |
 | `furn_PLACEHOLDER_Washer` | L2 First Floor / `family-hall` | 560 × 650 × 850 | [8245, 580, 425] | Washer — front load (stacked) | Open — TBD for M2 | Stacked at [8245, 580], z 0..850. |
 | `furn_PLACEHOLDER_Dryer` | L2 First Floor / `family-hall` | 560 × 650 × 850 | [8245, 580, 1275] | Dryer — heat pump (stacked) | Open — TBD for M2 | Stacked above washer, z 850..1700; upper cabinet above. |
-| `furn_PLACEHOLDER_BunkBed` | L2 First Floor / `bedroom-2` | 2000 × 900 × 1800 | [10900, 6055, 900] | Bunk bed against north wall | Open — TBD for M2 | R2.3 spec centre; matches p.4 bunk. |
+| `furn_PLACEHOLDER_BunkBed` | L2 First Floor / `bedroom-2` | 2000 × 900 × 1800 | [10900, 6050, 900] | Bunk bed against north wall | Open — TBD for M2 | R2.3 spec centre; 5mm off north wall face; matches p.4 bunk. |
 | `furn_PLACEHOLDER_StudyTable_02` | L2 First Floor / `bedroom-2` | 700 × 900 × 750 | [13375, 5900, 375] | Desk / study table | Open — TBD for M2 | R2 spec centre. |
 | `furn_PLACEHOLDER_StudyChair_02` | L2 First Floor / `bedroom-2` | 500 × 500 × 850 | [12770, 5900, 425] | Desk / study chair | Open — TBD for M2 | R2 spec centre. |
 | `furn_PLACEHOLDER_Bed_Bedroom3` | L2 First Floor / `bedroom-3` | 900 × 1900 × 600 | [10885, 1150, 300] | Bed — single, headboard at south wall | Open — TBD for M2 | R2.3 spec centre; matches p.4 single bed. |

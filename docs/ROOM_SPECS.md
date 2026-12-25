@@ -236,7 +236,7 @@ Sources: `inputs/EN FAIZ CYBERJAYA MOODBOARD.pdf` pp.3, 4, 6, 7, 8, 9, 11, 14 (G
 | `furn_PLACEHOLDER_Fridge_Laundry` | `family-hall` | Refrigerator (family area) | 800 × 700 × 1800 | [6230, 3720, 900] | 0° | Confirmed |
 | `furn_PLACEHOLDER_Washer` | `family-hall` | Washing machine (stacked) | 560 × 650 × 850 | [8245, 580, 425] | 0° | Confirmed |
 | `furn_PLACEHOLDER_Dryer` | `family-hall` | Dryer (stacked above washer) | 560 × 650 × 850 | [8245, 580, 1275] | 0° | Confirmed |
-| `furn_PLACEHOLDER_BunkBed` | `bedroom-2` | Bunk bed | 2000 × 900 × 1800 | [10900, 6055, 900] | 0° | Corrected |
+| `furn_PLACEHOLDER_BunkBed` | `bedroom-2` | Bunk bed | 2000 × 900 × 1800 | [10900, 6050, 900] | 0° | Corrected |
 | `furn_PLACEHOLDER_StudyTable_02` | `bedroom-2` | Loose study table | 700 × 900 × 750 | [13375, 5900, 375] | 0° | Confirmed |
 | `furn_PLACEHOLDER_StudyChair_02` | `bedroom-2` | Study chair | 500 × 500 × 850 | [12770, 5900, 425] | 90° | Confirmed |
 | `furn_PLACEHOLDER_Bed_Bedroom3` | `bedroom-3` | Single bed | 900 × 1900 × 600 | [10885, 1150, 300] | 0° | Corrected |
