@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "sculta": {
+      "command": "mise",
+      "args": [
+        "-q",
+        "-C",
+        "/Users/faizhasim/dev/github/faizhasim/sejati-moodboard",
+        "exec",
+        "--",
+        "sculta-mcp",
+        "--root",
+        "/Users/faizhasim/dev/github/faizhasim/sejati-moodboard"
+      ]
+    }
+  }
+}

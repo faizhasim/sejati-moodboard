@@ -1,0 +1,48 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Editor directories
+.idea/
+.vscode/
+
+# Locally generated Git hooks (e.g. git lfs install with global core.hooksPath)
+.githooks/
+
+# Build and package caches
+node_modules/
+target/
+dist/
+build/
+.cache/
+.mise/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs, temp files, and scratch renders
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+exports/previews/**/*.tmp.png
+exports/previews/**/*.tmp.jpg
+exports/previews/_scratch/
+
+# Blender backup files
+*.blend1
+*.blend2

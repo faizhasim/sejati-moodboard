@@ -1,0 +1,194 @@
+[tools]
+git-lfs = "3.8.1"
+"github:wrong-nebula/sculta" = { version = "0.5.1", matching_regex = "^sculta-(linux|macos|windows)" }
+
+[env]
+SCULTA_MCP_ROOT = "{{ config_root }}"
+
+[tasks.setup]
+description = "Enable local Git LFS hooks and verify pinned tools"
+run = [
+  "git lfs install --local",
+  "mise run check",
+]
+
+[tasks."lfs:check"]
+description = "Verify Git LFS is installed, attributes are active, and deliverables are not ignored"
+run = '''
+set -eu
+
+command -v git-lfs >/dev/null 2>&1 || {
+  echo "git-lfs not found on PATH" >&2
+  exit 1
+}
+git lfs version >/dev/null
+
+filter_process=$(git config --get filter.lfs.process || true)
+if [ -z "$filter_process" ]; then
+  echo "Git LFS filter is not configured; run 'git lfs install --local' (or 'mise run setup')" >&2
+  exit 1
+fi
+
+pointer=$(printf 'lfs-filter-probe' | git lfs clean -- inputs/example.pdf)
+printf '%s\n' "$pointer" | grep -Fq 'version https://git-lfs.github.com/spec/v1' || {
+  echo "Git LFS clean filter did not produce an LFS pointer" >&2
+  exit 1
+}
+
+check_pattern() {
+  grep -Fq -- "$1 filter=lfs diff=lfs merge=lfs -text" .gitattributes || {
+    echo "missing LFS attribute for $1" >&2
+    exit 1
+  }
+}
+
+check_pattern 'inputs/**/*.pdf'
+check_pattern 'inputs/**/*.png'
+check_pattern 'inputs/**/*.jpg'
+check_pattern 'inputs/**/*.jpeg'
+check_pattern 'inputs/**/*.webp'
+check_pattern 'exports/**/*.glb'
+check_pattern 'exports/**/*.gltf'
+check_pattern 'exports/**/*.fbx'
+check_pattern 'exports/**/*.obj'
+check_pattern 'exports/**/*.blend'
+check_pattern 'exports/previews/**/*.png'
+
+for sample in \
+  inputs/example.pdf \
+  inputs/example.png \
+  inputs/example.jpg \
+  inputs/example.jpeg \
+  inputs/example.webp \
+  exports/example.glb \
+  exports/example.gltf \
+  exports/example.fbx \
+  exports/example.obj \
+  exports/example.blend \
+  exports/previews/example.png
+do
+  attr=$(git check-attr filter -- "$sample")
+  case "$attr" in
+    *": filter: lfs") ;;
+    *)
+      echo "unexpected filter attribute for $sample: $attr" >&2
+      exit 1
+      ;;
+  esac
+done
+
+ignored=$(git check-ignore -- \
+  mise.toml \
+  .mcp.json \
+  specs/example.json \
+  models/example.sculta \
+  docs/ASSUMPTIONS.md \
+  inputs/example.pdf \
+  exports/example.glb \
+  exports/previews/example.png || true)
+if [ -n "$ignored" ]; then
+  echo "deliverables unexpectedly ignored:" >&2
+  printf '%s\n' "$ignored" >&2
+  exit 1
+fi
+
+echo "lfs:check ok (git-lfs + clean filter, 11 patterns verified, 11 LFS sample paths, 8 deliverables not ignored)"
+'''
+
+[tasks."sculta:check"]
+description = "Run Sculta CLI and MCP smoke tests against pinned 0.5.1"
+run = '''
+set -eu
+
+tmp=$(mktemp -d)
+cleanup() {
+  rm -f "$tmp"/* 2>/dev/null || true
+  rmdir "$tmp" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+
+version_out=$(sculta --version 2>&1) || {
+  echo "sculta --version failed: $version_out" >&2
+  exit 1
+}
+printf '%s\n' "$version_out" | grep -Fq 'sculta 0.5.1' || {
+  echo "unexpected sculta version: $version_out" >&2
+  exit 1
+}
+
+smoke_out=$(sculta eval --strict \
+  --out "$tmp/flange.glb" \
+  --render "$tmp/flange.png" \
+  --draw "$tmp/flange.svg" <<'SCULTA'
+flange = box(4, 2, 0.4)
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+features(flange)
+SCULTA
+) || {
+  echo "sculta eval smoke failed" >&2
+  exit 1
+}
+
+for token in WT=ok NM=0 B=0 g=5; do
+  printf '%s\n' "$smoke_out" | grep -Fq "$token" || {
+    echo "sculta eval output missing $token" >&2
+    exit 1
+  }
+done
+
+for file in "$tmp/flange.glb" "$tmp/flange.png" "$tmp/flange.svg"; do
+  [ -s "$file" ] || {
+    echo "missing or empty smoke output: $file" >&2
+    exit 1
+  }
+done
+
+inspect_out=$(sculta inspect "$tmp/flange.glb" 2>&1) || {
+  echo "sculta inspect failed: $inspect_out" >&2
+  exit 1
+}
+for token in WT=ok NM=0; do
+  printf '%s\n' "$inspect_out" | grep -Fq "$token" || {
+    echo "sculta inspect output missing $token" >&2
+    exit 1
+  }
+done
+
+{
+  printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"sculta-check","version":"0.1.0"}}}'
+  printf '%s\n' '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+  printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+} | mise -q -C "$PWD" exec -- sculta-mcp --root "$PWD" > "$tmp/mcp.out" || {
+  echo "sculta-mcp stdio probe failed" >&2
+  exit 1
+}
+
+grep -Eq '"name"[[:space:]]*:[[:space:]]*"sculta-mcp"' "$tmp/mcp.out" || {
+  echo "MCP initialize response missing server name sculta-mcp" >&2
+  exit 1
+}
+grep -Eq '"version"[[:space:]]*:[[:space:]]*"0\.5\.1"' "$tmp/mcp.out" || {
+  echo "MCP initialize response missing server version 0.5.1" >&2
+  exit 1
+}
+for tool in eval inspect tx export; do
+  grep -Eq "\"name\"[[:space:]]*:[[:space:]]*\"$tool\"" "$tmp/mcp.out" || {
+    echo "MCP tools/list response missing tool: $tool" >&2
+    exit 1
+  }
+done
+
+echo "sculta:check cli ok (sculta 0.5.1, smoke outputs glb/png/svg, inspect WT=ok NM=0)"
+echo "sculta:check mcp ok (sculta-mcp 0.5.1, tools: eval inspect tx export)"
+'''
+
+[tasks."sculta:spec"]
+description = "Print the Sculta-Pipe language specification"
+run = "sculta spec"
+
+[tasks.check]
+description = "Run all local verification checks"
+depends = ["lfs:check", "sculta:check"]
